@@ -1,9 +1,9 @@
-¿Tu móvil va lento, se calienta o se llena de anuncios de la nada? Perfsentient encuentra las apps culpables.
+¿Anuncios emergentes de la nada? ¿La batería se agota rápido? ¿El móvil va lento o se calienta? Perfsentient te dice qué app es la culpable.
 
-Perfsentient observa cómo se comporta tu móvil todo el día, en segundo plano. Cada noche recibes un informe de salud sencillo con una puntuación, las apps que se han portado mal y una explicación clara de lo que hizo cada una.
+Perfsentient detecta apps con publicidad invasiva, apps que gastan batería y apps de estafa observando tu móvil todo el día, en segundo plano. Cada noche recibes un informe de salud con una puntuación, las apps que se portaron mal y una explicación clara de lo que hizo cada una.
 
 QUÉ DETECTA
-• Anuncios emergentes: apps que ocupan la pantalla mientras usas otra cosa
+• Anuncios emergentes: apps que ocupan la pantalla mientras usas otra cosa o justo al desbloquear el móvil
 • Anuncios tras llamadas: anuncios a pantalla completa al terminar una llamada
 • Superposición abusiva: apps que se muestran sobre otras y siguen activas en segundo plano
 • Apps ocultas: activas en segundo plano pero sin icono en el cajón de apps
@@ -13,7 +13,7 @@ QUÉ DETECTA
 • Spam de notificaciones
 • Accesos de riesgo: servicios de accesibilidad, administradores del dispositivo, batería sin restricciones
 • Apps que acaparan almacenamiento (caché enorme)
-• Apps de estafa: instaladas desde un enlace en un chat, nombres que imitan apps conocidas, apps de acceso remoto instaladas durante una llamada y apps que pueden leer tus códigos, con un aviso en unos 15 minutos
+• Apps de estafa: instaladas desde un enlace de chat, con nombres que imitan apps conocidas, de acceso remoto instaladas durante una llamada o que pueden leer tus códigos, con un aviso en unos 15 minutos
 • Seguridad del teléfono: sin bloqueo de pantalla, actualizaciones de seguridad antiguas, depuración USB activada
 • Con SMS Toolbox (gratis, opcional): un aviso cuando se instala una app justo después de un SMS de estafa
 
@@ -22,30 +22,30 @@ TU INFORME DIARIO
 • Constantes del móvil: consumo de batería, consumo con la pantalla apagada, temperatura y presión de memoria
 • Una tendencia de 7 días para ver si las cosas mejoran
 • Batería vs tiempo abierta: las apps que más batería gastaron en los últimos 7 días, junto al tiempo que estuvieron abiertas (estimación)
-• Toca cualquier app para ver qué hizo y cuándo, con un botón que abre el ajuste exacto para solucionarlo
+• Toca cualquier app para ver qué hizo y cuándo, con un botón al ajuste exacto para solucionarlo
 
 TÚ TIENES EL CONTROL
 • La pestaña Apps muestra todas las apps señaladas ahora o en el pasado
-• Confía en las apps que sabes que están bien: quedan fuera de tus informes y tu puntuación, se muestran en otro color y puedes cambiar de idea cuando quieras
+• Confía en las apps que sabes que están bien: salen de tus informes y tu puntuación, se ven en otro color y puedes cambiar de idea
 
-MODO PARENTAL
-¿Vas a preparar un móvil para un menor? Activa el Modo parental en Ajustes e indica su edad. Una pestaña Ayuda parental muestra entonces las apps instaladas sobre las que organizaciones de protección de la infancia, reguladores e investigaciones advierten para esa edad:
+MODO PARENTAL: REVISA EL MÓVIL DE UN MENOR
+¿Un móvil para un menor? Activa el Modo parental en Ajustes e indica su edad. La pestaña Ayuda parental muestra las apps instaladas sobre las que organizaciones de protección de la infancia, reguladores e investigaciones advierten para esa edad:
 • Juegos y mundos de avatares con chat abierto, donde adultos han captado a menores (grooming)
 • Apps de mensajería y redes sociales citadas en alertas de sextorsión
 • Videochat aleatorio, apps de citas para adultos y de preguntas anónimas
 • Compañeros de IA, retransmisiones en directo con regalos de pago, bóvedas secretas que ocultan fotos o apps, y apuestas
-Cada aviso explica por qué se ha señalado la app, muestra la edad recomendada y la mínima, y te dice qué puedes hacer. Marca una app como revisada cuando la hayáis configurado juntos. El Modo parental no necesita permisos extra y la edad que indiques nunca sale del teléfono.
+Cada aviso explica por qué se señala la app, muestra la edad recomendada y la mínima, y qué puedes hacer. Marca una app como revisada cuando la hayáis configurado juntos. Este modo no necesita permisos extra y la edad que indiques nunca sale del teléfono.
 
 PRIVADO POR DISEÑO
 • Todo se analiza en tu móvil
-• La app no tiene ningún permiso de Internet, así que no puede enviar tus datos a ninguna parte
+• Sin permiso de Internet: la app no puede enviar tus datos a ninguna parte
 • Sin cuenta, sin anuncios, sin analíticas
 • Las notificaciones solo se cuentan por app. Su contenido nunca se lee
 
 CÓMO FUNCIONA
-Activa el acceso a datos de uso y el acceso a notificaciones en los ajustes de Android: la pestaña Ajustes explica cada uno y abre la pantalla correcta. Una comprobación ligera se ejecuta cada 15 minutos y tu informe llega a la hora que elijas.
+Activa el acceso a datos de uso y a notificaciones en los ajustes de Android: la pestaña Ajustes explica cada uno y abre la pantalla correcta. Una comprobación ligera se ejecuta cada 15 minutos y tu informe llega a la hora que elijas.
 
 IDIOMAS
-Español, inglés, portugués, francés, italiano, rumano y alemán. En Android 13 o posterior puedes elegir el idioma de la app en los ajustes de Android.
+Español, inglés, portugués, francés, italiano, rumano y alemán. Desde Android 13 puedes elegir el idioma de la app en los ajustes de Android.
 
-Perfsentient no elimina apps por ti. Te dice cuáles revisar y por qué.
+Perfsentient no es un limpiador ni un optimizador y no elimina apps: te dice qué app causa anuncios o gasto de batería, y por qué.

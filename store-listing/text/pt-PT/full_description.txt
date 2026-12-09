@@ -1,9 +1,9 @@
-O seu telemóvel está lento, quente ou cheio de anúncios do nada? O Perfsentient descobre as apps responsáveis.
+Anúncios pop-up do nada? A bateria acaba depressa? O telemóvel está lento ou quente? O Perfsentient diz-lhe que app é a responsável.
 
-O Perfsentient observa o comportamento do telemóvel o dia todo, em segundo plano. Todas as noites recebe um relatório de saúde simples, com uma pontuação e as apps que se portaram mal, e uma explicação em linguagem clara do que cada uma fez.
+O Perfsentient deteta apps com publicidade abusiva, apps que gastam bateria e apps de burla, observando o telemóvel o dia todo, em segundo plano. Todas as noites recebe um relatório de saúde com uma pontuação, as apps que se portaram mal e uma explicação clara do que cada uma fez.
 
 O QUE DETETA
-• Anúncios pop-up: apps que ocupam o ecrã enquanto usa outra coisa
+• Anúncios pop-up: apps que ocupam o ecrã enquanto usa outra coisa ou logo após desbloquear o telemóvel
 • Anúncios após chamadas: anúncios em ecrã inteiro quando uma chamada termina
 • Abuso de sobreposição: apps que desenham por cima de outras e ficam ativas em segundo plano
 • Apps escondidas: ativas em segundo plano mas sem ícone na lista de apps
@@ -13,7 +13,7 @@ O QUE DETETA
 • Spam de notificações
 • Acessos de risco: serviços de acessibilidade, administradores do dispositivo, bateria sem restrições
 • Apps que ocupam muito armazenamento (cache enorme)
-• Apps de burla: instaladas a partir de links em conversas, nomes que imitam apps conhecidas, apps de acesso remoto instaladas durante uma chamada e apps que podem ler os seus códigos, com um alerta em cerca de 15 minutos
+• Apps de burla: instaladas a partir de links em conversas, com nomes que imitam apps conhecidas, de acesso remoto instaladas durante uma chamada ou que podem ler os seus códigos, com um alerta em cerca de 15 minutos
 • Segurança do telemóvel: sem bloqueio de ecrã, atualizações de segurança antigas, depuração USB ativa
 • Com o SMS Toolbox (grátis, opcional): um alerta quando é instalada uma app logo após uma SMS de burla
 
@@ -22,23 +22,23 @@ O SEU RELATÓRIO DIÁRIO
 • Sinais vitais: consumo de bateria, consumo com o ecrã desligado, temperatura e pressão de memória
 • Uma tendência de 7 dias, para ver se as coisas estão a melhorar
 • Bateria vs tempo aberta: as apps que mais gastaram bateria nos últimos 7 dias, ao lado do tempo que estiveram abertas (estimativa)
-• Toque numa app para ver o que fez e quando, com um botão que abre a definição certa para o resolver
+• Toque numa app para ver o que fez e quando, com um botão para a definição certa
 
 O CONTROLO É SEU
 • O separador Apps lista todas as apps sinalizadas agora ou no passado
-• Confie nas apps que sabe que são seguras: ficam fora dos relatórios e da pontuação, aparecem noutra cor e pode mudar de ideias quando quiser
+• Confie nas apps que sabe que são seguras: ficam fora dos relatórios e da pontuação, aparecem noutra cor e pode mudar de ideias
 
-MODO PARENTAL
-Vai preparar um telemóvel para uma criança? Ative o Modo parental nas Definições e indique a idade dela. Um separador Ajuda parental passa a listar as apps instaladas sobre as quais organizações de proteção de crianças, reguladores e investigações alertam para essa idade:
+MODO PARENTAL: VERIFIQUE O TELEMÓVEL DE UMA CRIANÇA
+Um telemóvel para uma criança? Ative o Modo parental nas Definições e indique a idade dela. O separador Ajuda parental lista as apps instaladas sobre as quais organizações de proteção de crianças, reguladores e investigações alertam para essa idade:
 • Jogos e mundos de avatares com chat aberto, onde adultos aliciaram crianças
 • Apps de mensagens e redes sociais referidas em alertas de sextorsão
 • Videochamadas aleatórias, apps de encontros para adultos e de perguntas anónimas
 • Companheiros de IA, transmissões em direto com presentes pagos, cofres secretos que escondem fotos ou apps, e apostas
-Cada alerta explica porque a app foi assinalada, mostra a idade recomendada e a idade mínima, e diz-lhe o que pode fazer. Marque uma app como analisada depois de a configurarem juntos. O Modo parental não precisa de permissões extra e a idade que indicar nunca sai do telemóvel.
+Cada alerta explica porque a app foi assinalada, mostra a idade recomendada e a mínima, e diz-lhe o que pode fazer. Marque uma app como analisada depois de a configurarem juntos. O Modo parental não precisa de permissões extra e a idade que indicar nunca sai do telemóvel.
 
 PRIVADO POR DESIGN
 • Tudo é analisado no seu telemóvel
-• A app não tem qualquer permissão de internet, por isso não pode enviar os seus dados para lado nenhum
+• Sem permissão de internet: a app não pode enviar os seus dados para lado nenhum
 • Sem conta, sem anúncios, sem análises
 • As notificações são apenas contadas por app. O conteúdo nunca é lido
 
@@ -48,4 +48,4 @@ Ative o Acesso de utilização e o Acesso a notificações nas definições do A
 IDIOMAS
 Português, inglês, francês, espanhol, italiano, romeno e alemão. No Android 13 ou posterior pode escolher o idioma da app nas definições do Android.
 
-O Perfsentient não remove apps por si. Diz-lhe quais deve verificar e porquê.
+O Perfsentient não é um limpador nem um otimizador e não remove apps: diz-lhe que app causa anúncios ou gasto de bateria, e porquê.
