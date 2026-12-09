@@ -1,9 +1,9 @@
-Telefonul e lent, se încălzește sau e plin de reclame apărute de nicăieri? Perfsentient găsește aplicațiile vinovate.
+Reclame pop-up apărute de nicăieri? Bateria se descarcă repede? Telefonul e lent sau se încălzește? Perfsentient vă spune ce aplicație e de vină.
 
-Perfsentient urmărește cum se comportă telefonul toată ziua, în fundal. În fiecare seară primiți un raport de sănătate simplu, cu un scor, aplicațiile care s-au comportat urât și o explicație clară a ceea ce a făcut fiecare.
+Perfsentient găsește aplicațiile cu reclame agresive, pe cele care consumă bateria și înșelătoriile, urmărind telefonul toată ziua, în fundal. În fiecare seară primiți un raport de sănătate: un scor, aplicațiile care s-au comportat urât și ce a făcut fiecare.
 
 CE DETECTEAZĂ
-• Reclame pop-up: aplicații care preiau ecranul în timp ce folosiți altceva
+• Reclame pop-up: aplicații care preiau ecranul în timp ce folosiți altceva sau imediat după deblocare
 • Reclame după apeluri: reclame pe tot ecranul la finalul unui apel
 • Suprapuneri abuzive: aplicații afișate peste altele, active în fundal
 • Aplicații ascunse: active în fundal, dar fără pictogramă în lista de aplicații
@@ -13,39 +13,39 @@ CE DETECTEAZĂ
 • Spam de notificări
 • Acces riscant: servicii de accesibilitate, administratori de dispozitiv, baterie fără restricții
 • Aplicații care ocupă mult spațiu (cache uriaș)
-• Aplicații de înșelătorie: instalate dintr-un link primit în chat, nume care imită aplicații cunoscute, aplicații de acces la distanță instalate în timpul unui apel și aplicații care vă pot citi codurile, cu o alertă în circa 15 minute
-• Securitatea telefonului: fără blocarea ecranului, actualizări de securitate vechi, remedierea erorilor prin USB activată
+• Aplicații de înșelătorie: instalate dintr-un link din chat, cu nume care imită aplicații cunoscute, de acces la distanță instalate în timpul unui apel sau care vă pot citi codurile, cu o alertă în circa 15 minute
+• Securitatea telefonului: fără blocarea ecranului, actualizări de securitate vechi, depanare USB activată
 • Cu SMS Toolbox (gratuit, opțional): o alertă când o aplicație e instalată imediat după un SMS de înșelătorie
 
 RAPORTUL ZILNIC
 • Un scor de sănătate de la 0 la 100 și un verdict clar: bună, acceptabilă sau slabă
 • Semne vitale: consumul bateriei, consumul cu ecranul stins, temperatura și presiunea pe memorie
 • O tendință pe 7 zile, ca să vedeți dacă lucrurile se îmbunătățesc
-• Baterie vs timp deschisă: aplicațiile care au consumat cea mai multă baterie în ultimele 7 zile, alături de cât timp au fost deschise (estimare)
-• Atingeți o aplicație pentru a vedea ce a făcut și când, cu un buton care deschide setarea potrivită
+• Baterie vs timp deschisă: aplicațiile cu cel mai mare consum de baterie în ultimele 7 zile, alături de cât timp au fost deschise (estimare)
+• Atingeți o aplicație pentru a vedea ce a făcut și când, cu un buton către setarea potrivită
 
 CONTROLUL E AL DVS.
 • Fila Aplicații arată toate aplicațiile semnalate acum sau în trecut
 • Marcați ca de încredere aplicațiile sigure: sunt excluse din rapoarte și din scor, apar în altă culoare și vă puteți răzgândi oricând
 
-MOD PARENTAL
-Pregătiți un telefon pentru un copil? Activați Modul parental din Setări și introduceți vârsta lui. O filă Părinți va lista aplicațiile instalate despre care organizațiile pentru protecția copilului, autoritățile și anchetele avertizează pentru acea vârstă:
+MOD PARENTAL: VERIFICAȚI TELEFONUL UNUI COPIL
+Un telefon pentru un copil? Activați Modul parental din Setări și introduceți vârsta lui. O filă Părinți listează aplicațiile instalate despre care organizațiile de protecție a copilului, autoritățile și anchetele avertizează pentru acea vârstă:
 • Jocuri și lumi de avatare cu chat deschis, unde adulți au racolat copii
 • Aplicații de mesagerie și rețele sociale menționate în avertismente despre sextorsiune
 • Chat video aleatoriu, aplicații de întâlniri pentru adulți și de întrebări anonime
 • Companioni AI, transmisiuni live cu cadouri plătite, seifuri secrete care ascund poze sau aplicații și jocuri de noroc
-Fiecare avertisment explică de ce a fost semnalată aplicația, arată vârsta recomandată și pe cea minimă și vă spune ce puteți face. Marcați o aplicație ca verificată după ce ați configurat-o împreună. Modul parental nu cere permisiuni suplimentare, iar vârsta introdusă nu părăsește niciodată telefonul.
+Fiecare avertisment explică de ce a fost semnalată aplicația, arată vârsta recomandată și pe cea minimă și ce puteți face. Marcați o aplicație ca verificată după ce ați configurat-o împreună. Modul nu cere permisiuni suplimentare, iar vârsta introdusă nu părăsește telefonul.
 
 PRIVAT PRIN DESIGN
 • Totul este analizat pe telefonul dvs.
-• Aplicația nu are nicio permisiune de internet, deci nu vă poate trimite datele nicăieri
+• Fără permisiune de internet: aplicația nu vă poate trimite datele nicăieri
 • Fără cont, fără reclame, fără statistici
-• Notificările sunt doar numărate pe aplicație. Conținutul lor nu este citit niciodată
+• Notificările sunt doar numărate pe aplicație, conținutul lor nu e citit niciodată
 
 CUM FUNCȚIONEAZĂ
-Activați accesul la datele de utilizare și accesul la notificări în setările Android: fila Setări le explică și deschide ecranul potrivit. O verificare ușoară rulează la fiecare 15 minute, iar raportul sosește la ora aleasă.
+Activați accesul la datele de utilizare și la notificări în setările Android: fila Setări le explică și deschide ecranul potrivit. O verificare ușoară rulează la fiecare 15 minute, iar raportul sosește la ora aleasă.
 
 LIMBI
-Română, engleză, portugheză, franceză, spaniolă, italiană și germană. Pe Android 13 și versiunile ulterioare puteți alege limba aplicației din setările Android.
+Română, engleză, portugheză, franceză, spaniolă, italiană și germană. Începând cu Android 13 puteți alege limba aplicației din setările Android.
 
-Perfsentient nu elimină aplicații în locul dvs. Vă spune pe care să le verificați și de ce.
+Perfsentient nu este un cleaner sau un booster și nu elimină aplicații: vă spune ce aplicație cauzează reclame sau consum de baterie, și de ce.

@@ -1,9 +1,9 @@
-Il tuo telefono è lento, si scalda o si riempie di annunci dal nulla? Perfsentient trova le app responsabili.
+Pubblicità pop-up dal nulla? Batteria che si scarica in fretta? Telefono lento o caldo? Perfsentient ti dice quale app è la responsabile.
 
-Perfsentient osserva il comportamento del telefono tutto il giorno, in background. Ogni sera ricevi un semplice report di salute con un punteggio, le app che si sono comportate male e una spiegazione chiara di cosa ha fatto ciascuna.
+Perfsentient scova le app con pubblicità invasive, quelle che scaricano la batteria e le app truffa osservando il telefono tutto il giorno, in background. Ogni sera ricevi un report sulla salute del telefono con un punteggio, le app che si sono comportate male e cosa ha fatto ciascuna.
 
 COSA RILEVA
-• Annunci pop-up: app che occupano lo schermo mentre usi altro
+• Pubblicità pop-up: app che occupano lo schermo mentre usi altro o appena sblocchi il telefono
 • Annunci dopo le chiamate: pubblicità a schermo intero alla fine di una chiamata
 • Sovrapposizioni abusive: app che si mostrano sopra le altre e restano attive in background
 • App nascoste: attive in background ma senza icona nel cassetto delle app
@@ -13,7 +13,7 @@ COSA RILEVA
 • Spam di notifiche
 • Accessi a rischio: servizi di accessibilità, amministratori del dispositivo, batteria senza restrizioni
 • App che occupano molto spazio (cache enorme)
-• App truffa: installate da un link in chat, nomi che imitano app note, app di accesso remoto installate durante una chiamata e app che possono leggere i tuoi codici, con un avviso entro circa 15 minuti
+• App truffa: installate da un link in chat, con nomi che imitano app note, di accesso remoto installate durante una chiamata o che possono leggere i tuoi codici, con un avviso entro circa 15 minuti
 • Sicurezza del telefono: nessun blocco schermo, aggiornamenti di sicurezza vecchi, debug USB attivo
 • Con SMS Toolbox (gratis, facoltativo): un avviso quando un'app viene installata subito dopo un SMS truffa
 
@@ -21,31 +21,31 @@ IL TUO REPORT GIORNALIERO
 • Un punteggio di salute da 0 a 100 e un verdetto chiaro: buona, discreta o scarsa
 • Parametri vitali: consumo della batteria, consumo a schermo spento, temperatura e pressione sulla memoria
 • Un andamento di 7 giorni, per vedere se le cose migliorano
-• Batteria vs tempo di apertura: le app che hanno consumato più batteria negli ultimi 7 giorni, accanto al tempo in cui sono rimaste aperte (stima)
-• Tocca un'app per vedere cosa ha fatto e quando, con un pulsante che apre l'impostazione giusta per risolvere
+• Batteria vs tempo di apertura: le app che hanno consumato più batteria negli ultimi 7 giorni, accanto al tempo di apertura (stima)
+• Tocca un'app per vedere cosa ha fatto e quando, con un pulsante verso l'impostazione giusta
 
 IL CONTROLLO È TUO
 • La scheda App elenca tutte le app segnalate ora o in passato
-• Fidati delle app che sai essere a posto: restano fuori dai report e dal punteggio, appaiono in un altro colore e puoi cambiare idea quando vuoi
+• Fidati delle app che sai essere a posto: restano fuori dai report e dal punteggio, appaiono in un altro colore e puoi cambiare idea
 
-MODALITÀ GENITORI
-Stai preparando un telefono per tuo figlio? Attiva la Modalità genitori nelle Impostazioni e indica la sua età. Una scheda Genitori elenca le app installate su cui organizzazioni per la tutela dei minori, autorità e inchieste mettono in guardia per quell'età:
+MODALITÀ GENITORI: CONTROLLA IL TELEFONO DI UN MINORE
+Un telefono per tuo figlio? Attiva la Modalità genitori nelle Impostazioni e indica la sua età. Una scheda Genitori elenca le app installate su cui organizzazioni per la tutela dei minori, autorità e inchieste mettono in guardia per quell'età:
 • Giochi e mondi di avatar con chat aperta, dove adulti hanno adescato bambini
 • App di messaggistica e social citate negli avvisi sulla sextortion
 • Videochat casuali, app di incontri per adulti e di domande anonime
 • Compagni IA, dirette con regali a pagamento, casseforti segrete che nascondono foto o app, e gioco d'azzardo
-Ogni avviso spiega perché l'app è segnalata, mostra l'età consigliata e quella minima e ti dice cosa puoi fare. Segna un'app come controllata dopo averla configurata insieme. La Modalità genitori non richiede autorizzazioni extra e l'età indicata non lascia mai il telefono.
+Ogni avviso spiega perché l'app è segnalata, mostra l'età consigliata e quella minima e cosa puoi fare. Segna un'app come controllata dopo averla configurata insieme. La Modalità genitori non richiede autorizzazioni extra e l'età indicata non lascia mai il telefono.
 
 PRIVATO PER PROGETTO
 • Tutto viene analizzato sul tuo telefono
-• L'app non ha alcuna autorizzazione Internet, quindi non può inviare i tuoi dati da nessuna parte
+• Nessuna autorizzazione Internet: l'app non può inviare i tuoi dati da nessuna parte
 • Nessun account, nessuna pubblicità, nessuna statistica
 • Le notifiche vengono solo contate per app. Il contenuto non viene mai letto
 
 COME FUNZIONA
-Attiva l'accesso ai dati di utilizzo e l'accesso alle notifiche nelle impostazioni di Android: la scheda Impostazioni spiega ciascuno e apre la schermata giusta. Un controllo leggero gira ogni 15 minuti e il report arriva all'ora che scegli.
+Attiva l'accesso ai dati di utilizzo e alle notifiche nelle impostazioni di Android: la scheda Impostazioni spiega ciascuno e apre la schermata giusta. Un controllo leggero gira ogni 15 minuti e il report arriva all'ora che scegli.
 
 LINGUE
 Italiano, inglese, portoghese, francese, spagnolo, rumeno e tedesco. Da Android 13 puoi scegliere la lingua dell'app nelle impostazioni di Android.
 
-Perfsentient non rimuove le app al posto tuo. Ti dice quali controllare e perché.
+Perfsentient non è un cleaner né un booster e non rimuove app: ti dice quale app causa pubblicità o consumo di batteria, e perché.

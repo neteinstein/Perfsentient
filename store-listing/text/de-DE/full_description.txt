@@ -1,9 +1,9 @@
-Ist Ihr Handy langsam, heiß oder voller Werbung aus dem Nichts? Perfsentient findet die Apps dahinter.
+Pop-up-Werbung aus dem Nichts? Akku schnell leer? Handy langsam oder heiß? Perfsentient zeigt, welche App dahintersteckt.
 
-Perfsentient beobachtet den ganzen Tag im Hintergrund, wie sich Ihr Handy verhält. Jeden Abend erhalten Sie einen einfachen Gesundheitsbericht mit einem Wert, den auffälligen Apps und einer verständlichen Erklärung, was jede davon getan hat.
+Perfsentient findet Werbe-Apps, Akkufresser und Betrugs-Apps: Es beobachtet Ihre Apps den ganzen Tag im Hintergrund. Jeden Abend erhalten Sie einen Handy-Check mit einem Wert, den auffälligen Apps und einer klaren Erklärung, was jede getan hat.
 
 WAS ES ERKENNT
-• Pop-up-Werbung: Apps, die den Bildschirm übernehmen, während Sie etwas anderes nutzen
+• Pop-up-Werbung: Apps, die den Bildschirm übernehmen, während Sie etwas anderes nutzen oder direkt nach dem Entsperren
 • Werbung nach Anrufen: Vollbildwerbung, sobald ein Anruf endet
 • Overlay-Missbrauch: Apps, die sich über andere legen und im Hintergrund aktiv bleiben
 • Versteckte Apps: im Hintergrund aktiv, aber ohne Symbol in der App-Übersicht
@@ -13,7 +13,7 @@ WAS ES ERKENNT
 • Benachrichtigungsspam
 • Riskante Zugriffe: Bedienungshilfen, Geräteadministratoren, Akku ohne Einschränkung
 • Speicherfresser (riesiger Cache)
-• Betrugs-Apps: über einen Link im Chat installiert, Namen, die bekannte Apps nachahmen, Fernzugriffs-Apps, die während eines Anrufs installiert wurden, und Apps, die Ihre Codes lesen können, mit einer Warnung binnen etwa 15 Minuten
+• Betrugs-Apps: über einen Chat-Link installiert, mit nachgeahmten Namen bekannter Apps, Fernzugriffs-Apps, die während eines Anrufs installiert wurden, und Apps, die Ihre Codes lesen können, mit einer Warnung binnen etwa 15 Minuten
 • Telefonsicherheit: keine Displaysperre, alte Sicherheitsupdates, aktiviertes USB-Debugging
 • Mit SMS Toolbox (kostenlos, optional): eine Warnung, wenn direkt nach einer Betrugs-SMS eine App installiert wird
 
@@ -21,31 +21,31 @@ IHR TAGESBERICHT
 • Ein Gesundheitswert von 0 bis 100 und ein klares Urteil: gut, mittel oder schlecht
 • Gerätewerte: Akkuverbrauch, Verbrauch bei ausgeschaltetem Display, Temperatur und Speicherknappheit
 • Ein 7-Tage-Verlauf, damit Sie sehen, ob es besser wird
-• Akku vs. Nutzungszeit: welche Apps in den letzten 7 Tagen am meisten Akku verbraucht haben, neben ihrer Nutzungszeit (geschätzt)
-• Tippen Sie auf eine App, um zu sehen, was sie wann getan hat, mit einer Schaltfläche zur passenden Einstellung
+• Akku vs. Nutzungszeit: die Apps mit dem höchsten Akkuverbrauch der letzten 7 Tage, neben ihrer Nutzungszeit (geschätzt)
+• Tippen Sie auf eine App: was sie wann getan hat, mit einer Schaltfläche zur passenden Einstellung
 
 SIE BEHALTEN DIE KONTROLLE
 • Der Tab Apps zeigt jede App, die jetzt oder früher aufgefallen ist
-• Vertrauen Sie Apps, die Sie kennen: Sie fehlen in Berichten und Wertung, erscheinen in einer anderen Farbe, und Sie können es jederzeit ändern
+• Vertrauen Sie Apps, die Sie kennen: Sie fehlen in Berichten und Wertung, erscheinen andersfarbig, und Sie können das jederzeit ändern
 
-ELTERNMODUS
-Richten Sie ein Handy für ein Kind ein? Schalten Sie in den Einstellungen den Elternmodus ein und geben Sie sein Alter an. Ein Tab Eltern listet dann die installierten Apps, vor denen Kinderschutzorganisationen, Behörden und Recherchen für dieses Alter warnen:
+ELTERNMODUS: KINDERHANDY PRÜFEN
+Ein Handy für ein Kind? Schalten Sie in den Einstellungen den Elternmodus ein und geben Sie sein Alter an. Ein Tab Eltern listet dann die installierten Apps, vor denen Kinderschutzorganisationen, Behörden und Recherchen für dieses Alter warnen:
 • Spiele und Avatar-Welten mit offenem Chat, in denen Erwachsene Kinder angesprochen haben (Cybergrooming)
 • Messenger und soziale Netzwerke, die in Sextortion-Warnungen genannt werden
 • Zufalls-Videochats, Dating-Apps für Erwachsene und Apps für anonyme Fragen
 • KI-Begleiter, Livestreams mit bezahlten Geschenken, geheime Tresore, die Fotos oder Apps verstecken, und Glücksspiel
-Jede Warnung erklärt, warum die App markiert ist, zeigt das empfohlene und das Mindestalter und sagt Ihnen, was Sie tun können. Markieren Sie eine App als geprüft, wenn Sie sie gemeinsam eingerichtet haben. Der Elternmodus braucht keine zusätzliche Berechtigung, und das eingegebene Alter verlässt nie das Handy.
+Jede Warnung erklärt, warum die App markiert ist, nennt empfohlenes und Mindestalter und was Sie tun können. Markieren Sie eine App als geprüft, wenn Sie sie gemeinsam eingerichtet haben. Der Elternmodus braucht keine zusätzliche Berechtigung, das Alter verlässt nie das Handy.
 
 PRIVAT AUS PRINZIP
 • Alles wird auf Ihrem Handy analysiert
-• Die App hat keinerlei Internetberechtigung und kann Ihre Daten daher nirgendwohin senden
+• Ohne Internetberechtigung: Die App kann Ihre Daten nirgendwohin senden
 • Kein Konto, keine Werbung, keine Analysen
 • Benachrichtigungen werden nur pro App gezählt. Ihr Inhalt wird nie gelesen
 
 SO FUNKTIONIERT ES
-Schalten Sie in den Android-Einstellungen den Zugriff auf Nutzungsdaten und den Benachrichtigungszugriff ein: Der Tab Einstellungen erklärt beides und öffnet den richtigen Bildschirm. Alle 15 Minuten läuft eine leichte Prüfung, und Ihr Bericht kommt zur gewünschten Uhrzeit.
+Aktivieren Sie in den Android-Einstellungen den Zugriff auf Nutzungsdaten und Benachrichtigungen: Der Tab Einstellungen erklärt beides und öffnet die richtige Seite. Alle 15 Minuten läuft eine leichte Prüfung, und Ihr Bericht kommt zur gewünschten Uhrzeit.
 
 SPRACHEN
-Deutsch, Englisch, Portugiesisch, Französisch, Spanisch, Italienisch und Rumänisch. Ab Android 13 können Sie die Sprache der App in den Android-Einstellungen wählen.
+Deutsch, Englisch, Portugiesisch, Französisch, Spanisch, Italienisch und Rumänisch. Ab Android 13 ist die App-Sprache in den Android-Einstellungen wählbar.
 
-Perfsentient löscht keine Apps für Sie. Es sagt Ihnen, welche Sie sich ansehen sollten, und warum.
+Perfsentient ist kein Cleaner oder Booster und löscht keine Apps. Es zeigt Ihnen, welche App Werbung oder Akkuverbrauch verursacht, und warum.
