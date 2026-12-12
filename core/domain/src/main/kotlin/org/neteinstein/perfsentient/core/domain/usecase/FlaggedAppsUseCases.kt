@@ -2,6 +2,7 @@ package org.neteinstein.perfsentient.core.domain.usecase
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import org.neteinstein.perfsentient.core.domain.expected.ExpectedBehaviorCatalog
 import org.neteinstein.perfsentient.core.domain.repository.ReportRepository
 import org.neteinstein.perfsentient.core.domain.repository.TrustedAppsRepository
 import org.neteinstein.perfsentient.core.model.DailyReport
@@ -16,11 +17,13 @@ import org.neteinstein.perfsentient.core.model.TrustedApp
  * stored (unfiltered) reports, so trusted apps and ignored behaviours keep their findings.
  *
  * Untrusted apps with findings that still count come first, worst severity first; then untrusted
- * apps whose every behaviour is ignored, then trusted apps, each by name.
+ * apps whose every behaviour is ignored, then trusted apps, each by name. Behaviours that are normal
+ * for a well-known app (an SMS app reading texts) come with a suggestion to ignore them.
  */
 class ObserveFlaggedAppsUseCase(
     private val reportRepository: ReportRepository,
     private val trustedAppsRepository: TrustedAppsRepository,
+    private val expectedBehaviors: ExpectedBehaviorCatalog = ExpectedBehaviorCatalog(),
 ) {
     operator fun invoke(days: Int = HISTORY_DAYS): Flow<List<FlaggedApp>> = combine(
         reportRepository.observeHistory(days),
@@ -36,15 +39,17 @@ class ObserveFlaggedAppsUseCase(
             .flatMap { report -> report.findings.map { report.date to it } }
             .groupBy { (_, finding) -> finding.packageName }
             .map { (pkg, entries) ->
+                // newest first, so distinctBy keeps the latest finding of each behaviour
+                val findings = entries.map { it.second }.distinctBy { it.type }.sortedByDescending { it.severity }
                 FlaggedApp(
                     packageName = pkg,
                     appLabel = entries.first().second.appLabel,
-                    // newest first, so distinctBy keeps the latest finding of each behaviour
-                    findings = entries.map { it.second }.distinctBy { it.type }.sortedByDescending { it.severity },
+                    findings = findings,
                     lastFlagged = entries.first().first,
                     daysFlagged = entries.map { it.first }.distinct().size,
                     isTrusted = pkg in trustedByPackage,
                     ignoredBehaviors = ignoredByPackage[pkg].orEmpty().toSet(),
+                    suggestedIgnores = expectedBehaviors.suggestionsFor(findings)[pkg].orEmpty(),
                 )
             }
         val known = flagged.mapTo(HashSet()) { it.packageName }

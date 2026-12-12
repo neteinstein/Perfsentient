@@ -2,7 +2,7 @@
 <resources>
     <string name="apps_title">Apps</string>
     <string name="apps_subtitle">Todas as apps sinalizadas agora ou nos últimos 30 dias. Toque numa para confiar nela ou para ignorar só um dos seus comportamentos.</string>
-    <string name="apps_empty">Ainda nenhuma app foi sinalizada. As apps que se portarem mal aparecem aqui.</string>
+    <string name="apps_empty">Ainda nenhuma app foi sinalizada. As apps com comportamento suspeito aparecem aqui.</string>
     <string name="apps_trusted_chip">De confiança</string>
     <string name="apps_never_flagged">Não sinalizada recentemente</string>
     <string name="apps_last_flagged">Sinalizada pela última vez a %1$s</string>
@@ -21,4 +21,11 @@
     <string name="apps_sheet_ignore">Ignorar nesta app</string>
     <string name="apps_sheet_unignore">Voltar a assinalar</string>
     <string name="apps_sheet_ignore_hint">Ignorar um comportamento deixa de assinalar só esse. Tudo o resto que esta app faz continua a ser vigiado.</string>
+    <string name="apps_suggest_title">Sugestões para ignorar</string>
+    <plurals name="apps_suggest_desc">
+        <item quantity="one">%d comportamento é normal para o tipo de app que o mostra, como uma app de SMS a ler as suas mensagens.</item>
+        <item quantity="many">%d comportamentos são normais para o tipo de apps que os mostram, como uma app de SMS a ler as suas mensagens.</item>
+        <item quantity="other">%d comportamentos são normais para o tipo de apps que os mostram, como uma app de SMS a ler as suas mensagens.</item>
+    </plurals>
+    <string name="apps_suggest_ignore_all">Ignorar sugeridos</string>
 </resources>

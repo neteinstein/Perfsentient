@@ -9,7 +9,7 @@
     <string name="report_analyse_now">Jetzt analysieren</string>
     <string name="report_analysing">Wird analysiert…</string>
     <string name="report_generation_failed">Analyse gerade nicht möglich. Bitte versuchen Sie es erneut.</string>
-    <string name="report_summary_clean">Keine auffälligen Apps. Super!</string>
+    <string name="report_summary_clean">Keine Apps mit verdächtigem Verhalten. Super!</string>
     <plurals name="report_summary_offenders">
         <item quantity="one">%d App braucht Ihre Aufmerksamkeit</item>
         <item quantity="other">%d Apps brauchen Ihre Aufmerksamkeit</item>
@@ -20,8 +20,8 @@
     <string name="report_empty_title">Überwachung läuft</string>
     <string name="report_empty_desc">Ihr erster Bericht kommt heute Abend um %1$s. Schon neugierig? Analysieren Sie den bisherigen Tag.</string>
     <string name="report_section_vitals">Gerätewerte</string>
-    <string name="report_section_history">Letzte 7 Tage</string>
-    <string name="report_section_offenders">Auffällige Apps</string>
+    <string name="report_section_history">Gesundheitswert · letzte 7 Tage</string>
+    <string name="report_section_offenders">Apps mit verdächtigem Verhalten</string>
     <string name="report_section_issues">Geräteprobleme</string>
     <string name="report_all_clear_title">Alles in Ordnung</string>
     <string name="report_all_clear_desc">Alle Apps haben sich heute benommen.</string>
@@ -89,8 +89,6 @@
     <string name="report_battery_usage">%1$s Akku · %2$s geöffnet</string>
     <string name="report_battery_rate">%1$s/h geöffnet</string>
     <string name="report_battery_percent">%1$s %%</string>
-    <string name="report_battery_bar_battery">Akkuverbrauch: %1$s</string>
-    <string name="report_battery_bar_open">Geöffnet: %1$s</string>
     <string name="report_battery_mostly_background">Vor allem im Hintergrund</string>
     <string name="report_battery_day">%1$s: %2$s Akku, %3$s geöffnet</string>
     <string name="report_battery_legend_battery">Akku</string>
@@ -166,4 +164,6 @@
     </plurals>
     <string name="report_sheet_ignore_behavior">Bei dieser App ignorieren</string>
     <string name="report_ignored_message">%1$s wird für %2$s nicht mehr gemeldet</string>
+    <string name="report_history_subtitle">Der tägliche Wert Ihres Telefons, von 100</string>
+    <string name="report_battery_open_short">%1$s geöffnet</string>
 </resources>

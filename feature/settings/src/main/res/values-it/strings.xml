@@ -3,7 +3,7 @@
     <string name="settings_title">Impostazioni</string>
     <string name="settings_subtitle">Concedi l\'accesso una volta: Perfsentient fa il resto, sul dispositivo.</string>
     <string name="settings_monitoring_active">Monitoraggio attivo</string>
-    <string name="settings_monitoring_active_desc">Teniamo d\'occhio le app problematiche. Il report arriva ogni giorno alle %1$s.</string>
+    <string name="settings_monitoring_active_desc">Teniamo d\'occhio le app con comportamento sospetto. Il report arriva ogni giorno alle %1$s.</string>
     <string name="settings_monitoring_waiting">Configurazione necessaria</string>
     <plurals name="settings_monitoring_waiting_desc">
         <item quantity="one">%1$d autorizzazione su %2$d concessa. Il monitoraggio parte da solo quando sono tutte concesse.</item>

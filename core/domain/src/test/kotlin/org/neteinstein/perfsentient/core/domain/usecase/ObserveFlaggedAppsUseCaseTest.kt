@@ -10,6 +10,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.neteinstein.perfsentient.core.model.BehaviorType
+import org.neteinstein.perfsentient.core.model.ExpectedRole
 import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.Severity
 import org.neteinstein.perfsentient.core.model.TrustedApp
@@ -157,5 +158,27 @@ class ObserveFlaggedAppsUseCaseTest {
         assertFalse(app.isTrusted)
         assertEquals(setOf(BehaviorType.HEATS_DEVICE), app.ignoredBehaviors)
         assertTrue(app.findings.isEmpty())
+    }
+
+    @Test
+    fun `behaviours normal for a well-known app come with a suggestion until ignored`() = runTest {
+        val sms = "com.google.android.apps.messaging"
+        reports.save(
+            TestData.report(
+                today,
+                findings = listOf(
+                    TestData.finding(sms, BehaviorType.DATA_THEFT_RISK, Severity.MEDIUM),
+                    TestData.finding(sms, BehaviorType.OUT_OF_CONTEXT_ADS, Severity.LOW),
+                ),
+            ),
+        )
+
+        val before = observe().first().single()
+        assertEquals(mapOf(BehaviorType.DATA_THEFT_RISK to ExpectedRole.SMS_APP), before.suggestedIgnores)
+        assertEquals(before.suggestedIgnores, before.pendingSuggestions)
+
+        trusted.ignore(IgnoredBehavior(sms, "Messages", BehaviorType.DATA_THEFT_RISK))
+
+        assertTrue(observe().first().single().pendingSuggestions.isEmpty())
     }
 }

@@ -10,6 +10,7 @@ import org.neteinstein.perfsentient.core.domain.analysis.DeviceHealthAnalyzer
 import org.neteinstein.perfsentient.core.domain.analysis.DeviceSecurityAnalyzer
 import org.neteinstein.perfsentient.core.domain.analysis.HealthScoreCalculator
 import org.neteinstein.perfsentient.core.domain.analysis.TrustedAppsFilter
+import org.neteinstein.perfsentient.core.domain.expected.ExpectedBehaviorCatalog
 import org.neteinstein.perfsentient.core.domain.parental.ParentalAppCatalog
 import org.neteinstein.perfsentient.core.domain.parental.ParentalRiskAssessor
 import org.neteinstein.perfsentient.core.domain.scam.ScamSignalCatalog
@@ -17,6 +18,7 @@ import org.neteinstein.perfsentient.core.domain.usecase.CheckSecurityChangesUseC
 import org.neteinstein.perfsentient.core.domain.usecase.GenerateDailyReportUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.GetSmsPartnerStatusUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.IgnoreBehaviorUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.IgnoreSuggestedBehaviorsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveBatteryHistoryUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveFlaggedAppsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveLatestReportUseCase
@@ -30,6 +32,7 @@ import org.neteinstein.perfsentient.core.domain.usecase.RecordNotificationUseCas
 import org.neteinstein.perfsentient.core.domain.usecase.RecordResponsivenessUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.RecordVitalSampleUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.SetParentalAppReviewedUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.SuggestIgnoresUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.SyncMonitoringUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.TrustAppUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UnignoreBehaviorUseCase
@@ -43,6 +46,7 @@ import org.neteinstein.perfsentient.core.domain.usecase.UpdateThemeModeUseCase
 val domainModule = module {
     single { DetectionThresholds() }
     single { ScamSignalCatalog() }
+    single { ExpectedBehaviorCatalog() }
     single { BehaviorAnalyzer(thresholds = get(), catalog = get()) }
     singleOf(::DeviceHealthAnalyzer)
     singleOf(::DeviceSecurityAnalyzer)
@@ -72,6 +76,8 @@ val domainModule = module {
     factoryOf(::UntrustAppUseCase)
     factoryOf(::IgnoreBehaviorUseCase)
     factoryOf(::UnignoreBehaviorUseCase)
+    factoryOf(::SuggestIgnoresUseCase)
+    factoryOf(::IgnoreSuggestedBehaviorsUseCase)
     factoryOf(::UpdateParentalSettingsUseCase)
     factoryOf(::ObserveParentalScanUseCase)
     factoryOf(::SetParentalAppReviewedUseCase)

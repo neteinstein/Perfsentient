@@ -10,7 +10,7 @@
     <string name="report_analysing">Analysing…</string>
     <string name="report_generation_failed">Could not analyse right now. Please try again.</string>
 
-    <string name="report_summary_clean">No misbehaving apps found. Nice!</string>
+    <string name="report_summary_clean">No suspicious behaving apps found. Nice!</string>
     <plurals name="report_summary_offenders">
         <item quantity="one">%d app needs your attention</item>
         <item quantity="other">%d apps need your attention</item>
@@ -24,8 +24,8 @@
     <string name="report_empty_desc">Your first report arrives tonight at %1$s. Want a sneak peek? Analyse today so far.</string>
 
     <string name="report_section_vitals">Device vitals</string>
-    <string name="report_section_history">Last 7 days</string>
-    <string name="report_section_offenders">Misbehaving apps</string>
+    <string name="report_section_history">Health score · last 7 days</string>
+    <string name="report_section_offenders">Suspicious behaving apps</string>
     <string name="report_section_issues">Device issues</string>
     <string name="report_all_clear_title">All clear</string>
     <string name="report_all_clear_desc">Every app behaved today.</string>
@@ -98,8 +98,6 @@
     <string name="report_battery_usage">%1$s battery · %2$s open</string>
     <string name="report_battery_rate">%1$s/h open</string>
     <string name="report_battery_percent">%1$s%%</string>
-    <string name="report_battery_bar_battery">Battery used: %1$s</string>
-    <string name="report_battery_bar_open">Time open: %1$s</string>
     <string name="report_battery_mostly_background">Mostly in background</string>
     <string name="report_battery_day">%1$s: %2$s battery, open %3$s</string>
     <string name="report_battery_legend_battery">Battery</string>
@@ -175,4 +173,7 @@
     </plurals>
     <string name="report_sheet_ignore_behavior">Ignore for this app</string>
     <string name="report_ignored_message">%1$s is no longer reported for %2$s</string>
+    <string name="report_history_subtitle">Your phone\'s daily score, out of 100</string>
+    <string name="report_battery_open_short">%1$s open</string>
+    <string name="report_battery_per_hour" translatable="false">%1$s/h</string>
 </resources>

@@ -10,7 +10,7 @@
     <string name="report_analyse_now">Analizează acum</string>
     <string name="report_analysing">Se analizează…</string>
     <string name="report_generation_failed">Analiza nu este posibilă acum. Încercați din nou.</string>
-    <string name="report_summary_clean">Nicio aplicație problematică. Excelent!</string>
+    <string name="report_summary_clean">Nicio aplicație cu comportament suspect. Excelent!</string>
     <plurals name="report_summary_offenders">
         <item quantity="one">%d aplicație necesită atenția dvs.</item>
         <item quantity="few">%d aplicații necesită atenția dvs.</item>
@@ -22,8 +22,8 @@
     <string name="report_empty_title">Monitorizarea rulează</string>
     <string name="report_empty_desc">Primul raport sosește în seara asta la %1$s. Vreți o previzualizare? Analizați ziua de până acum.</string>
     <string name="report_section_vitals">Semnele vitale ale dispozitivului</string>
-    <string name="report_section_history">Ultimele 7 zile</string>
-    <string name="report_section_offenders">Aplicații problematice</string>
+    <string name="report_section_history">Scor de sănătate · ultimele 7 zile</string>
+    <string name="report_section_offenders">Aplicații cu comportament suspect</string>
     <string name="report_section_issues">Probleme ale dispozitivului</string>
     <string name="report_all_clear_title">Totul e în regulă</string>
     <string name="report_all_clear_desc">Toate aplicațiile s-au comportat bine azi.</string>
@@ -98,8 +98,6 @@
     <string name="report_battery_usage">%1$s baterie · deschisă %2$s</string>
     <string name="report_battery_rate">%1$s/h deschisă</string>
     <string name="report_battery_percent">%1$s%%</string>
-    <string name="report_battery_bar_battery">Baterie folosită: %1$s</string>
-    <string name="report_battery_bar_open">Timp deschisă: %1$s</string>
     <string name="report_battery_mostly_background">Mai ales în fundal</string>
     <string name="report_battery_day">%1$s: %2$s baterie, deschisă %3$s</string>
     <string name="report_battery_legend_battery">Baterie</string>
@@ -183,4 +181,6 @@
     </plurals>
     <string name="report_sheet_ignore_behavior">Ignorați pentru această aplicație</string>
     <string name="report_ignored_message">%1$s nu mai este semnalat pentru %2$s</string>
+    <string name="report_history_subtitle">Scorul zilnic al telefonului, din 100</string>
+    <string name="report_battery_open_short">deschisă %1$s</string>
 </resources>

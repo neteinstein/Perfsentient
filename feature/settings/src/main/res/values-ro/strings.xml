@@ -3,7 +3,7 @@
     <string name="settings_title">Setări</string>
     <string name="settings_subtitle">Acordați accesul o singură dată – Perfsentient se ocupă de rest, pe dispozitiv.</string>
     <string name="settings_monitoring_active">Monitorizare activă</string>
-    <string name="settings_monitoring_active_desc">Urmărim aplicațiile problematice. Raportul sosește zilnic la %1$s.</string>
+    <string name="settings_monitoring_active_desc">Urmărim aplicațiile cu comportament suspect. Raportul sosește zilnic la %1$s.</string>
     <string name="settings_monitoring_waiting">Configurare necesară</string>
     <plurals name="settings_monitoring_waiting_desc">
         <item quantity="one">%1$d din %2$d permisiune acordată. Monitorizarea pornește automat după ce sunt acordate toate.</item>

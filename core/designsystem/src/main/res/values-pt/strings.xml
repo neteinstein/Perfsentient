@@ -79,4 +79,10 @@
     <string name="behavior_heats_device_desc">Esteve a funcionar enquanto a bateria estava quente, sobretudo quando não a estava a usar. O calor gasta a bateria mais depressa e desgasta-a.</string>
     <string name="behavior_unused_storage_title">Grande e sem uso</string>
     <string name="behavior_unused_storage_desc">Ocupa muito espaço, mas não a abre há mais de um mês. Desinstalá-la liberta armazenamento, o que mantém o telemóvel rápido.</string>
+    <string name="expected_role_sms_app">Normal numa app de SMS</string>
+    <string name="expected_role_watch_companion">Normal numa app de relógio ou fitness</string>
+    <string name="expected_role_phone_link">Normal numa app que liga o telemóvel ao computador</string>
+    <string name="expected_role_password_manager">Normal num gestor de palavras-passe</string>
+    <string name="expected_role_automation">Normal numa app de automação</string>
+    <string name="expected_role_check">Confirme que é a app verdadeira antes de ignorar.</string>
 </resources>

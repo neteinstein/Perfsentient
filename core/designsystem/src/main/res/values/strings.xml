@@ -82,4 +82,10 @@
     <string name="behavior_heats_device_desc">Was running while the battery was hot, mostly while you weren\'t using it. Heat drains the battery faster and wears it out.</string>
     <string name="behavior_unused_storage_title">Unused but large</string>
     <string name="behavior_unused_storage_desc">Takes a lot of space, but you haven\'t opened it for over a month. Uninstalling it frees storage, which keeps the phone fast.</string>
+    <string name="expected_role_sms_app">Normal for an SMS app</string>
+    <string name="expected_role_watch_companion">Normal for a watch or fitness app</string>
+    <string name="expected_role_phone_link">Normal for an app that links your phone to a computer</string>
+    <string name="expected_role_password_manager">Normal for a password manager</string>
+    <string name="expected_role_automation">Normal for an automation app</string>
+    <string name="expected_role_check">Check it\'s the real app before you ignore it.</string>
 </resources>

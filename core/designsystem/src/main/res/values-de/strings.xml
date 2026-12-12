@@ -78,4 +78,10 @@
     <string name="behavior_heats_device_desc">Lief, während der Akku heiß war, meist ohne dass Sie sie benutzt haben. Hitze leert den Akku schneller und lässt ihn altern.</string>
     <string name="behavior_unused_storage_title">Groß, aber ungenutzt</string>
     <string name="behavior_unused_storage_desc">Belegt viel Speicher, aber Sie haben sie seit über einem Monat nicht geöffnet. Deinstallieren schafft Platz, und das hält das Handy schnell.</string>
+    <string name="expected_role_sms_app">Normal für eine SMS-App</string>
+    <string name="expected_role_watch_companion">Normal für eine Smartwatch- oder Fitness-App</string>
+    <string name="expected_role_phone_link">Normal für eine App, die das Telefon mit dem Computer verbindet</string>
+    <string name="expected_role_password_manager">Normal für einen Passwort-Manager</string>
+    <string name="expected_role_automation">Normal für eine Automatisierungs-App</string>
+    <string name="expected_role_check">Prüfen Sie vor dem Ignorieren, ob es die echte App ist.</string>
 </resources>

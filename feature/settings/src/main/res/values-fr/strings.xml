@@ -3,7 +3,7 @@
     <string name="settings_title">Paramètres</string>
     <string name="settings_subtitle">Accordez l\'accès une fois – Perfsentient s\'occupe du reste, sur l\'appareil.</string>
     <string name="settings_monitoring_active">Surveillance active</string>
-    <string name="settings_monitoring_active_desc">Surveillance des applis problématiques. Votre rapport arrive chaque jour à %1$s.</string>
+    <string name="settings_monitoring_active_desc">Surveillance des applis au comportement suspect. Votre rapport arrive chaque jour à %1$s.</string>
     <string name="settings_monitoring_waiting">Configuration requise</string>
     <plurals name="settings_monitoring_waiting_desc">
         <item quantity="one">%1$d autorisation sur %2$d accordée. La surveillance démarre automatiquement une fois toutes accordées.</item>

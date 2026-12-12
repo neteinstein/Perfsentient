@@ -25,7 +25,7 @@ hidden icons, background hogs, notification spam, …).
 app                    -> Application, MainActivity, root navigation, Koin graph assembly
 core/common            -> (JVM) dispatchers, time provider, constants
 core/model             -> (JVM) pure domain models – no Android imports
-core/domain            -> (JVM) repository interfaces, use cases, detection heuristics (analysis/), scam lists (scam/)
+core/domain            -> (JVM) repository interfaces, use cases, detection heuristics (analysis/), scam lists (scam/), expected behaviours (expected/)
 core/data              -> (Android) repository implementations, Room, DataStore, system data sources
 core/designsystem      -> (Android) theme (light/dark/dynamic), animated components, behaviour copy
 core/testing           -> (JVM) fakes, builders and rules shared by all unit tests
@@ -58,6 +58,9 @@ Dependency rules (enforced by module boundaries):
   concerns); every addition needs a source in `docs/parental-help-research.md`. Copy/icons are in `feature/parental`'s `ParentalPresentation.kt`.
 - **Scam catalogue**: messaging/browser installers, remote-access apps and impersonated names live in
   `core/domain/scam/ScamSignalCatalog`; every addition needs a source in `docs/scam-signals-research.md`.
+- **Expected behaviours**: well-known apps whose job explains a finding (SMS apps reading texts, watch companions reading
+  notifications, password managers using accessibility) live in `core/domain/expected/ExpectedBehaviorCatalog`; they are
+  only *suggested* for ignoring, never hidden automatically. Every addition needs a source in `docs/expected-behaviors-research.md`.
 - **SMS Toolbox partnership**: `core/data/partner/ScamSignalsContract.kt` is a verbatim copy (only the package line
   differs) of SMS Toolbox's `domain/partner/ScamSignalsContract.kt`; change both together. Data flows one way
   (SMS Toolbox → Perfsentient), metadata only; never send anything to SMS Toolbox and never read from a copy that

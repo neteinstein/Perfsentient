@@ -6,11 +6,11 @@
     <string name="monitoring_notification_title_good">✅ Tu teléfono ha tenido un gran día</string>
     <string name="monitoring_notification_title_fair">⚠️ Tu teléfono ha tenido un día regular</string>
     <string name="monitoring_notification_title_poor">🚨 Tu teléfono necesita atención</string>
-    <string name="monitoring_notification_body_clean">Puntuación de salud %1$d/100 · ninguna app se ha portado mal. Toca para ver tu informe diario.</string>
+    <string name="monitoring_notification_body_clean">Puntuación de salud %1$d/100 · ninguna app con comportamiento sospechoso. Toca para ver tu informe diario.</string>
     <plurals name="monitoring_notification_body">
-        <item quantity="one">Puntuación de salud %1$d/100 · %2$d app se ha portado mal. Toca para ver tu informe diario.</item>
-        <item quantity="many">Puntuación de salud %1$d/100 · %2$d apps se han portado mal. Toca para ver tu informe diario.</item>
-        <item quantity="other">Puntuación de salud %1$d/100 · %2$d apps se han portado mal. Toca para ver tu informe diario.</item>
+        <item quantity="one">Puntuación de salud %1$d/100 · %2$d app se comporta de forma sospechosa. Toca para ver tu informe diario.</item>
+        <item quantity="many">Puntuación de salud %1$d/100 · %2$d apps se comportan de forma sospechosa. Toca para ver tu informe diario.</item>
+        <item quantity="other">Puntuación de salud %1$d/100 · %2$d apps se comportan de forma sospechosa. Toca para ver tu informe diario.</item>
     </plurals>
     <string name="monitoring_security_channel_name">Alertas de seguridad</string>
     <string name="monitoring_security_channel_description">Te avisa en cuanto se instala una app arriesgada o una app obtiene acceso a tus mensajes o a la pantalla</string>

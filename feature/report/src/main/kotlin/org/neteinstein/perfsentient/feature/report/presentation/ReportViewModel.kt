@@ -20,6 +20,7 @@ import org.neteinstein.perfsentient.core.domain.usecase.ObserveLatestReportUseCa
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveMonitoringStateUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveReportHistoryUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveSettingsUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.SuggestIgnoresUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.TrustAppUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UnignoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UntrustAppUseCase
@@ -27,6 +28,7 @@ import org.neteinstein.perfsentient.core.model.BatteryHistory
 import org.neteinstein.perfsentient.core.model.BatterySort
 import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.DailyReport
+import org.neteinstein.perfsentient.core.model.ExpectedRole
 import org.neteinstein.perfsentient.core.model.ReportTime
 
 data class ReportUiState(
@@ -39,6 +41,8 @@ data class ReportUiState(
     /** Estimated battery vs time open per app for the last 7 days, already in [batterySort] order. */
     val battery: BatteryHistory = BatteryHistory.EMPTY,
     val batterySort: BatterySort = BatterySort.MOST_BATTERY,
+    /** Per package, the report's behaviours that are normal for that well-known app, and why. */
+    val suggestions: Map<String, Map<BehaviorType, ExpectedRole>> = emptyMap(),
 )
 
 sealed interface ReportEvent {
@@ -62,6 +66,7 @@ class ReportViewModel(
     private val untrustApp: UntrustAppUseCase,
     private val ignoreBehavior: IgnoreBehaviorUseCase,
     private val unignoreBehavior: UnignoreBehaviorUseCase,
+    private val suggestIgnores: SuggestIgnoresUseCase,
 ) : ViewModel() {
 
     private val generating = MutableStateFlow(false)
@@ -89,6 +94,7 @@ class ReportViewModel(
             reportTime = settings.reportTime,
             battery = battery.history,
             batterySort = battery.sort,
+            suggestions = report?.let { suggestIgnores(it.findings) }.orEmpty(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ReportUiState())
 

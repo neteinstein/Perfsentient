@@ -80,7 +80,7 @@ class ReviewVideoFramesTest {
         animate(2_500)
         hold(2_500)
         marker("offenders")
-        dragUntil("Misbehaving apps", targetTop = 0.12f)
+        dragUntil("Suspicious behaving apps", targetTop = 0.12f)
         hold(5_000)
 
         // 2. Apps tab: every flagged app, including one that hides its launcher icon.

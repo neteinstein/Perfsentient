@@ -8,6 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.neteinstein.perfsentient.core.domain.usecase.IgnoreBehaviorUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.IgnoreSuggestedBehaviorsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveFlaggedAppsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.TrustAppUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UnignoreBehaviorUseCase
@@ -33,6 +34,7 @@ class AppsViewModelTest {
         UntrustAppUseCase(trusted),
         IgnoreBehaviorUseCase(trusted),
         UnignoreBehaviorUseCase(trusted),
+        IgnoreSuggestedBehaviorsUseCase(trusted),
     )
 
     @Test
@@ -76,6 +78,30 @@ class AppsViewModelTest {
 
             viewModel.onUnignoreBehavior("music", BehaviorType.PERSISTENT_BACKGROUND)
             assertEquals(Severity.HIGH, awaitItem().apps.single().worstSeverity)
+        }
+    }
+
+    @Test
+    fun `suggested behaviours are counted and ignored in one go`() = runTest {
+        val sms = "com.google.android.apps.messaging"
+        reports.save(
+            TestData.report(
+                findings = listOf(
+                    TestData.finding(sms, BehaviorType.DATA_THEFT_RISK),
+                    TestData.finding(sms, BehaviorType.OUT_OF_CONTEXT_ADS),
+                ),
+            ),
+        )
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            var loaded = awaitItem()
+            while (loaded.isLoading) loaded = awaitItem()
+            assertEquals(1, loaded.suggestionCount)
+
+            viewModel.onIgnoreSuggested()
+            val after = awaitItem()
+            assertEquals(0, after.suggestionCount)
+            assertEquals(setOf(BehaviorType.DATA_THEFT_RISK), after.apps.single().ignoredBehaviors)
         }
     }
 }
