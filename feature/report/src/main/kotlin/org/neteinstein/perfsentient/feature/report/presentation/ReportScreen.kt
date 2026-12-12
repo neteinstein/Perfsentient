@@ -216,8 +216,6 @@ private fun ReportContent(
             if (report.hiddenIgnoredFindings > 0) {
                 item(key = "ignored_hidden") { IgnoredBehaviorsHiddenNote(report.hiddenIgnoredFindings, onOpenApps, itemModifier) }
             }
-            item(key = "vitals_header") { SectionHeader(stringResource(R.string.report_section_vitals), itemModifier) }
-            item(key = "vitals") { VitalsGrid(report, itemModifier) }
             item(key = "battery_header") {
                 SectionHeader(
                     title = stringResource(R.string.report_section_battery),
@@ -228,12 +226,20 @@ private fun ReportContent(
             if (!state.battery.isEmpty) {
                 item(key = "battery_sort") { BatterySortToggle(state.batterySort, onBatterySortChange, itemModifier) }
             }
-            item(key = "battery") { BatteryUsageCard(state.battery, itemModifier) }
+            item(key = "battery") { BatteryUsageCard(state.battery, state.batterySort, itemModifier) }
             item(key = "battery_footnote") { BatteryFootnote(state.battery, itemModifier) }
             if (state.history.size > 1) {
-                item(key = "history_header") { SectionHeader(stringResource(R.string.report_section_history), itemModifier) }
+                item(key = "history_header") {
+                    SectionHeader(
+                        title = stringResource(R.string.report_section_history),
+                        subtitle = stringResource(R.string.report_history_subtitle),
+                        modifier = itemModifier,
+                    )
+                }
                 item(key = "history") { HistoryCard(state.history, itemModifier) }
             }
+            item(key = "vitals_header") { SectionHeader(stringResource(R.string.report_section_vitals), itemModifier) }
+            item(key = "vitals") { VitalsGrid(report, itemModifier) }
         }
     }
 
@@ -248,6 +254,7 @@ private fun ReportContent(
             // The finding leaves the report at once; the sheet closes by itself when it was the last one.
             onIgnore = { finding -> onIgnoreBehavior(finding.packageName, finding.appLabel, finding.type) },
             onDismiss = { selectedPackage = null },
+            suggestions = state.suggestions[selected.packageName].orEmpty(),
         )
     }
 }

@@ -15,6 +15,7 @@ import org.neteinstein.perfsentient.core.domain.analysis.DeviceHealthAnalyzer
 import org.neteinstein.perfsentient.core.domain.analysis.DeviceSecurityAnalyzer
 import org.neteinstein.perfsentient.core.domain.analysis.HealthScoreCalculator
 import org.neteinstein.perfsentient.core.domain.analysis.TrustedAppsFilter
+import org.neteinstein.perfsentient.core.domain.expected.ExpectedBehaviorCatalog
 import org.neteinstein.perfsentient.core.domain.usecase.GenerateDailyReportUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.IgnoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.MonitoringState
@@ -23,11 +24,13 @@ import org.neteinstein.perfsentient.core.domain.usecase.ObserveLatestReportUseCa
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveMonitoringStateUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveReportHistoryUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveSettingsUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.SuggestIgnoresUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.TrustAppUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UnignoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UntrustAppUseCase
 import org.neteinstein.perfsentient.core.model.BatterySort
 import org.neteinstein.perfsentient.core.model.BehaviorType
+import org.neteinstein.perfsentient.core.model.ExpectedRole
 import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.TrustedApp
 import org.neteinstein.perfsentient.core.model.UserSettings
@@ -91,6 +94,7 @@ class ReportViewModelTest {
         untrustApp = UntrustAppUseCase(trusted),
         ignoreBehavior = IgnoreBehaviorUseCase(trusted),
         unignoreBehavior = UnignoreBehaviorUseCase(trusted),
+        suggestIgnores = SuggestIgnoresUseCase(ExpectedBehaviorCatalog()),
     )
 
     @Test
@@ -190,6 +194,23 @@ class ReportViewModelTest {
             val sorted = expectMostRecentItem()
             assertEquals(BatterySort.PER_HOUR_OPEN, sorted.batterySort)
             assertEquals(listOf("intense", "heavy"), sorted.battery.apps.map { it.packageName })
+        }
+    }
+
+    @Test
+    fun `behaviours normal for a well-known app are suggested to ignore`() = runTest {
+        val sms = "com.google.android.apps.messaging"
+        reports.save(
+            TestData.report(
+                findings = listOf(
+                    TestData.finding(sms, BehaviorType.DATA_THEFT_RISK),
+                    TestData.finding("adware", BehaviorType.OUT_OF_CONTEXT_ADS),
+                ),
+            ),
+        )
+        viewModel().uiState.test {
+            val state = expectMostRecentItem()
+            assertEquals(mapOf(sms to mapOf(BehaviorType.DATA_THEFT_RISK to ExpectedRole.SMS_APP)), state.suggestions)
         }
     }
 

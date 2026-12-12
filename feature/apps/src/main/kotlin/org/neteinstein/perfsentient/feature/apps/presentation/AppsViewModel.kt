@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.neteinstein.perfsentient.core.domain.usecase.IgnoreBehaviorUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.IgnoreSuggestedBehaviorsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveFlaggedAppsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.TrustAppUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UnignoreBehaviorUseCase
@@ -18,7 +19,10 @@ import org.neteinstein.perfsentient.core.model.FlaggedApp
 data class AppsUiState(
     val isLoading: Boolean = true,
     val apps: List<FlaggedApp> = emptyList(),
-)
+) {
+    /** Behaviours, across all apps, that look normal for what the app is and can be ignored in one go. */
+    val suggestionCount: Int get() = apps.sumOf { it.pendingSuggestions.size }
+}
 
 class AppsViewModel(
     observeFlaggedApps: ObserveFlaggedAppsUseCase,
@@ -26,6 +30,7 @@ class AppsViewModel(
     private val untrustApp: UntrustAppUseCase,
     private val ignoreBehavior: IgnoreBehaviorUseCase,
     private val unignoreBehavior: UnignoreBehaviorUseCase,
+    private val ignoreSuggestedBehaviors: IgnoreSuggestedBehaviorsUseCase,
 ) : ViewModel() {
 
     val uiState: StateFlow<AppsUiState> = observeFlaggedApps()
@@ -50,6 +55,11 @@ class AppsViewModel(
     /** Reports the behaviour again for the app. */
     fun onUnignoreBehavior(packageName: String, type: BehaviorType) {
         viewModelScope.launch { unignoreBehavior(packageName, type) }
+    }
+
+    /** Ignores every behaviour suggested as normal for its app (SMS apps reading texts, ...). */
+    fun onIgnoreSuggested() {
+        viewModelScope.launch { ignoreSuggestedBehaviors(uiState.value.apps) }
     }
 
     private companion object {

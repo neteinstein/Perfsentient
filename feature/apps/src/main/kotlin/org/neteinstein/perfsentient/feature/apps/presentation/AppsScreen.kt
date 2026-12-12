@@ -32,6 +32,7 @@ import org.neteinstein.perfsentient.feature.apps.R
 import org.neteinstein.perfsentient.feature.apps.presentation.component.AppDetailsSheet
 import org.neteinstein.perfsentient.feature.apps.presentation.component.AppRow
 import org.neteinstein.perfsentient.feature.apps.presentation.component.AppsEmptyCard
+import org.neteinstein.perfsentient.feature.apps.presentation.component.IgnoreSuggestionsCard
 
 @Composable
 fun AppsRoute(modifier: Modifier = Modifier, viewModel: AppsViewModel = koinViewModel()) {
@@ -43,6 +44,7 @@ fun AppsRoute(modifier: Modifier = Modifier, viewModel: AppsViewModel = koinView
         modifier = modifier,
         onIgnoreBehavior = viewModel::onIgnoreBehavior,
         onUnignoreBehavior = viewModel::onUnignoreBehavior,
+        onIgnoreSuggested = viewModel::onIgnoreSuggested,
     )
 }
 
@@ -54,6 +56,7 @@ internal fun AppsScreen(
     modifier: Modifier = Modifier,
     onIgnoreBehavior: (packageName: String, label: String, type: BehaviorType) -> Unit = { _, _, _ -> },
     onUnignoreBehavior: (packageName: String, type: BehaviorType) -> Unit = { _, _ -> },
+    onIgnoreSuggested: () -> Unit = {},
 ) {
     if (state.isLoading) {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -76,6 +79,11 @@ internal fun AppsScreen(
     ) {
         item(key = "header") {
             SectionHeader(title = stringResource(R.string.apps_title), subtitle = stringResource(R.string.apps_subtitle))
+        }
+        if (state.suggestionCount > 0) {
+            item(key = "suggestions") {
+                IgnoreSuggestionsCard(state.suggestionCount, onIgnoreSuggested, Modifier.animateItem())
+            }
         }
         if (state.apps.isEmpty()) {
             item(key = "empty") { AppsEmptyCard() }

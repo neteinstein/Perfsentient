@@ -2,7 +2,7 @@
 <resources>
     <string name="apps_title">Apps</string>
     <string name="apps_subtitle">Every app flagged now or in the last 30 days. Tap one to trust it, or to ignore just one of its behaviours.</string>
-    <string name="apps_empty">No app has been flagged yet. Apps that misbehave will show up here.</string>
+    <string name="apps_empty">No app has been flagged yet. Apps that behave suspiciously will show up here.</string>
     <string name="apps_trusted_chip">Trusted</string>
     <string name="apps_never_flagged">Not flagged recently</string>
     <string name="apps_last_flagged">Last flagged %1$s</string>
@@ -20,4 +20,10 @@
     <string name="apps_sheet_ignore">Ignore for this app</string>
     <string name="apps_sheet_unignore">Report again</string>
     <string name="apps_sheet_ignore_hint">Ignoring a behaviour stops reporting just that one. Everything else this app does is still watched.</string>
+    <string name="apps_suggest_title">Suggested to ignore</string>
+    <plurals name="apps_suggest_desc">
+        <item quantity="one">%d behaviour is normal for the kind of app that shows it, like an SMS app reading your texts.</item>
+        <item quantity="other">%d behaviours are normal for the kinds of apps that show them, like an SMS app reading your texts.</item>
+    </plurals>
+    <string name="apps_suggest_ignore_all">Ignore suggested</string>
 </resources>

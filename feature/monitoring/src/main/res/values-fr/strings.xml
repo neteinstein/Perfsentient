@@ -6,11 +6,11 @@
     <string name="monitoring_notification_title_good">✅ Votre téléphone a passé une excellente journée</string>
     <string name="monitoring_notification_title_fair">⚠️ Votre téléphone a passé une journée moyenne</string>
     <string name="monitoring_notification_title_poor">🚨 Votre téléphone a besoin d\'attention</string>
-    <string name="monitoring_notification_body_clean">Score de santé %1$d/100 · aucune appli problématique. Touchez pour voir votre rapport quotidien.</string>
+    <string name="monitoring_notification_body_clean">Score de santé %1$d/100 · aucune appli au comportement suspect. Touchez pour voir votre rapport quotidien.</string>
     <plurals name="monitoring_notification_body">
-        <item quantity="one">Score de santé %1$d/100 · %2$d appli pose problème. Touchez pour voir votre rapport quotidien.</item>
-        <item quantity="many">Score de santé %1$d/100 · %2$d applis posent problème. Touchez pour voir votre rapport quotidien.</item>
-        <item quantity="other">Score de santé %1$d/100 · %2$d applis posent problème. Touchez pour voir votre rapport quotidien.</item>
+        <item quantity="one">Score de santé %1$d/100 · %2$d appli au comportement suspect. Touchez pour voir votre rapport quotidien.</item>
+        <item quantity="many">Score de santé %1$d/100 · %2$d applis au comportement suspect. Touchez pour voir votre rapport quotidien.</item>
+        <item quantity="other">Score de santé %1$d/100 · %2$d applis au comportement suspect. Touchez pour voir votre rapport quotidien.</item>
     </plurals>
     <string name="monitoring_security_channel_name">Alertes de sécurité</string>
     <string name="monitoring_security_channel_description">Vous prévient dès qu\'une appli à risque est installée ou obtient l\'accès à vos messages ou à l\'écran</string>

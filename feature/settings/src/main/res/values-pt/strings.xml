@@ -3,7 +3,7 @@
     <string name="settings_title">Definições</string>
     <string name="settings_subtitle">Conceda o acesso uma vez – o Perfsentient trata do resto, no dispositivo.</string>
     <string name="settings_monitoring_active">Monitorização ativa</string>
-    <string name="settings_monitoring_active_desc">A vigiar apps que se portam mal. O relatório chega todos os dias às %1$s.</string>
+    <string name="settings_monitoring_active_desc">A vigiar apps com comportamento suspeito. O relatório chega todos os dias às %1$s.</string>
     <string name="settings_monitoring_waiting">Configuração necessária</string>
     <plurals name="settings_monitoring_waiting_desc">
         <item quantity="one">%1$d de %2$d permissão concedida. A monitorização começa automaticamente quando todas estiverem concedidas.</item>

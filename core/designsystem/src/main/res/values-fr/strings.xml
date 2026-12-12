@@ -79,4 +79,10 @@
     <string name="behavior_heats_device_desc">Était active pendant que la batterie était chaude, surtout quand vous ne l\'utilisiez pas. La chaleur vide la batterie plus vite et l\'use.</string>
     <string name="behavior_unused_storage_title">Volumineuse et inutilisée</string>
     <string name="behavior_unused_storage_desc">Prend beaucoup de place, mais vous ne l\'avez pas ouverte depuis plus d\'un mois. La désinstaller libère du stockage, ce qui garde le téléphone rapide.</string>
+    <string name="expected_role_sms_app">Normal pour une appli de SMS</string>
+    <string name="expected_role_watch_companion">Normal pour une appli de montre ou de fitness</string>
+    <string name="expected_role_phone_link">Normal pour une appli qui relie votre téléphone à un ordinateur</string>
+    <string name="expected_role_password_manager">Normal pour un gestionnaire de mots de passe</string>
+    <string name="expected_role_automation">Normal pour une appli d\'automatisation</string>
+    <string name="expected_role_check">Vérifiez qu\'il s\'agit de la vraie appli avant d\'ignorer.</string>
 </resources>

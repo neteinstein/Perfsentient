@@ -79,4 +79,10 @@
     <string name="behavior_heats_device_desc">Era in esecuzione mentre la batteria era calda, soprattutto quando non la stavi usando. Il calore scarica la batteria più in fretta e la usura.</string>
     <string name="behavior_unused_storage_title">Ingombrante e inutilizzata</string>
     <string name="behavior_unused_storage_desc">Occupa molto spazio, ma non la apri da più di un mese. Disinstallarla libera memoria, e questo mantiene veloce il telefono.</string>
+    <string name="expected_role_sms_app">Normale per un\'app di SMS</string>
+    <string name="expected_role_watch_companion">Normale per un\'app di smartwatch o fitness</string>
+    <string name="expected_role_phone_link">Normale per un\'app che collega il telefono al computer</string>
+    <string name="expected_role_password_manager">Normale per un gestore di password</string>
+    <string name="expected_role_automation">Normale per un\'app di automazione</string>
+    <string name="expected_role_check">Verifica che sia l\'app autentica prima di ignorarlo.</string>
 </resources>

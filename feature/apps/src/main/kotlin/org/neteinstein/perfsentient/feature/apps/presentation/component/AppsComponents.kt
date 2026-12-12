@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.Visibility
@@ -43,7 +44,9 @@ import androidx.compose.ui.unit.dp
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import org.neteinstein.perfsentient.core.designsystem.R as CoreR
 import org.neteinstein.perfsentient.core.designsystem.behavior.EvidenceSummary
+import org.neteinstein.perfsentient.core.designsystem.behavior.ExpectedRoleHint
 import org.neteinstein.perfsentient.core.designsystem.behavior.FixAction
 import org.neteinstein.perfsentient.core.designsystem.behavior.fixAction
 import org.neteinstein.perfsentient.core.designsystem.behavior.label
@@ -182,6 +185,7 @@ internal fun AppDetailsSheet(
                             }
                         }
                         if (!app.isTrusted) {
+                            app.pendingSuggestions[finding.type]?.let { role -> ExpectedRoleHint(role) }
                             IgnoreToggle(ignored, onIgnore = { onIgnore(finding.type) }, onUnignore = { onUnignore(finding.type) })
                         }
                     }
@@ -260,6 +264,38 @@ private fun IgnoreToggle(ignored: Boolean, onIgnore: () -> Unit, onUnignore: () 
         )
         Spacer(Modifier.width(6.dp))
         Text(stringResource(if (ignored) R.string.apps_sheet_unignore else R.string.apps_sheet_ignore))
+    }
+}
+
+/** "Suggested to ignore": behaviours that are normal for the well-known apps showing them, ignored in one tap. */
+@Composable
+internal fun IgnoreSuggestionsCard(count: Int, onIgnoreAll: () -> Unit, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    SurfaceCard(modifier = modifier.fillMaxWidth(), contentPadding = 16) {
+        Row(verticalAlignment = Alignment.Top) {
+            Icon(Icons.Rounded.Lightbulb, contentDescription = null, tint = scheme.secondary)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.apps_suggest_title), style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    pluralStringResource(R.plurals.apps_suggest_desc, count, count),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                )
+                Text(
+                    stringResource(CoreR.string.expected_role_check),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(8.dp))
+                FilledTonalButton(onClick = onIgnoreAll) {
+                    Icon(Icons.Rounded.VisibilityOff, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.apps_suggest_ignore_all))
+                }
+            }
+        }
     }
 }
 

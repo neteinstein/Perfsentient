@@ -79,4 +79,10 @@
     <string name="behavior_heats_device_desc">A rulat în timp ce bateria era fierbinte, mai ales când nu o foloseați. Căldura descarcă bateria mai repede și o uzează.</string>
     <string name="behavior_unused_storage_title">Mare și nefolosită</string>
     <string name="behavior_unused_storage_desc">Ocupă mult spațiu, dar nu ați deschis-o de peste o lună. Dezinstalarea ei eliberează spațiu, ceea ce menține telefonul rapid.</string>
+    <string name="expected_role_sms_app">Normal pentru o aplicație de SMS</string>
+    <string name="expected_role_watch_companion">Normal pentru o aplicație de ceas sau fitness</string>
+    <string name="expected_role_phone_link">Normal pentru o aplicație care leagă telefonul de calculator</string>
+    <string name="expected_role_password_manager">Normal pentru un manager de parole</string>
+    <string name="expected_role_automation">Normal pentru o aplicație de automatizare</string>
+    <string name="expected_role_check">Verificați că este aplicația reală înainte de a ignora.</string>
 </resources>

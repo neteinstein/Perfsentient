@@ -225,7 +225,17 @@ data class FlaggedApp(
     val isTrusted: Boolean,
     /** Behaviours the user ignores for this app; they are left out of reports and the score. */
     val ignoredBehaviors: Set<BehaviorType> = emptySet(),
+    /** Behaviours that are normal for what this well-known app is (an SMS app reading texts), and why. */
+    val suggestedIgnores: Map<BehaviorType, ExpectedRole> = emptyMap(),
 ) {
+    /** [suggestedIgnores] the user can still act on: found, not ignored yet, and the app is not trusted. */
+    val pendingSuggestions: Map<BehaviorType, ExpectedRole>
+        get() = if (isTrusted) {
+            emptyMap()
+        } else {
+            suggestedIgnores.filterKeys { type -> type !in ignoredBehaviors && findings.any { it.type == type } }
+        }
+
     /** The findings whose behaviour is not ignored (a trusted app keeps them; [isTrusted] says it is left out). */
     val activeFindings: List<Finding>
         get() = findings.filterNot { it.type in ignoredBehaviors }

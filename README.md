@@ -15,7 +15,7 @@
 <p align="center">
   <b>Find the app that's draining your battery, showing pop-up ads or hiding its icon.</b><br>
   Perfsentient watches your phone in the background, works everything out on the device, and gives you<br>
-  <b>one plain report a day</b>: a health score, the apps that misbehaved, and the evidence.
+  <b>one plain report a day</b>: a health score, the apps behaving suspiciously, and the evidence.
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@
 
 <p align="center">
   <img src="store-listing/screenshots/phone/01-report.png" alt="Report: today's health score" width="19%">
-  <img src="store-listing/screenshots/phone/02-offenders.png" alt="Report: the apps that misbehaved" width="19%">
+  <img src="store-listing/screenshots/phone/02-offenders.png" alt="Report: the apps behaving suspiciously" width="19%">
   <img src="store-listing/screenshots/phone/03-apps.png" alt="Apps tab: flagged apps and trusted apps in teal" width="19%">
   <img src="store-listing/screenshots/phone/07-parental.png" alt="Parental help: apps flagged for the child's age" width="19%">
   <img src="store-listing/screenshots/phone/06-apps-dark.png" alt="Apps tab in the dark theme" width="19%">
@@ -50,7 +50,7 @@
 
 ## ✨ Highlights
 
-- 🩺 **Daily health report.** An animated health score, a one-line verdict, the apps that misbehaved (with the reason for each), device vitals and a 7-day trend.
+- 🩺 **Daily health report.** An animated health score, a one-line verdict, the apps behaving suspiciously (with the reason for each), device vitals and a 7-day trend.
 - 🔧 **Evidence and one-tap fixes.** Each finding shows when it happened and which app was involved ("Last: 14:02 · over Chrome ×5", "from WhatsApp", "right after a call"), and a button that opens the exact Android setting to fix it: overlay permission, notification access, "Install unknown apps", background data, screen lock, developer options… falling back to App info where a phone lacks that screen.
 - 🔔 **One notification a day.** At a time you choose, it tells you whether the day was good or bad and how many apps caused trouble. Tap it to open the report.
 - 🚨 **Live security alerts.** Within about 15 minutes of a risky install (a fake app, a remote-access app installed during a call, an app that can read your codes), a high-priority notification names the app and what to do. Each app and behaviour alerts once; trusted apps never do. You can turn alerts off in Settings.
@@ -60,6 +60,7 @@
 - 📊 **Battery vs time open.** For the last 7 days, which apps used the most battery next to how long you had them open, battery per hour open, and a "Mostly in background" tag for apps that drain it while you're not using them. Tap an app for its day-by-day chart. Android keeps exact per-app battery use private, so this is an estimate.
 - ✅ **Trusted apps (whitelist).** If a flagged app is one you rely on (a VPN, a busy chat app), tap **Trust this app** in the report. It's left out of your reports and score from then on.
 - 🙈 **Ignore one behaviour.** Trusting a whole app can be too much: a music player legitimately runs in the background, but you would still want to know if it started showing pop-ups. Tap **Ignore for this app** under any finding (in the report or the Apps tab) to stop reporting just that behaviour for that app; everything else it does is still watched. **Report again** undoes it.
+- 💡 **Suggested ignores.** Some behaviours are simply what a well-known app is for: an SMS app (like SMS Toolbox or Google Messages) reads your texts, a watch app reads your notifications, a password manager fills forms through accessibility. Perfsentient still reports them, but marks them *Normal for an SMS app* and lets you ignore them in one tap. Apps that may be fakes never get a suggestion. The list and its sources are in [docs/expected-behaviors-research.md](docs/expected-behaviors-research.md).
 - 📱 **Apps tab.** Every app flagged now or in the last 30 days in one list. Trusted apps are tinted teal and ignored behaviours are greyed out. Tap any app to trust it, ignore some of its behaviours, or undo either.
 - 👪 **Parental mode.** Turn it on in Settings, enter your child's age, and a **Parental help** tab appears. It flags installed apps that child-safety groups, regulators and investigations warn about for that age (grooming on Roblox and Discord, sextortion on Snapchat, Instagram and Wizz, random video chat, dating, AI companions, secret vaults…), explains why, and says what you can do. The list and its sources are in [docs/parental-help-research.md](docs/parental-help-research.md).
 - 🤝 **Works with SMS Toolbox.** Install [SMS Toolbox](https://github.com/neteinstein/SMS-Redirect), the same developer's messaging app, and tap **Connect** in Settings. It shares only the time and type of the scam texts it flags (never the text or sender), so Perfsentient can catch the full chain: a scam text with a link, then an app installed minutes later. You get a live alert, and the report shows the text's time with a button that opens it.

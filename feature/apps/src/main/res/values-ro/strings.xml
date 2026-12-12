@@ -2,7 +2,7 @@
 <resources>
     <string name="apps_title">Aplicații</string>
     <string name="apps_subtitle">Toate aplicațiile semnalate acum sau în ultimele 30 de zile. Atingeți una pentru a o marca de încredere sau pentru a ignora doar unul dintre comportamentele ei.</string>
-    <string name="apps_empty">Nicio aplicație nu a fost semnalată încă. Aplicațiile problematice vor apărea aici.</string>
+    <string name="apps_empty">Nicio aplicație nu a fost semnalată încă. Aplicațiile cu comportament suspect vor apărea aici.</string>
     <string name="apps_trusted_chip">De încredere</string>
     <string name="apps_never_flagged">Nesemnalată recent</string>
     <string name="apps_last_flagged">Ultima semnalare: %1$s</string>
@@ -21,4 +21,11 @@
     <string name="apps_sheet_ignore">Ignorați pentru această aplicație</string>
     <string name="apps_sheet_unignore">Semnalează din nou</string>
     <string name="apps_sheet_ignore_hint">Ignorarea unui comportament oprește semnalarea doar a acestuia. Tot restul a ceea ce face aplicația este în continuare urmărit.</string>
+    <string name="apps_suggest_title">Sugestii de ignorat</string>
+    <plurals name="apps_suggest_desc">
+        <item quantity="one">%d comportament este normal pentru tipul de aplicație care îl arată, cum ar fi o aplicație de SMS care vă citește mesajele.</item>
+        <item quantity="few">%d comportamente sunt normale pentru tipul de aplicații care le arată, cum ar fi o aplicație de SMS care vă citește mesajele.</item>
+        <item quantity="other">%d de comportamente sunt normale pentru tipul de aplicații care le arată, cum ar fi o aplicație de SMS care vă citește mesajele.</item>
+    </plurals>
+    <string name="apps_suggest_ignore_all">Ignorați sugestiile</string>
 </resources>

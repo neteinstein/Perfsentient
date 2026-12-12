@@ -3,7 +3,7 @@
     <string name="settings_title">Einstellungen</string>
     <string name="settings_subtitle">Einmal Zugriff erteilen – Perfsentient erledigt den Rest, direkt auf dem Gerät.</string>
     <string name="settings_monitoring_active">Überwachung aktiv</string>
-    <string name="settings_monitoring_active_desc">Achtet auf auffällige Apps. Ihr Bericht kommt jeden Tag um %1$s.</string>
+    <string name="settings_monitoring_active_desc">Achtet auf Apps mit verdächtigem Verhalten. Ihr Bericht kommt jeden Tag um %1$s.</string>
     <string name="settings_monitoring_waiting">Einrichtung nötig</string>
     <plurals name="settings_monitoring_waiting_desc">
         <item quantity="one">%1$d von %2$d Berechtigung erteilt. Die Überwachung startet automatisch, sobald alle erteilt sind.</item>

@@ -10,7 +10,7 @@
     <string name="report_analyse_now">Analisar agora</string>
     <string name="report_analysing">A analisar…</string>
     <string name="report_generation_failed">Não foi possível analisar agora. Tente novamente.</string>
-    <string name="report_summary_clean">Nenhuma app se portou mal. Boa!</string>
+    <string name="report_summary_clean">Nenhuma app com comportamento suspeito. Boa!</string>
     <plurals name="report_summary_offenders">
         <item quantity="one">%d app precisa da sua atenção</item>
         <item quantity="many">%d apps precisam da sua atenção</item>
@@ -22,8 +22,8 @@
     <string name="report_empty_title">Monitorização ativa</string>
     <string name="report_empty_desc">O primeiro relatório chega hoje às %1$s. Quer espreitar? Analise o dia até agora.</string>
     <string name="report_section_vitals">Sinais vitais do dispositivo</string>
-    <string name="report_section_history">Últimos 7 dias</string>
-    <string name="report_section_offenders">Apps que se portaram mal</string>
+    <string name="report_section_history">Pontuação de saúde · últimos 7 dias</string>
+    <string name="report_section_offenders">Apps com comportamento suspeito</string>
     <string name="report_section_issues">Problemas do dispositivo</string>
     <string name="report_all_clear_title">Tudo em ordem</string>
     <string name="report_all_clear_desc">Todas as apps se portaram bem hoje.</string>
@@ -98,8 +98,6 @@
     <string name="report_battery_usage">%1$s de bateria · aberta %2$s</string>
     <string name="report_battery_rate">%1$s/h aberta</string>
     <string name="report_battery_percent">%1$s%%</string>
-    <string name="report_battery_bar_battery">Bateria usada: %1$s</string>
-    <string name="report_battery_bar_open">Tempo aberta: %1$s</string>
     <string name="report_battery_mostly_background">Sobretudo em segundo plano</string>
     <string name="report_battery_day">%1$s: %2$s de bateria, aberta %3$s</string>
     <string name="report_battery_legend_battery">Bateria</string>
@@ -183,4 +181,6 @@
     </plurals>
     <string name="report_sheet_ignore_behavior">Ignorar nesta app</string>
     <string name="report_ignored_message">%1$s deixou de ser assinalado em %2$s</string>
+    <string name="report_history_subtitle">A pontuação diária do telemóvel, de 0 a 100</string>
+    <string name="report_battery_open_short">aberta %1$s</string>
 </resources>

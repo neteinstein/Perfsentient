@@ -39,3 +39,9 @@ data class Allowlist(
         val EMPTY = Allowlist()
     }
 }
+
+/**
+ * What a well-known app is, when that explains a behaviour Perfsentient would otherwise flag: an SMS
+ * app reads texts, a watch companion reads notifications and runs in background.
+ */
+enum class ExpectedRole { SMS_APP, WATCH_COMPANION, PHONE_LINK, PASSWORD_MANAGER, AUTOMATION }

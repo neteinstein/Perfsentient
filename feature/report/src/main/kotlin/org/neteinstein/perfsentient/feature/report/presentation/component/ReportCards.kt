@@ -59,6 +59,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.time.format.TextStyle
 import org.neteinstein.perfsentient.core.designsystem.behavior.EvidenceSummary
+import org.neteinstein.perfsentient.core.designsystem.behavior.ExpectedRoleHint
 import org.neteinstein.perfsentient.core.designsystem.behavior.FixAction
 import org.neteinstein.perfsentient.core.designsystem.behavior.fixAction
 import org.neteinstein.perfsentient.core.designsystem.behavior.label
@@ -75,8 +76,10 @@ import org.neteinstein.perfsentient.core.designsystem.component.StatusChip
 import org.neteinstein.perfsentient.core.designsystem.component.SurfaceCard
 import org.neteinstein.perfsentient.core.designsystem.theme.PerfsentienceTheme
 import org.neteinstein.perfsentient.core.model.AppAssessment
+import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.DeviceIssue
+import org.neteinstein.perfsentient.core.model.ExpectedRole
 import org.neteinstein.perfsentient.core.model.Finding
 import org.neteinstein.perfsentient.core.model.ReportTime
 import org.neteinstein.perfsentient.core.model.ScamMessageSummary
@@ -232,6 +235,8 @@ internal fun OffenderDetailsSheet(
     onTrust: () -> Unit,
     onDismiss: () -> Unit,
     onIgnore: (Finding) -> Unit = {},
+    /** Behaviours that are normal for this well-known app, and why (see ExpectedBehaviorCatalog). */
+    suggestions: Map<BehaviorType, ExpectedRole> = emptyMap(),
 ) {
     val context = LocalContext.current
     val status = PerfsentienceTheme.status
@@ -283,6 +288,7 @@ internal fun OffenderDetailsSheet(
                                 Text(stringResource(R.string.report_open_scam_text))
                             }
                         }
+                        suggestions[finding.type]?.let { role -> ExpectedRoleHint(role) }
                         TextButton(onClick = { onIgnore(finding) }, contentPadding = PaddingValues(0.dp)) {
                             Icon(Icons.Rounded.VisibilityOff, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
