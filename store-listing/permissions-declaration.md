@@ -36,7 +36,8 @@ It is captioned step by step, including how `QUERY_ALL_PACKAGES` is used.
 ## 2. `PACKAGE_USAGE_STATS` (Usage access) — special access, no form
 
 Granted by the user in **Settings → Apps → Special app access → Usage access**. It powers foreground time,
-background activity, launch/close events and per-app network totals. The Settings tab explains this with an
+background activity, launch/close events, App Standby bucket changes, last-used times, per-app network totals
+and per-app storage sizes (`StorageStatsManager` needs the same access for other apps). The Settings tab explains this with an
 in-app rationale and a deep link to the right system screen before the user grants it. Re-checked on
 `ON_RESUME`. Without it the app degrades gracefully (empty data, never crashes).
 

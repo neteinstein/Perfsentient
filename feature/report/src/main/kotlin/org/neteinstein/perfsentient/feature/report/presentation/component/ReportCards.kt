@@ -31,6 +31,7 @@ import androidx.compose.material.icons.rounded.Sms
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -76,6 +77,7 @@ import org.neteinstein.perfsentient.core.designsystem.theme.PerfsentienceTheme
 import org.neteinstein.perfsentient.core.model.AppAssessment
 import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.DeviceIssue
+import org.neteinstein.perfsentient.core.model.Finding
 import org.neteinstein.perfsentient.core.model.ReportTime
 import org.neteinstein.perfsentient.core.model.ScamMessageSummary
 import org.neteinstein.perfsentient.feature.report.R
@@ -225,7 +227,12 @@ internal fun AppOffenderCard(assessment: AppAssessment, onClick: () -> Unit, mod
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun OffenderDetailsSheet(assessment: AppAssessment, onTrust: () -> Unit, onDismiss: () -> Unit) {
+internal fun OffenderDetailsSheet(
+    assessment: AppAssessment,
+    onTrust: () -> Unit,
+    onDismiss: () -> Unit,
+    onIgnore: (Finding) -> Unit = {},
+) {
     val context = LocalContext.current
     val status = PerfsentienceTheme.status
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
@@ -275,6 +282,11 @@ internal fun OffenderDetailsSheet(assessment: AppAssessment, onTrust: () -> Unit
                             TextButton(onClick = { context.openPartnerMessage(threadId) }, contentPadding = PaddingValues(0.dp)) {
                                 Text(stringResource(R.string.report_open_scam_text))
                             }
+                        }
+                        TextButton(onClick = { onIgnore(finding) }, contentPadding = PaddingValues(0.dp)) {
+                            Icon(Icons.Rounded.VisibilityOff, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.report_sheet_ignore_behavior))
                         }
                     }
                 }
@@ -352,6 +364,16 @@ internal fun TrustedAppsHiddenNote(count: Int, onManage: () -> Unit, modifier: M
         Icon(Icons.Rounded.VerifiedUser, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
         Text(pluralStringResource(R.plurals.report_trusted_hidden, count, count))
+    }
+}
+
+/** "2 ignored behaviours hidden · Manage": opens the Apps tab, where ignored behaviours are undone. */
+@Composable
+internal fun IgnoredBehaviorsHiddenNote(count: Int, onManage: () -> Unit, modifier: Modifier = Modifier) {
+    TextButton(onClick = onManage, modifier = modifier) {
+        Icon(Icons.Rounded.VisibilityOff, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(pluralStringResource(R.plurals.report_ignored_hidden, count, count))
     }
 }
 

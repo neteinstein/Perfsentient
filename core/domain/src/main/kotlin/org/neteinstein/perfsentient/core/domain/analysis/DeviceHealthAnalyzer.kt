@@ -30,6 +30,8 @@ class DeviceHealthAnalyzer(private val thresholds: DetectionThresholds) {
             lowMemorySamples = samples.count { it.isLowMemory },
             totalBackgroundBytes = input.network.values.sumOf { it.backgroundBytes },
             totalForegroundTimeMs = input.usage.values.sumOf { it.foregroundTimeMs },
+            jankyFramePercent = jankyFramePercent(input),
+            typicalStartupMs = typicalStartupMs(input),
         )
     }
 
@@ -46,6 +48,25 @@ class DeviceHealthAnalyzer(private val thresholds: DetectionThresholds) {
         if (metrics.sampleCount > 0 && metrics.lowMemorySamples.toFloat() / metrics.sampleCount >= thresholds.lowMemoryRatio) {
             add(DeviceIssue(DeviceIssueType.MEMORY_PRESSURE, Severity.MEDIUM, metrics.lowMemorySamples.toLong()))
         }
+        severityFor(metrics.jankyFramePercent, thresholds.jankMediumPercent, thresholds.jankHighPercent)?.let {
+            add(DeviceIssue(DeviceIssueType.JANKY_UI, it, (metrics.jankyFramePercent * 10).roundToLong()))
+        }
+        severityFor(metrics.typicalStartupMs, thresholds.slowStartMediumMs, thresholds.slowStartHighMs)?.let {
+            add(DeviceIssue(DeviceIssueType.SLOW_APP_START, it, metrics.typicalStartupMs))
+        }
+    }
+
+    /** Share of Perfsentient's frames that missed their deadline, or 0 when too few were drawn to tell. */
+    private fun jankyFramePercent(input: AnalysisInput): Float {
+        val frames = input.responsiveness.sumOf { it.frameCount }
+        if (frames < thresholds.jankMinFrames) return 0f
+        return 100f * input.responsiveness.sumOf { it.jankyFrameCount } / frames
+    }
+
+    /** Median cold start (one slow start, e.g. right after an update, should not count). */
+    private fun typicalStartupMs(input: AnalysisInput): Long {
+        val starts = input.responsiveness.mapNotNull { it.startupMs }.filter { it > 0 }.sorted()
+        return if (starts.isEmpty()) 0L else starts[starts.size / 2]
     }
 
     private data class DrainStats(val percent: Int, val hours: Float) {

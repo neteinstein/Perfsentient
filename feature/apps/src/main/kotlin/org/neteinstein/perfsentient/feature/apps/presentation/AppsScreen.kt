@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
 import org.neteinstein.perfsentient.core.designsystem.component.SectionHeader
+import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.feature.apps.R
 import org.neteinstein.perfsentient.feature.apps.presentation.component.AppDetailsSheet
 import org.neteinstein.perfsentient.feature.apps.presentation.component.AppRow
@@ -40,6 +41,8 @@ fun AppsRoute(modifier: Modifier = Modifier, viewModel: AppsViewModel = koinView
         onTrustApp = viewModel::onTrustApp,
         onUntrustApp = viewModel::onUntrustApp,
         modifier = modifier,
+        onIgnoreBehavior = viewModel::onIgnoreBehavior,
+        onUnignoreBehavior = viewModel::onUnignoreBehavior,
     )
 }
 
@@ -49,6 +52,8 @@ internal fun AppsScreen(
     onTrustApp: (packageName: String, label: String) -> Unit,
     onUntrustApp: (packageName: String) -> Unit,
     modifier: Modifier = Modifier,
+    onIgnoreBehavior: (packageName: String, label: String, type: BehaviorType) -> Unit = { _, _, _ -> },
+    onUnignoreBehavior: (packageName: String, type: BehaviorType) -> Unit = { _, _ -> },
 ) {
     if (state.isLoading) {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -94,6 +99,9 @@ internal fun AppsScreen(
                 selectedPackage = null
             },
             onDismiss = { selectedPackage = null },
+            // The sheet stays open so several behaviours can be ignored (or restored) in a row.
+            onIgnore = { type -> onIgnoreBehavior(selected.packageName, selected.appLabel, type) },
+            onUnignore = { type -> onUnignoreBehavior(selected.packageName, type) },
         )
     }
 }

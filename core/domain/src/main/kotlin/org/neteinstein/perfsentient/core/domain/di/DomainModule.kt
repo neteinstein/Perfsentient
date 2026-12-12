@@ -16,6 +16,7 @@ import org.neteinstein.perfsentient.core.domain.scam.ScamSignalCatalog
 import org.neteinstein.perfsentient.core.domain.usecase.CheckSecurityChangesUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.GenerateDailyReportUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.GetSmsPartnerStatusUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.IgnoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveBatteryHistoryUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveFlaggedAppsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveLatestReportUseCase
@@ -26,10 +27,12 @@ import org.neteinstein.perfsentient.core.domain.usecase.ObserveReportHistoryUseC
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveSettingsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveTrustedAppsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.RecordNotificationUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.RecordResponsivenessUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.RecordVitalSampleUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.SetParentalAppReviewedUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.SyncMonitoringUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.TrustAppUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.UnignoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UntrustAppUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UpdateDynamicColorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UpdateParentalSettingsUseCase
@@ -57,6 +60,7 @@ val domainModule = module {
     factoryOf(::SyncMonitoringUseCase)
     factoryOf(::RecordVitalSampleUseCase)
     factoryOf(::RecordNotificationUseCase)
+    factoryOf(::RecordResponsivenessUseCase)
     factoryOf(::ObservePermissionsUseCase)
     factoryOf(::ObserveSettingsUseCase)
     factoryOf(::UpdateThemeModeUseCase)
@@ -66,6 +70,8 @@ val domainModule = module {
     factoryOf(::ObserveFlaggedAppsUseCase)
     factoryOf(::TrustAppUseCase)
     factoryOf(::UntrustAppUseCase)
+    factoryOf(::IgnoreBehaviorUseCase)
+    factoryOf(::UnignoreBehaviorUseCase)
     factoryOf(::UpdateParentalSettingsUseCase)
     factoryOf(::ObserveParentalScanUseCase)
     factoryOf(::SetParentalAppReviewedUseCase)

@@ -165,4 +165,22 @@
         <item quantity="few">%1$d închideri neașteptate azi</item>
         <item quantity="other">%1$d de închideri neașteptate azi</item>
     </plurals>
+    <plurals name="report_value_restarts">
+        <item quantity="one">A pornit activități în fundal o dată</item>
+        <item quantity="few">A pornit activități în fundal de %1$d ori</item>
+        <item quantity="other">A pornit activități în fundal de %1$d de ori</item>
+    </plurals>
+    <string name="report_value_hot_time">%1$s de rulare cu bateria fierbinte</string>
+    <string name="report_value_unused_storage">%1$s, nedeschisă de peste o lună</string>
+    <string name="report_issue_janky_ui_title">Ecrane sacadate</string>
+    <string name="report_issue_janky_ui">%1$.1f%% din cadrele Perfsentient au întârziat. Telefonul se chinuie chiar și cu o aplicație ușoară: închideți aplicațiile de care nu aveți nevoie, eliberați spațiu sau reporniți-l.</string>
+    <string name="report_issue_slow_start_title">Deschide greu aplicațiile</string>
+    <string name="report_issue_slow_start">Perfsentient a avut nevoie de %1$.1f s pentru a porni de la zero. O aplicație ușoară ar trebui să se deschidă în circa o secundă; telefonul are puțină memorie sau e ocupat.</string>
+    <plurals name="report_ignored_hidden">
+        <item quantity="one">%1$d comportament ignorat ascuns · Gestionați</item>
+        <item quantity="few">%1$d comportamente ignorate ascunse · Gestionați</item>
+        <item quantity="other">%1$d de comportamente ignorate ascunse · Gestionați</item>
+    </plurals>
+    <string name="report_sheet_ignore_behavior">Ignorați pentru această aplicație</string>
+    <string name="report_ignored_message">%1$s nu mai este semnalat pentru %2$s</string>
 </resources>

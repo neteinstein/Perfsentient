@@ -76,4 +76,10 @@
     <string name="behavior_app_not_responding_desc">Froze several times today and showed \"App isn\'t responding\". Frequent ANRs make the phone feel slow.</string>
     <string name="behavior_app_crashes_title">Keeps crashing</string>
     <string name="behavior_app_crashes_desc">Crashed several times today. Updating, clearing its cache or reinstalling it usually helps.</string>
+    <string name="behavior_background_restarts_title">Keeps waking up</string>
+    <string name="behavior_background_restarts_desc">Started background work again and again although you hardly opened it. Every start wakes the phone and costs battery.</string>
+    <string name="behavior_heats_device_title">Heats up your phone</string>
+    <string name="behavior_heats_device_desc">Was running while the battery was hot, mostly while you weren\'t using it. Heat drains the battery faster and wears it out.</string>
+    <string name="behavior_unused_storage_title">Unused but large</string>
+    <string name="behavior_unused_storage_desc">Takes a lot of space, but you haven\'t opened it for over a month. Uninstalling it frees storage, which keeps the phone fast.</string>
 </resources>

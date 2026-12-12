@@ -35,7 +35,15 @@ data class AppProfile(
      * its icon. Apps that never had an icon (plugins, keyboards, companion services) are false.
      */
     val launcherIconDisabled: Boolean = false,
+    /** Size of the installed app itself (APK, libraries, compiled code), from StorageStatsManager. */
+    val appBytes: Long = 0L,
+    /** Size of the app's data, which includes [cacheBytes], from StorageStatsManager. */
+    val dataBytes: Long = 0L,
 ) {
+    /** Everything the app takes on the device: the app plus its data (cache included). */
+    val storageBytes: Long
+        get() = appBytes + dataBytes
+
     /** True when the app did not come from a known store (Play / OEM store). */
     val isSideloaded: Boolean
         get() = !isSystemApp && (installerPackage == null || installerPackage !in TRUSTED_INSTALLERS)
@@ -106,12 +114,33 @@ enum class UsageEventType {
     SCREEN_NON_INTERACTIVE,
     KEYGUARD_SHOWN,
     KEYGUARD_HIDDEN,
+
+    /** The system moved the app to another App Standby bucket (see [UsageEventRecord.standbyBucket]). */
+    STANDBY_BUCKET_CHANGED,
+}
+
+/**
+ * App Standby buckets, from most to least used. The system puts each app in one based on how
+ * recently and how often the user opens it, and limits background work more in the lower ones.
+ */
+enum class StandbyBucket {
+    ACTIVE,
+    WORKING_SET,
+    FREQUENT,
+    RARE,
+    RESTRICTED,
+    ;
+
+    /** The system considers the app rarely used (or restricts it already). */
+    val isRarelyUsed: Boolean get() = this >= RARE
 }
 
 data class UsageEventRecord(
     val packageName: String,
     val type: UsageEventType,
     val timestamp: Long,
+    /** The new bucket of a [UsageEventType.STANDBY_BUCKET_CHANGED] event; null for other events. */
+    val standbyBucket: StandbyBucket? = null,
 )
 
 /** A periodic sample of device-wide vitals, recorded by the background sampler. */
@@ -155,4 +184,19 @@ data class AppIssueRecord(
     val packageName: String,
     val type: AppIssueType,
     val timestamp: Long,
+)
+
+/**
+ * How smoothly Perfsentient itself ran during one visit, as a rough signal of how the device copes.
+ * A phone that drops many frames or takes long to open a light app is short on CPU, memory or cool.
+ */
+data class ResponsivenessSample(
+    /** When the visit ended. */
+    val timestamp: Long,
+    /** Frames drawn during the visit. */
+    val frameCount: Int,
+    /** Frames that missed their display deadline (visible stutter). */
+    val jankyFrameCount: Int,
+    /** Time from process start to the first frame, for a cold start; null otherwise. */
+    val startupMs: Long? = null,
 )

@@ -165,4 +165,22 @@
         <item quantity="many">%1$d plantages aujourd\'hui</item>
         <item quantity="other">%1$d plantages aujourd\'hui</item>
     </plurals>
+    <plurals name="report_value_restarts">
+        <item quantity="one">A lancé des tâches en arrière-plan %1$d fois</item>
+        <item quantity="many">A lancé des tâches en arrière-plan %1$d fois</item>
+        <item quantity="other">A lancé des tâches en arrière-plan %1$d fois</item>
+    </plurals>
+    <string name="report_value_hot_time">%1$s d\'activité avec la batterie chaude</string>
+    <string name="report_value_unused_storage">%1$s, pas ouverte depuis plus d\'un mois</string>
+    <string name="report_issue_janky_ui_title">Écrans saccadés</string>
+    <string name="report_issue_janky_ui">%1$.1f %% des images de Perfsentient étaient en retard. Le téléphone peine même avec une application légère : fermez les applications inutiles, libérez de l\'espace ou redémarrez-le.</string>
+    <string name="report_issue_slow_start_title">Lent à ouvrir les applications</string>
+    <string name="report_issue_slow_start">Perfsentient a mis %1$.1f s à démarrer. Une application légère devrait s\'ouvrir en une seconde environ ; le téléphone manque de mémoire ou est occupé.</string>
+    <plurals name="report_ignored_hidden">
+        <item quantity="one">%1$d comportement ignoré masqué · Gérer</item>
+        <item quantity="many">%1$d comportements ignorés masqués · Gérer</item>
+        <item quantity="other">%1$d comportements ignorés masqués · Gérer</item>
+    </plurals>
+    <string name="report_sheet_ignore_behavior">Ignorer pour cette application</string>
+    <string name="report_ignored_message">%1$s n\'est plus signalé pour %2$s</string>
 </resources>

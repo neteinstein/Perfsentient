@@ -150,4 +150,20 @@
         <item quantity="one">%1$d Absturz heute</item>
         <item quantity="other">%1$d Abstürze heute</item>
     </plurals>
+    <plurals name="report_value_restarts">
+        <item quantity="one">Hat %1$d-mal Hintergrundarbeit gestartet</item>
+        <item quantity="other">Hat %1$d-mal Hintergrundarbeit gestartet</item>
+    </plurals>
+    <string name="report_value_hot_time">%1$s aktiv bei heißem Akku</string>
+    <string name="report_value_unused_storage">%1$s, seit über einem Monat nicht geöffnet</string>
+    <string name="report_issue_janky_ui_title">Ruckelnde Bildschirme</string>
+    <string name="report_issue_janky_ui">%1$.1f %% der Bilder von Perfsentient kamen zu spät. Das Handy kommt selbst mit einer leichten App kaum mit: Schließen Sie unnötige Apps, schaffen Sie Speicherplatz oder starten Sie es neu.</string>
+    <string name="report_issue_slow_start_title">Öffnet Apps langsam</string>
+    <string name="report_issue_slow_start">Perfsentient brauchte %1$.1f s für einen Kaltstart. Eine leichte App sollte in etwa einer Sekunde öffnen; das Handy hat zu wenig Speicher oder ist ausgelastet.</string>
+    <plurals name="report_ignored_hidden">
+        <item quantity="one">%1$d ignoriertes Verhalten ausgeblendet · Verwalten</item>
+        <item quantity="other">%1$d ignorierte Verhaltensweisen ausgeblendet · Verwalten</item>
+    </plurals>
+    <string name="report_sheet_ignore_behavior">Bei dieser App ignorieren</string>
+    <string name="report_ignored_message">%1$s wird für %2$s nicht mehr gemeldet</string>
 </resources>

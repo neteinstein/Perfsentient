@@ -2,6 +2,7 @@ package org.neteinstein.perfsentient.core.domain.analysis
 
 import org.neteinstein.perfsentient.core.common.BYTES_IN_GB
 import org.neteinstein.perfsentient.core.common.BYTES_IN_MB
+import org.neteinstein.perfsentient.core.common.MILLIS_IN_DAY
 import org.neteinstein.perfsentient.core.common.MILLIS_IN_HOUR
 import org.neteinstein.perfsentient.core.common.MILLIS_IN_MINUTE
 import org.neteinstein.perfsentient.core.common.MILLIS_IN_SECOND
@@ -78,4 +79,27 @@ data class DetectionThresholds(
     val batteryMinOpenMsForRate: Long = 5 * MILLIS_IN_MINUTE,
     /** Share of an app's battery spent off screen from which it is "mostly in background". */
     val batteryMostlyBackgroundRatio: Float = 0.5f,
+    /** An app opened at most this many times in the window counts as barely used. */
+    val rarelyUsedLaunches: Int = 2,
+    /** Foreground-service starts in a day by a barely used app (one every ~hour / ~20 min). */
+    val backgroundRestartsMediumCount: Int = 24,
+    val backgroundRestartsHighCount: Int = 72,
+    /** From this battery temperature the phone counts as hot (Android starts warning at about 45 °C). */
+    val hotBatteryC: Float = 40f,
+    /** Time running off screen while the battery was hot. */
+    val heatBackgroundMediumMs: Long = 30 * MILLIS_IN_MINUTE,
+    val heatBackgroundHighMs: Long = 2 * MILLIS_IN_HOUR,
+    /** Time on screen while the battery was hot; only reported as low (the user chose to use the app). */
+    val heatForegroundLowMs: Long = 45 * MILLIS_IN_MINUTE,
+    /** How far back "last used" looks, and how long an app must go unopened to count as unused. */
+    val unusedAppMs: Long = 30 * MILLIS_IN_DAY,
+    val unusedStorageLowBytes: Long = 1 * BYTES_IN_GB,
+    val unusedStorageMediumBytes: Long = 4 * BYTES_IN_GB,
+    /** Below this many frames the janky-frame share is too noisy. */
+    val jankMinFrames: Int = 300,
+    val jankMediumPercent: Float = 15f,
+    val jankHighPercent: Float = 30f,
+    /** Cold start of a light app; Android vitals calls 5 s excessive. */
+    val slowStartMediumMs: Long = 2_500,
+    val slowStartHighMs: Long = 5_000,
 )

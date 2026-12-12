@@ -69,6 +69,15 @@ enum class BehaviorType {
 
     /** Installed from outside a store shortly after SMS Toolbox flagged a scam text with a link. */
     SCAM_LINK_INSTALL,
+
+    /** Keeps starting background work (foreground services) although the user hardly opens it. */
+    BACKGROUND_RESTARTS,
+
+    /** Was running while the battery was hot, mostly while not on screen. */
+    HEATS_DEVICE,
+
+    /** Takes a lot of storage yet has not been opened for weeks. */
+    UNUSED_STORAGE,
 }
 
 /** Where a sideloaded app came from, stored as [Finding.value] of [BehaviorType.RISKY_INSTALL_SOURCE]. */
@@ -124,6 +133,12 @@ enum class DeviceIssueType {
 
     /** USB debugging is on. */
     USB_DEBUGGING,
+
+    /** Even a light app (Perfsentient itself) stutters: many frames missed their deadline. */
+    JANKY_UI,
+
+    /** Even a light app (Perfsentient itself) takes long to open from scratch. */
+    SLOW_APP_START,
 }
 
 data class DeviceIssue(
@@ -131,7 +146,7 @@ data class DeviceIssue(
     val severity: Severity,
     /**
      * Scaled value: drain in 1/10 %/h, temperature in 1/10 °C, thermal status, low-memory samples,
-     * days since the security patch.
+     * days since the security patch, janky frames in 1/10 %, start-up time in ms.
      */
     val value: Long,
 )
@@ -148,6 +163,10 @@ data class DeviceMetrics(
     val lowMemorySamples: Int,
     val totalBackgroundBytes: Long,
     val totalForegroundTimeMs: Long,
+    /** Share of Perfsentient's own frames that missed their deadline; 0 when too few were drawn. */
+    val jankyFramePercent: Float = 0f,
+    /** Median cold start of Perfsentient, in ms; 0 when it was not started from scratch in the window. */
+    val typicalStartupMs: Long = 0L,
 ) {
     companion object {
         val EMPTY = DeviceMetrics(0, 0f, 0f, 0f, 0, 0, 0, 0L, 0L)
@@ -177,6 +196,8 @@ data class DailyReport(
     val appsAnalysed: Int,
     /** Apps whose findings were left out because the user trusts them. Computed on read, never stored. */
     val hiddenTrustedApps: Int = 0,
+    /** Findings left out because the user ignores that behaviour for that app. Computed on read, never stored. */
+    val hiddenIgnoredFindings: Int = 0,
     /** Estimated battery use per app. Not a finding: trusted apps stay in it. */
     val battery: BatteryBreakdown = BatteryBreakdown.EMPTY,
     /** Scam texts SMS Toolbox flagged in the window, when it is connected. Does not affect the score. */
@@ -190,9 +211,10 @@ data class DailyReport(
 }
 
 /**
- * An app that was flagged in the retained report history (or is on the allowlist), with its
- * [isTrusted] state. Used by the Apps tab. [findings] holds the latest finding per behaviour
- * type; it is empty for a trusted app that is no longer in any retained report.
+ * An app that was flagged in the retained report history (or is on the allowlist, or has an
+ * ignored behaviour), with its [isTrusted] state. Used by the Apps tab. [findings] holds the
+ * latest finding per behaviour type, ignored ones included; it is empty for an app that is no
+ * longer in any retained report.
  */
 data class FlaggedApp(
     val packageName: String,
@@ -201,6 +223,15 @@ data class FlaggedApp(
     val lastFlagged: LocalDate?,
     val daysFlagged: Int,
     val isTrusted: Boolean,
+    /** Behaviours the user ignores for this app; they are left out of reports and the score. */
+    val ignoredBehaviors: Set<BehaviorType> = emptySet(),
 ) {
-    val worstSeverity: Severity? get() = findings.maxOfOrNull { it.severity }
+    /** The findings whose behaviour is not ignored (a trusted app keeps them; [isTrusted] says it is left out). */
+    val activeFindings: List<Finding>
+        get() = findings.filterNot { it.type in ignoredBehaviors }
+
+    /** Worst severity among [activeFindings]; null when every behaviour is ignored or nothing was found. */
+    val worstSeverity: Severity? get() = activeFindings.maxOfOrNull { it.severity }
+
+    fun isIgnored(type: BehaviorType): Boolean = type in ignoredBehaviors
 }

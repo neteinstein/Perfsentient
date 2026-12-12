@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="apps_title">Apps</string>
-    <string name="apps_subtitle">Todas las apps señaladas ahora o en los últimos 30 días. Toca una para confiar en ella o dejar de hacerlo.</string>
+    <string name="apps_subtitle">Todas las apps señaladas ahora o en los últimos 30 días. Toca una para confiar en ella o para ignorar solo uno de sus comportamientos.</string>
     <string name="apps_empty">Todavía no se ha señalado ninguna app. Las apps que se porten mal aparecerán aquí.</string>
     <string name="apps_trusted_chip">De confianza</string>
     <string name="apps_never_flagged">Sin avisos recientes</string>
@@ -17,4 +17,8 @@
     <string name="apps_sheet_untrust_hint">Confías en esta app. Si dejas de hacerlo, sus problemas volverán a aparecer en tus informes.</string>
     <string name="apps_sheet_no_findings">Sin problemas en los últimos 30 días.</string>
     <string name="apps_sheet_flagged_summary">%1$s · %2$s</string>
+    <string name="apps_ignored_chip">Ignorado</string>
+    <string name="apps_sheet_ignore">Ignorar en esta app</string>
+    <string name="apps_sheet_unignore">Volver a avisar</string>
+    <string name="apps_sheet_ignore_hint">Ignorar un comportamiento deja de avisar solo de ese. Todo lo demás que hace esta app se sigue vigilando.</string>
 </resources>

@@ -15,6 +15,7 @@ import org.neteinstein.perfsentient.core.domain.analysis.TrustedAppsFilter
 import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.DeviceIssueType
 import org.neteinstein.perfsentient.core.model.DeviceSecurityPosture
+import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.ScamMessageKind
 import org.neteinstein.perfsentient.core.model.ScamMessageSignal
 import org.neteinstein.perfsentient.core.model.ScamMessageSummary
@@ -25,6 +26,7 @@ import org.neteinstein.perfsentient.core.testing.FakeAppInventoryRepository
 import org.neteinstein.perfsentient.core.testing.FakeDeviceSecurityRepository
 import org.neteinstein.perfsentient.core.testing.FakeNotificationStatsRepository
 import org.neteinstein.perfsentient.core.testing.FakeReportRepository
+import org.neteinstein.perfsentient.core.testing.FakeResponsivenessRepository
 import org.neteinstein.perfsentient.core.testing.FakeScamMessageRepository
 import org.neteinstein.perfsentient.core.testing.FakeTimeProvider
 import org.neteinstein.perfsentient.core.testing.FakeTrustedAppsRepository
@@ -43,6 +45,7 @@ class GenerateDailyReportUseCaseTest {
     private val scamMessages = FakeScamMessageRepository()
     private val reports = FakeReportRepository()
     private val trusted = FakeTrustedAppsRepository()
+    private val responsiveness = FakeResponsivenessRepository()
     private val thresholds = DetectionThresholds()
     private val calculator = HealthScoreCalculator()
     private val now = time.now().toEpochMilli()
@@ -56,6 +59,7 @@ class GenerateDailyReportUseCaseTest {
         scamMessageRepository = scamMessages,
         reportRepository = reports,
         trustedAppsRepository = trusted,
+        responsivenessRepository = responsiveness,
         behaviorAnalyzer = BehaviorAnalyzer(thresholds),
         deviceHealthAnalyzer = DeviceHealthAnalyzer(thresholds),
         batteryAttributor = BatteryAttributor(thresholds),
@@ -180,6 +184,35 @@ class GenerateDailyReportUseCaseTest {
         val stored = reports.observeLatest().first()!!
         assertTrue("raw findings are persisted", stored.findings.any { it.packageName == "spammer" })
         assertTrue(report.score > stored.score)
+    }
+
+    @Test
+    fun `an ignored behaviour is left out but the app's other behaviours still count`() = runTest {
+        inventory.apps = listOf(TestData.app("spammer", overlay = true, launcher = false, installer = null))
+        repeat(150) { notifications.increment("spammer", now) }
+        trusted.ignore(IgnoredBehavior("spammer", "Spammer", BehaviorType.NOTIFICATION_SPAM))
+
+        val report = useCase()
+
+        assertTrue(report.findings.none { it.type == BehaviorType.NOTIFICATION_SPAM })
+        assertTrue("other behaviours of the app are still reported", report.findings.any { it.packageName == "spammer" })
+        assertEquals(1, report.hiddenIgnoredFindings)
+        assertEquals(0, report.hiddenTrustedApps)
+        val stored = reports.observeLatest().first()!!
+        assertTrue("raw findings are persisted", stored.findings.any { it.type == BehaviorType.NOTIFICATION_SPAM })
+    }
+
+    @Test
+    fun `last use looks back a month and our own stutter becomes a device issue`() = runTest {
+        inventory.apps = listOf(TestData.app("calculator"))
+        responsiveness.save(TestData.responsiveness(now - HOUR, frames = 400, janky = 200, startupMs = 1_000))
+
+        val report = useCase()
+
+        assertEquals(now - thresholds.unusedAppMs to now, usage.lastUsedWindow)
+        assertEquals(50f, report.metrics.jankyFramePercent)
+        assertEquals(1_000L, report.metrics.typicalStartupMs)
+        assertTrue(report.deviceIssues.any { it.type == DeviceIssueType.JANKY_UI })
     }
 }
 

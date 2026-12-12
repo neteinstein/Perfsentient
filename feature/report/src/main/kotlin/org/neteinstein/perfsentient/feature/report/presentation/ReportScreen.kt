@@ -38,10 +38,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
+import org.neteinstein.perfsentient.core.designsystem.behavior.presentation
 import org.neteinstein.perfsentient.core.designsystem.component.SectionHeader
 import org.neteinstein.perfsentient.core.designsystem.component.staggeredEntrance
 import org.neteinstein.perfsentient.core.domain.usecase.MonitoringState
 import org.neteinstein.perfsentient.core.model.BatterySort
+import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.feature.report.R
 import org.neteinstein.perfsentient.feature.report.presentation.component.AllClearCard
 import org.neteinstein.perfsentient.feature.report.presentation.component.AppOffenderCard
@@ -51,6 +53,7 @@ import org.neteinstein.perfsentient.feature.report.presentation.component.Batter
 import org.neteinstein.perfsentient.feature.report.presentation.component.DeviceIssueCard
 import org.neteinstein.perfsentient.feature.report.presentation.component.EmptyReportCard
 import org.neteinstein.perfsentient.feature.report.presentation.component.HistoryCard
+import org.neteinstein.perfsentient.feature.report.presentation.component.IgnoredBehaviorsHiddenNote
 import org.neteinstein.perfsentient.feature.report.presentation.component.OffenderDetailsSheet
 import org.neteinstein.perfsentient.feature.report.presentation.component.ReportHeader
 import org.neteinstein.perfsentient.feature.report.presentation.component.ScamMessagesCard
@@ -59,7 +62,12 @@ import org.neteinstein.perfsentient.feature.report.presentation.component.Truste
 import org.neteinstein.perfsentient.feature.report.presentation.component.VitalsGrid
 
 @Composable
-fun ReportRoute(onOpenSettings: () -> Unit, modifier: Modifier = Modifier, viewModel: ReportViewModel = koinViewModel()) {
+fun ReportRoute(
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+    onOpenApps: () -> Unit = {},
+    viewModel: ReportViewModel = koinViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalResources.current
@@ -75,6 +83,18 @@ fun ReportRoute(onOpenSettings: () -> Unit, modifier: Modifier = Modifier, viewM
                     )
                     if (result == SnackbarResult.ActionPerformed) viewModel.onUndoTrust(event.packageName)
                 }
+
+                is ReportEvent.BehaviorIgnored -> {
+                    val result = snackbar.showSnackbar(
+                        message = resources.getString(
+                            R.string.report_ignored_message,
+                            resources.getString(event.type.presentation.title),
+                            event.label,
+                        ),
+                        actionLabel = resources.getString(R.string.report_trusted_undo),
+                    )
+                    if (result == SnackbarResult.ActionPerformed) viewModel.onUndoIgnore(event.packageName, event.type)
+                }
             }
         }
     }
@@ -85,6 +105,8 @@ fun ReportRoute(onOpenSettings: () -> Unit, modifier: Modifier = Modifier, viewM
             onOpenSettings = onOpenSettings,
             onTrustApp = viewModel::onTrustApp,
             onBatterySortChange = viewModel::onBatterySortChange,
+            onIgnoreBehavior = viewModel::onIgnoreBehavior,
+            onOpenApps = onOpenApps,
         )
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(16.dp))
     }
@@ -98,6 +120,8 @@ internal fun ReportScreen(
     onTrustApp: (packageName: String, label: String) -> Unit,
     modifier: Modifier = Modifier,
     onBatterySortChange: (BatterySort) -> Unit = {},
+    onIgnoreBehavior: (packageName: String, label: String, type: BehaviorType) -> Unit = { _, _, _ -> },
+    onOpenApps: () -> Unit = {},
 ) {
     AnimatedContent(
         targetState = state.isLoading,
@@ -108,7 +132,7 @@ internal fun ReportScreen(
         if (loading) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         } else {
-            ReportContent(state, onAnalyseNow, onOpenSettings, onTrustApp, onBatterySortChange)
+            ReportContent(state, onAnalyseNow, onOpenSettings, onTrustApp, onBatterySortChange, onIgnoreBehavior, onOpenApps)
         }
     }
 }
@@ -120,6 +144,8 @@ private fun ReportContent(
     onOpenSettings: () -> Unit,
     onTrustApp: (packageName: String, label: String) -> Unit,
     onBatterySortChange: (BatterySort) -> Unit,
+    onIgnoreBehavior: (packageName: String, label: String, type: BehaviorType) -> Unit,
+    onOpenApps: () -> Unit,
 ) {
     val report = state.report
     var selectedPackage by rememberSaveable { mutableStateOf<String?>(null) }
@@ -187,6 +213,9 @@ private fun ReportContent(
             if (report.hiddenTrustedApps > 0) {
                 item(key = "trusted_hidden") { TrustedAppsHiddenNote(report.hiddenTrustedApps, onOpenSettings, itemModifier) }
             }
+            if (report.hiddenIgnoredFindings > 0) {
+                item(key = "ignored_hidden") { IgnoredBehaviorsHiddenNote(report.hiddenIgnoredFindings, onOpenApps, itemModifier) }
+            }
             item(key = "vitals_header") { SectionHeader(stringResource(R.string.report_section_vitals), itemModifier) }
             item(key = "vitals") { VitalsGrid(report, itemModifier) }
             item(key = "battery_header") {
@@ -216,6 +245,8 @@ private fun ReportContent(
                 selectedPackage = null
                 onTrustApp(selected.packageName, selected.appLabel)
             },
+            // The finding leaves the report at once; the sheet closes by itself when it was the last one.
+            onIgnore = { finding -> onIgnoreBehavior(finding.packageName, finding.appLabel, finding.type) },
             onDismiss = { selectedPackage = null },
         )
     }

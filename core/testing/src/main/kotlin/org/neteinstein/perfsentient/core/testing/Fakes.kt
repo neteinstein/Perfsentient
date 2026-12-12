@@ -12,6 +12,7 @@ import org.neteinstein.perfsentient.core.domain.repository.NotificationStatsRepo
 import org.neteinstein.perfsentient.core.domain.repository.ParentalReviewRepository
 import org.neteinstein.perfsentient.core.domain.repository.PermissionRepository
 import org.neteinstein.perfsentient.core.domain.repository.ReportRepository
+import org.neteinstein.perfsentient.core.domain.repository.ResponsivenessRepository
 import org.neteinstein.perfsentient.core.domain.repository.ScamMessageRepository
 import org.neteinstein.perfsentient.core.domain.repository.SecurityWatchRepository
 import org.neteinstein.perfsentient.core.domain.repository.SettingsRepository
@@ -21,11 +22,13 @@ import org.neteinstein.perfsentient.core.domain.repository.VitalsRepository
 import org.neteinstein.perfsentient.core.model.AppIssueRecord
 import org.neteinstein.perfsentient.core.model.AppProfile
 import org.neteinstein.perfsentient.core.model.AppUsage
+import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.CapabilityHolders
 import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.DeviceContext
 import org.neteinstein.perfsentient.core.model.DeviceSecurityPosture
 import org.neteinstein.perfsentient.core.model.GrantMode
+import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.NetworkUsage
 import org.neteinstein.perfsentient.core.model.PackageChangeCursor
 import org.neteinstein.perfsentient.core.model.PackageChanges
@@ -33,6 +36,7 @@ import org.neteinstein.perfsentient.core.model.ParentalSettings
 import org.neteinstein.perfsentient.core.model.PermissionState
 import org.neteinstein.perfsentient.core.model.PermissionType
 import org.neteinstein.perfsentient.core.model.ReportTime
+import org.neteinstein.perfsentient.core.model.ResponsivenessSample
 import org.neteinstein.perfsentient.core.model.ScamMessageSignal
 import org.neteinstein.perfsentient.core.model.SecurityWatchState
 import org.neteinstein.perfsentient.core.model.SmsPartnerStatus
@@ -104,9 +108,22 @@ class FakeParentalReviewRepository(initial: Set<String> = emptySet()) : Parental
     }
 }
 
-class FakeTrustedAppsRepository(initial: List<TrustedApp> = emptyList()) : TrustedAppsRepository {
+class FakeTrustedAppsRepository(
+    initial: List<TrustedApp> = emptyList(),
+    initialIgnored: List<IgnoredBehavior> = emptyList(),
+) : TrustedAppsRepository {
     val state = MutableStateFlow(initial)
+    val ignoredState = MutableStateFlow(initialIgnored)
     override val trustedApps: Flow<List<TrustedApp>> = state
+    override val ignoredBehaviors: Flow<List<IgnoredBehavior>> = ignoredState
+
+    override suspend fun ignore(behavior: IgnoredBehavior) {
+        ignoredState.value = ignoredState.value.filterNot { it.packageName == behavior.packageName && it.type == behavior.type } + behavior
+    }
+
+    override suspend fun unignore(packageName: String, type: BehaviorType) {
+        ignoredState.value = ignoredState.value.filterNot { it.packageName == packageName && it.type == type }
+    }
 
     override suspend fun trust(app: TrustedApp) {
         state.value = state.value.filterNot { it.packageName == app.packageName } + app
@@ -141,6 +158,7 @@ class FakeUsageRepository(
     var events: List<UsageEventRecord> = emptyList(),
     var network: List<NetworkUsage> = emptyList(),
     var appIssues: List<AppIssueRecord> = emptyList(),
+    var lastUsed: Map<String, Long> = emptyMap(),
 ) : UsageRepository {
     var failWith: Throwable? = null
 
@@ -161,6 +179,32 @@ class FakeUsageRepository(
     override suspend fun getNetworkUsage(startMs: Long, endMs: Long): List<NetworkUsage> = network
 
     override suspend fun getAppIssues(startMs: Long, endMs: Long): List<AppIssueRecord> = appIssues
+
+    /** The (start, end) window of the last [getLastUsed] call. */
+    var lastUsedWindow: Pair<Long, Long>? = null
+        private set
+
+    override suspend fun getLastUsed(startMs: Long, endMs: Long): Map<String, Long> {
+        lastUsedWindow = startMs to endMs
+        return lastUsed
+    }
+}
+
+class FakeResponsivenessRepository : ResponsivenessRepository {
+    val samples = mutableListOf<ResponsivenessSample>()
+    var deletedBefore: Long? = null
+
+    override suspend fun save(sample: ResponsivenessSample) {
+        samples += sample
+    }
+
+    override suspend fun getSamples(startMs: Long, endMs: Long): List<ResponsivenessSample> =
+        samples.filter { it.timestamp in startMs..endMs }
+
+    override suspend fun deleteOlderThan(timestampMs: Long) {
+        deletedBefore = timestampMs
+        samples.removeAll { it.timestamp < timestampMs }
+    }
 }
 
 class FakeAppInventoryRepository(

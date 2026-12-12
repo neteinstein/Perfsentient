@@ -165,4 +165,22 @@
         <item quantity="many">%1$d cierres inesperados hoy</item>
         <item quantity="other">%1$d cierres inesperados hoy</item>
     </plurals>
+    <plurals name="report_value_restarts">
+        <item quantity="one">Inició tareas en segundo plano %1$d vez</item>
+        <item quantity="many">Inició tareas en segundo plano %1$d veces</item>
+        <item quantity="other">Inició tareas en segundo plano %1$d veces</item>
+    </plurals>
+    <string name="report_value_hot_time">%1$s en marcha con la batería caliente</string>
+    <string name="report_value_unused_storage">%1$s, sin abrir desde hace más de un mes</string>
+    <string name="report_issue_janky_ui_title">Pantallas a tirones</string>
+    <string name="report_issue_janky_ui">El %1$.1f%% de los fotogramas de Perfsentient llegaron tarde. El teléfono va justo incluso con una app ligera: cierra las apps que no necesites, libera espacio o reinícialo.</string>
+    <string name="report_issue_slow_start_title">Tarda en abrir apps</string>
+    <string name="report_issue_slow_start">Perfsentient tardó %1$.1f s en abrirse desde cero. Una app ligera debería abrirse en un segundo más o menos; al teléfono le falta memoria o está ocupado.</string>
+    <plurals name="report_ignored_hidden">
+        <item quantity="one">%1$d comportamiento ignorado oculto · Gestionar</item>
+        <item quantity="many">%1$d comportamientos ignorados ocultos · Gestionar</item>
+        <item quantity="other">%1$d comportamientos ignorados ocultos · Gestionar</item>
+    </plurals>
+    <string name="report_sheet_ignore_behavior">Ignorar en esta app</string>
+    <string name="report_ignored_message">%1$s ya no se avisa para %2$s</string>
 </resources>

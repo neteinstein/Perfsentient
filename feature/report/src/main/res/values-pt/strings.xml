@@ -165,4 +165,22 @@
         <item quantity="many">%1$d falhas hoje</item>
         <item quantity="other">%1$d falhas hoje</item>
     </plurals>
+    <plurals name="report_value_restarts">
+        <item quantity="one">Iniciou trabalho em segundo plano %1$d vez</item>
+        <item quantity="many">Iniciou trabalho em segundo plano %1$d vezes</item>
+        <item quantity="other">Iniciou trabalho em segundo plano %1$d vezes</item>
+    </plurals>
+    <string name="report_value_hot_time">%1$s a funcionar com a bateria quente</string>
+    <string name="report_value_unused_storage">%1$s, sem ser aberta há mais de um mês</string>
+    <string name="report_issue_janky_ui_title">Ecrãs a engasgar</string>
+    <string name="report_issue_janky_ui">%1$.1f%% das imagens do Perfsentient chegaram atrasadas. O telemóvel tem dificuldades até com uma app leve: feche apps de que não precisa, liberte armazenamento ou reinicie-o.</string>
+    <string name="report_issue_slow_start_title">Abre apps devagar</string>
+    <string name="report_issue_slow_start">O Perfsentient demorou %1$.1f s a abrir de raiz. Uma app leve devia abrir em cerca de um segundo; o telemóvel tem pouca memória ou está ocupado.</string>
+    <plurals name="report_ignored_hidden">
+        <item quantity="one">%1$d comportamento ignorado oculto · Gerir</item>
+        <item quantity="many">%1$d comportamentos ignorados ocultos · Gerir</item>
+        <item quantity="other">%1$d comportamentos ignorados ocultos · Gerir</item>
+    </plurals>
+    <string name="report_sheet_ignore_behavior">Ignorar nesta app</string>
+    <string name="report_ignored_message">%1$s deixou de ser assinalado em %2$s</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="apps_title">Aplicații</string>
-    <string name="apps_subtitle">Toate aplicațiile semnalate acum sau în ultimele 30 de zile. Atingeți una pentru a o marca de încredere sau nu.</string>
+    <string name="apps_subtitle">Toate aplicațiile semnalate acum sau în ultimele 30 de zile. Atingeți una pentru a o marca de încredere sau pentru a ignora doar unul dintre comportamentele ei.</string>
     <string name="apps_empty">Nicio aplicație nu a fost semnalată încă. Aplicațiile problematice vor apărea aici.</string>
     <string name="apps_trusted_chip">De încredere</string>
     <string name="apps_never_flagged">Nesemnalată recent</string>
@@ -17,4 +17,8 @@
     <string name="apps_sheet_untrust_hint">Aveți încredere în această aplicație. Dacă renunțați, problemele ei vor apărea din nou în rapoarte.</string>
     <string name="apps_sheet_no_findings">Nicio problemă în ultimele 30 de zile.</string>
     <string name="apps_sheet_flagged_summary">%1$s · %2$s</string>
+    <string name="apps_ignored_chip">Ignorat</string>
+    <string name="apps_sheet_ignore">Ignorați pentru această aplicație</string>
+    <string name="apps_sheet_unignore">Semnalează din nou</string>
+    <string name="apps_sheet_ignore_hint">Ignorarea unui comportament oprește semnalarea doar a acestuia. Tot restul a ceea ce face aplicația este în continuare urmărit.</string>
 </resources>

@@ -16,6 +16,7 @@ import org.neteinstein.perfsentient.core.domain.analysis.DeviceSecurityAnalyzer
 import org.neteinstein.perfsentient.core.domain.analysis.HealthScoreCalculator
 import org.neteinstein.perfsentient.core.domain.analysis.TrustedAppsFilter
 import org.neteinstein.perfsentient.core.domain.usecase.GenerateDailyReportUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.IgnoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.MonitoringState
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveBatteryHistoryUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveLatestReportUseCase
@@ -23,9 +24,11 @@ import org.neteinstein.perfsentient.core.domain.usecase.ObserveMonitoringStateUs
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveReportHistoryUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveSettingsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.TrustAppUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.UnignoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UntrustAppUseCase
 import org.neteinstein.perfsentient.core.model.BatterySort
 import org.neteinstein.perfsentient.core.model.BehaviorType
+import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.TrustedApp
 import org.neteinstein.perfsentient.core.model.UserSettings
 import org.neteinstein.perfsentient.core.testing.FakeAppInventoryRepository
@@ -33,6 +36,7 @@ import org.neteinstein.perfsentient.core.testing.FakeDeviceSecurityRepository
 import org.neteinstein.perfsentient.core.testing.FakeNotificationStatsRepository
 import org.neteinstein.perfsentient.core.testing.FakePermissionRepository
 import org.neteinstein.perfsentient.core.testing.FakeReportRepository
+import org.neteinstein.perfsentient.core.testing.FakeResponsivenessRepository
 import org.neteinstein.perfsentient.core.testing.FakeScamMessageRepository
 import org.neteinstein.perfsentient.core.testing.FakeSettingsRepository
 import org.neteinstein.perfsentient.core.testing.FakeTimeProvider
@@ -72,6 +76,7 @@ class ReportViewModelTest {
             FakeScamMessageRepository(),
             reports,
             trusted,
+            FakeResponsivenessRepository(),
             BehaviorAnalyzer(thresholds),
             DeviceHealthAnalyzer(thresholds),
             BatteryAttributor(thresholds),
@@ -84,6 +89,8 @@ class ReportViewModelTest {
         ),
         trustApp = TrustAppUseCase(trusted),
         untrustApp = UntrustAppUseCase(trusted),
+        ignoreBehavior = IgnoreBehaviorUseCase(trusted),
+        unignoreBehavior = UnignoreBehaviorUseCase(trusted),
     )
 
     @Test
@@ -110,6 +117,30 @@ class ReportViewModelTest {
             assertEquals(100, state.report!!.score)
             assertEquals(listOf(40, 100), state.history.map { it.score })
             assertFalse(state.isGenerating)
+        }
+    }
+
+    @Test
+    fun `ignoring a behaviour hides only that finding, keeps the app and can be undone`() = runTest {
+        val overlay = TestData.finding("adware", BehaviorType.OVERLAY_ABUSE)
+        val spam = TestData.finding("adware", BehaviorType.NOTIFICATION_SPAM)
+        reports.save(TestData.report(findings = listOf(overlay, spam)))
+        val vm = viewModel()
+        vm.uiState.test {
+            assertEquals(2, expectMostRecentItem().report!!.findings.size)
+
+            vm.events.test {
+                vm.onIgnoreBehavior("adware", "Adware", BehaviorType.NOTIFICATION_SPAM)
+                assertEquals(ReportEvent.BehaviorIgnored("adware", "Adware", BehaviorType.NOTIFICATION_SPAM), awaitItem())
+            }
+            assertEquals(listOf(IgnoredBehavior("adware", "Adware", BehaviorType.NOTIFICATION_SPAM)), trusted.ignoredState.value)
+            val filtered = expectMostRecentItem().report!!
+            assertEquals(listOf(BehaviorType.OVERLAY_ABUSE), filtered.findings.map { it.type })
+            assertEquals(1, filtered.hiddenIgnoredFindings)
+            assertEquals(0, filtered.hiddenTrustedApps)
+
+            vm.onUndoIgnore("adware", BehaviorType.NOTIFICATION_SPAM)
+            assertEquals(2, expectMostRecentItem().report!!.findings.size)
         }
     }
 

@@ -14,8 +14,10 @@ import org.neteinstein.perfsentient.core.model.DeviceMetrics
 import org.neteinstein.perfsentient.core.model.Finding
 import org.neteinstein.perfsentient.core.model.NetworkUsage
 import org.neteinstein.perfsentient.core.model.PackageSource
+import org.neteinstein.perfsentient.core.model.ResponsivenessSample
 import org.neteinstein.perfsentient.core.model.SensitivePermission
 import org.neteinstein.perfsentient.core.model.Severity
+import org.neteinstein.perfsentient.core.model.StandbyBucket
 import org.neteinstein.perfsentient.core.model.UsageEventRecord
 import org.neteinstein.perfsentient.core.model.UsageEventType
 import org.neteinstein.perfsentient.core.model.Verdict
@@ -54,6 +56,8 @@ object TestData {
         defaultSms: Boolean = false,
         canInstallApps: Boolean = false,
         iconDisabled: Boolean = false,
+        appBytes: Long = 0,
+        dataBytes: Long = 0,
     ) = AppProfile(
         packageName = pkg,
         label = label,
@@ -74,6 +78,8 @@ object TestData {
         isDefaultSmsApp = defaultSms,
         canInstallApps = canInstallApps,
         launcherIconDisabled = iconDisabled,
+        appBytes = appBytes,
+        dataBytes = dataBytes,
     )
 
     fun usage(pkg: String, foregroundMs: Long = 0, serviceMs: Long = 0) = AppUsage(pkg, foregroundMs, serviceMs, 0)
@@ -89,6 +95,16 @@ object TestData {
     fun event(pkg: String, type: UsageEventType, at: Long) = UsageEventRecord(pkg, type, at)
 
     fun resumed(pkg: String, at: Long) = event(pkg, UsageEventType.ACTIVITY_RESUMED, at)
+
+    fun serviceStart(pkg: String, at: Long) = event(pkg, UsageEventType.FOREGROUND_SERVICE_START, at)
+
+    fun serviceStop(pkg: String, at: Long) = event(pkg, UsageEventType.FOREGROUND_SERVICE_STOP, at)
+
+    fun bucket(pkg: String, bucket: StandbyBucket, at: Long) =
+        UsageEventRecord(pkg, UsageEventType.STANDBY_BUCKET_CHANGED, at, standbyBucket = bucket)
+
+    fun responsiveness(at: Long, frames: Int = 0, janky: Int = 0, startupMs: Long? = null) =
+        ResponsivenessSample(at, frames, janky, startupMs)
 
     fun vital(
         at: Long,

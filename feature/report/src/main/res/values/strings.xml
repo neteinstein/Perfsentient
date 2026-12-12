@@ -159,4 +159,20 @@
         <item quantity="one">%1$d crash today</item>
         <item quantity="other">%1$d crashes today</item>
     </plurals>
+    <plurals name="report_value_restarts">
+        <item quantity="one">Started background work %1$d time</item>
+        <item quantity="other">Started background work %1$d times</item>
+    </plurals>
+    <string name="report_value_hot_time">%1$s running while the battery was hot</string>
+    <string name="report_value_unused_storage">%1$s, not opened for over a month</string>
+    <string name="report_issue_janky_ui_title">Stuttering screens</string>
+    <string name="report_issue_janky_ui">%1$.1f%% of Perfsentient\'s frames were late. The phone struggles even with a light app: close apps you don\'t need, free some storage or restart it.</string>
+    <string name="report_issue_slow_start_title">Slow to open apps</string>
+    <string name="report_issue_slow_start">Perfsentient took %1$.1f s to open from scratch. A light app should open in about a second; the phone is short on memory or busy.</string>
+    <plurals name="report_ignored_hidden">
+        <item quantity="one">%1$d ignored behaviour hidden · Manage</item>
+        <item quantity="other">%1$d ignored behaviours hidden · Manage</item>
+    </plurals>
+    <string name="report_sheet_ignore_behavior">Ignore for this app</string>
+    <string name="report_ignored_message">%1$s is no longer reported for %2$s</string>
 </resources>

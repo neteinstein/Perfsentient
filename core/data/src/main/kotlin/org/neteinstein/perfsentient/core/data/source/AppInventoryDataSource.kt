@@ -44,7 +44,7 @@ class AppInventoryDataSource(private val context: Context) {
         val launchers = launchers()
         val holders = capabilityHolders()
         val user: UserHandle = Process.myUserHandle()
-        return installedPackages().mapNotNull { info -> profileOf(info, launchers, holders) { app -> cacheBytes(app, user) } }
+        return installedPackages().mapNotNull { info -> profileOf(info, launchers, holders) { app -> storageOf(app, user) } }
     }
 
     /** Profiles of the installed apps among [packageNames], without storage stats (cheap enough for every sample). */
@@ -54,7 +54,7 @@ class AppInventoryDataSource(private val context: Context) {
         val holders = capabilityHolders()
         return packageNames.mapNotNull { pkg ->
             val info = runCatching { packageInfo(pkg) }.getOrNull() ?: return@mapNotNull null
-            profileOf(info, launchers, holders) { 0L }
+            profileOf(info, launchers, holders) { AppStorage.NONE }
         }
     }
 
@@ -88,12 +88,13 @@ class AppInventoryDataSource(private val context: Context) {
         info: PackageInfo,
         launchers: Launchers,
         holders: CapabilityHolders,
-        cacheBytes: (ApplicationInfo) -> Long,
+        storage: (ApplicationInfo) -> AppStorage,
     ): AppProfile? {
         val app = info.applicationInfo ?: return null
         val pkg = info.packageName
         val isSystem = app.flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
         val source = installSourceOf(pkg)
+        val sizes = if (isSystem) AppStorage.NONE else storage(app)
         return AppProfile(
             packageName = pkg,
             label = runCatching { app.loadLabel(pm).toString() }.getOrDefault(pkg),
@@ -105,7 +106,7 @@ class AppInventoryDataSource(private val context: Context) {
             isDeviceAdmin = pkg in holders.deviceAdmins,
             ignoresBatteryOptimizations = !isSystem && runCatching { power.isIgnoringBatteryOptimizations(pkg) }.getOrDefault(false),
             startsOnBoot = info.requestedPermissions?.contains(Manifest.permission.RECEIVE_BOOT_COMPLETED) == true,
-            cacheBytes = if (isSystem) 0L else cacheBytes(app),
+            cacheBytes = sizes.cacheBytes,
             firstInstallTime = info.firstInstallTime,
             initiatingPackage = source?.initiatingPackageName,
             packageSource = source.packageSource(),
@@ -115,6 +116,8 @@ class AppInventoryDataSource(private val context: Context) {
             isDefaultSmsApp = pkg == holders.defaultSms,
             canInstallApps = !isSystem && canInstallApps(app, info),
             launcherIconDisabled = app.enabled && pkg !in launchers.enabled && pkg in launchers.declared,
+            appBytes = sizes.appBytes,
+            dataBytes = sizes.dataBytes,
         )
     }
 
@@ -223,9 +226,17 @@ class AppInventoryDataSource(private val context: Context) {
         }
     }
 
-    private fun cacheBytes(app: ApplicationInfo, user: UserHandle): Long = runCatching {
-        storageStats.queryStatsForPackage(app.storageUuid, app.packageName, user).cacheBytes
-    }.getOrDefault(0L)
+    /** App, data and cache size; zeros without Usage access (StorageStatsManager needs it for other apps). */
+    private fun storageOf(app: ApplicationInfo, user: UserHandle): AppStorage = runCatching {
+        val stats = storageStats.queryStatsForPackage(app.storageUuid, app.packageName, user)
+        AppStorage(appBytes = stats.appBytes, dataBytes = stats.dataBytes, cacheBytes = stats.cacheBytes)
+    }.getOrDefault(AppStorage.NONE)
+
+    private data class AppStorage(val appBytes: Long, val dataBytes: Long, val cacheBytes: Long) {
+        companion object {
+            val NONE = AppStorage(0L, 0L, 0L)
+        }
+    }
 
     private companion object {
         /** AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES is hidden from the SDK; the op name is stable since Android 8. */

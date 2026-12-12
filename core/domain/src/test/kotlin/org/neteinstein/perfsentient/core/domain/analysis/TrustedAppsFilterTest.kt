@@ -3,9 +3,11 @@ package org.neteinstein.perfsentient.core.domain.analysis
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Test
+import org.neteinstein.perfsentient.core.model.Allowlist
 import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.DeviceIssue
 import org.neteinstein.perfsentient.core.model.DeviceIssueType
+import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.Severity
 import org.neteinstein.perfsentient.core.model.Verdict
 import org.neteinstein.perfsentient.core.testing.TestData.finding
@@ -55,5 +57,51 @@ class TrustedAppsFilterTest {
         assertEquals(100 - Severity.MEDIUM.weight, filtered.score)
         assertEquals(Verdict.GOOD, filtered.verdict)
         assertEquals(listOf(issue), filtered.deviceIssues)
+    }
+
+    @Test
+    fun `an ignored behaviour is removed while the app's other behaviours still count`() {
+        val allowlist = Allowlist(ignoredBehaviors = setOf(IgnoredBehavior("adware", "Adware", BehaviorType.HIDDEN_ICON)))
+
+        val filtered = filter.apply(raw, allowlist)
+
+        assertEquals(
+            listOf(BehaviorType.OVERLAY_ABUSE, BehaviorType.NOTIFICATION_SPAM, BehaviorType.PERSISTENT_BACKGROUND),
+            filtered.findings.map { it.type },
+        )
+        assertEquals(1, filtered.hiddenIgnoredFindings)
+        assertEquals(0, filtered.hiddenTrustedApps)
+        assertEquals(calculator.score(filtered.findings, filtered.deviceIssues), filtered.score)
+    }
+
+    @Test
+    fun `ignoring a behaviour of another app or another behaviour leaves the report untouched`() {
+        val allowlist = Allowlist(
+            ignoredBehaviors = setOf(
+                IgnoredBehavior("chat", "Chat", BehaviorType.OVERLAY_ABUSE),
+                IgnoredBehavior("calculator", "Calculator", BehaviorType.NOTIFICATION_SPAM),
+            ),
+        )
+        assertSame(raw, filter.apply(raw, allowlist))
+    }
+
+    @Test
+    fun `trusted apps and ignored behaviours are counted separately`() {
+        val allowlist = Allowlist(
+            trustedPackages = setOf("vpn"),
+            ignoredBehaviors = setOf(
+                IgnoredBehavior("chat", "Chat", BehaviorType.NOTIFICATION_SPAM),
+                // Trusting wins: an ignored behaviour of a trusted app is counted as trusted.
+                IgnoredBehavior("vpn", "VPN", BehaviorType.PERSISTENT_BACKGROUND),
+            ),
+        )
+
+        val filtered = filter.apply(raw, allowlist)
+
+        assertEquals(listOf("adware", "adware"), filtered.findings.map { it.packageName })
+        assertEquals(1, filtered.hiddenTrustedApps)
+        assertEquals(1, filtered.hiddenIgnoredFindings)
+        assertEquals(true, allowlist.hides(finding("vpn", BehaviorType.OUT_OF_CONTEXT_ADS)))
+        assertEquals(false, allowlist.hides(finding("chat", BehaviorType.OUT_OF_CONTEXT_ADS)))
     }
 }

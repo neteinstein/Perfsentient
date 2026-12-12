@@ -14,18 +14,22 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.neteinstein.perfsentient.core.designsystem.theme.PerfsentienceTheme
 import org.neteinstein.perfsentient.core.designsystem.theme.isDark
 import org.neteinstein.perfsentient.feature.monitoring.MonitoringContract
+import org.neteinstein.perfsentient.performance.ResponsivenessTracker
 import org.neteinstein.perfsentient.ui.PerfsentienceAppUi
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModel()
+    private val responsivenessTracker: ResponsivenessTracker by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
+        responsivenessTracker.attach(this, isFreshLaunch = savedInstanceState == null)
         splash.setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading }
         if (savedInstanceState == null) handleDeepLink(intent)
 

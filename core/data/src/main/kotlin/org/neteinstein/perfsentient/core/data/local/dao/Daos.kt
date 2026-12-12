@@ -8,6 +8,7 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 import org.neteinstein.perfsentient.core.data.local.entity.NotificationCountEntity
 import org.neteinstein.perfsentient.core.data.local.entity.ReportEntity
+import org.neteinstein.perfsentient.core.data.local.entity.ResponsivenessSampleEntity
 import org.neteinstein.perfsentient.core.data.local.entity.VitalSampleEntity
 
 @Dao
@@ -52,4 +53,16 @@ interface ReportDao {
 
     @Query("DELETE FROM reports WHERE day < :day")
     suspend fun deleteOlderThan(day: String)
+}
+
+@Dao
+interface ResponsivenessSampleDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(sample: ResponsivenessSampleEntity)
+
+    @Query("SELECT * FROM responsiveness_samples WHERE timestamp BETWEEN :start AND :end ORDER BY timestamp")
+    suspend fun between(start: Long, end: Long): List<ResponsivenessSampleEntity>
+
+    @Query("DELETE FROM responsiveness_samples WHERE timestamp < :timestamp")
+    suspend fun deleteOlderThan(timestamp: Long)
 }

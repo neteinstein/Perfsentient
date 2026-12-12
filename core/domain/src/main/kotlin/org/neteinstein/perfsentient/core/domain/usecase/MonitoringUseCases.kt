@@ -8,8 +8,10 @@ import org.neteinstein.perfsentient.core.common.TimeProvider
 import org.neteinstein.perfsentient.core.domain.repository.MonitoringScheduler
 import org.neteinstein.perfsentient.core.domain.repository.NotificationStatsRepository
 import org.neteinstein.perfsentient.core.domain.repository.PermissionRepository
+import org.neteinstein.perfsentient.core.domain.repository.ResponsivenessRepository
 import org.neteinstein.perfsentient.core.domain.repository.SettingsRepository
 import org.neteinstein.perfsentient.core.domain.repository.VitalsRepository
+import org.neteinstein.perfsentient.core.model.ResponsivenessSample
 import org.neteinstein.perfsentient.core.model.allRequiredGranted
 
 enum class MonitoringState { ACTIVE, WAITING_FOR_PERMISSIONS }
@@ -82,4 +84,32 @@ class RecordNotificationUseCase(
     private val timeProvider: TimeProvider,
 ) {
     suspend operator fun invoke(packageName: String) = repository.increment(packageName, timeProvider.now().toEpochMilli())
+}
+
+/**
+ * Saves how smoothly Perfsentient's own screens ran during a visit (frames drawn, frames that
+ * missed their deadline, cold-start time) and drops samples older than a week. Visits that drew
+ * nothing and were not a cold start are not stored.
+ */
+class RecordResponsivenessUseCase(
+    private val repository: ResponsivenessRepository,
+    private val timeProvider: TimeProvider,
+) {
+    suspend operator fun invoke(frameCount: Int, jankyFrameCount: Int, startupMs: Long?) {
+        if (frameCount <= 0 && startupMs == null) return
+        val now = timeProvider.now().toEpochMilli()
+        repository.save(
+            ResponsivenessSample(
+                timestamp = now,
+                frameCount = frameCount.coerceAtLeast(0),
+                jankyFrameCount = jankyFrameCount.coerceIn(0, frameCount.coerceAtLeast(0)),
+                startupMs = startupMs?.takeIf { it > 0 },
+            ),
+        )
+        repository.deleteOlderThan(now - RETENTION_HOURS * MILLIS_IN_HOUR)
+    }
+
+    private companion object {
+        const val RETENTION_HOURS = 24L * 7
+    }
 }

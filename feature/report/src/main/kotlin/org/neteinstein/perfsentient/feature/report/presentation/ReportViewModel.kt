@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.neteinstein.perfsentient.core.domain.usecase.GenerateDailyReportUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.IgnoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.MonitoringState
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveBatteryHistoryUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveLatestReportUseCase
@@ -20,9 +21,11 @@ import org.neteinstein.perfsentient.core.domain.usecase.ObserveMonitoringStateUs
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveReportHistoryUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveSettingsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.TrustAppUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.UnignoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UntrustAppUseCase
 import org.neteinstein.perfsentient.core.model.BatteryHistory
 import org.neteinstein.perfsentient.core.model.BatterySort
+import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.ReportTime
 
@@ -43,6 +46,9 @@ sealed interface ReportEvent {
 
     /** Shown as a snackbar with an "Undo" action. */
     data class AppTrusted(val packageName: String, val label: String) : ReportEvent
+
+    /** Shown as a snackbar with an "Undo" action. */
+    data class BehaviorIgnored(val packageName: String, val label: String, val type: BehaviorType) : ReportEvent
 }
 
 class ReportViewModel(
@@ -54,6 +60,8 @@ class ReportViewModel(
     private val generateDailyReport: GenerateDailyReportUseCase,
     private val trustApp: TrustAppUseCase,
     private val untrustApp: UntrustAppUseCase,
+    private val ignoreBehavior: IgnoreBehaviorUseCase,
+    private val unignoreBehavior: UnignoreBehaviorUseCase,
 ) : ViewModel() {
 
     private val generating = MutableStateFlow(false)
@@ -110,6 +118,18 @@ class ReportViewModel(
 
     fun onUndoTrust(packageName: String) {
         viewModelScope.launch { untrustApp(packageName) }
+    }
+
+    /** Stops reporting one behaviour of the app; its other behaviours stay in the report. */
+    fun onIgnoreBehavior(packageName: String, label: String, type: BehaviorType) {
+        viewModelScope.launch {
+            ignoreBehavior(packageName, label, type)
+            eventChannel.send(ReportEvent.BehaviorIgnored(packageName, label, type))
+        }
+    }
+
+    fun onUndoIgnore(packageName: String, type: BehaviorType) {
+        viewModelScope.launch { unignoreBehavior(packageName, type) }
     }
 
     fun onBatterySortChange(sort: BatterySort) {

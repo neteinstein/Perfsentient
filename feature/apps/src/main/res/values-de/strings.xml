@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="apps_title">Apps</string>
-    <string name="apps_subtitle">Alle Apps, die jetzt oder in den letzten 30 Tagen auffielen. Tippen Sie auf eine, um ihr zu vertrauen oder nicht.</string>
+    <string name="apps_subtitle">Alle Apps, die jetzt oder in den letzten 30 Tagen auffielen. Tippen Sie auf eine, um ihr zu vertrauen oder nur eines ihrer Verhalten zu ignorieren.</string>
     <string name="apps_empty">Noch keine App ist aufgefallen. Apps, die sich danebenbenehmen, erscheinen hier.</string>
     <string name="apps_trusted_chip">Vertraut</string>
     <string name="apps_never_flagged">In letzter Zeit unauffällig</string>
@@ -16,4 +16,8 @@
     <string name="apps_sheet_untrust_hint">Sie vertrauen dieser App. Wenn Sie das aufheben, erscheinen ihre Auffälligkeiten wieder in den Berichten.</string>
     <string name="apps_sheet_no_findings">Keine Auffälligkeiten in den letzten 30 Tagen.</string>
     <string name="apps_sheet_flagged_summary">%1$s · %2$s</string>
+    <string name="apps_ignored_chip">Ignoriert</string>
+    <string name="apps_sheet_ignore">Bei dieser App ignorieren</string>
+    <string name="apps_sheet_unignore">Wieder melden</string>
+    <string name="apps_sheet_ignore_hint">Wenn Sie ein Verhalten ignorieren, wird nur dieses nicht mehr gemeldet. Alles andere, was diese App tut, wird weiter überwacht.</string>
 </resources>
