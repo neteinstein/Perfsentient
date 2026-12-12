@@ -176,4 +176,18 @@
     <string name="report_history_subtitle">Your phone\'s daily score, out of 100</string>
     <string name="report_battery_open_short">%1$s open</string>
     <string name="report_battery_per_hour" translatable="false">%1$s/h</string>
+    <string name="report_value_known_spyware_cert">Signed like %1$s</string>
+    <string name="report_value_known_spyware_package">Same package name as %1$s</string>
+    <string name="report_value_play_protect">Play Protect: %1$s</string>
+    <string name="report_harm_ransomware">ransomware</string>
+    <string name="report_harm_phishing">phishing</string>
+    <string name="report_harm_trojan">trojan or backdoor</string>
+    <string name="report_harm_fraud">billing or call fraud</string>
+    <string name="report_harm_spyware">spyware or tracking</string>
+    <string name="report_harm_rooting">roots the phone</string>
+    <string name="report_harm_downloader">downloads harmful apps</string>
+    <string name="report_harm_spam">spam</string>
+    <string name="report_harm_data_collection">collects data without saying</string>
+    <string name="report_harm_uncommon">uncommon app</string>
+    <string name="report_harm_other">harmful app</string>
 </resources>

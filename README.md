@@ -55,6 +55,7 @@
 - 🔔 **One notification a day.** At a time you choose, it tells you whether the day was good or bad and how many apps caused trouble. Tap it to open the report.
 - 🚨 **Live security alerts.** Within about 15 minutes of a risky install (a fake app, a remote-access app installed during a call, an app that can read your codes), a high-priority notification names the app and what to do. Each app and behaviour alerts once; trusted apps never do. You can turn alerts off in Settings.
 - 🛡️ **Spots scam apps.** Apps installed from a link in a chat, look-alike names ("System Update", a fake bank or WhatsApp), remote-access apps installed during a call, apps that can read your one-time codes, and phone settings that make scams easier (no screen lock, an old security patch, USB debugging left on).
+- 🦠 **Known spyware and malware.** Installed apps are checked against a built-in copy of [Echap's stalkerware indicators](https://github.com/AssoEchap/stalkerware-indicators) (package names and signing certificates of 130+ stalkerware families), and against the verdicts Google Play Protect already has on the phone. Both checks run on the device. Sources and rules are in [docs/known-malware-research.md](docs/known-malware-research.md).
 - 🕵️ **Catches ad tricks.** Pop-up ads, ads after a phone call, apps drawing over other apps, and apps that hide their launcher icon.
 - 🔋 **Finds battery and data hogs.** Apps that run all day in the background, wake up at night, or use a lot of mobile data you never asked for.
 - 📊 **Battery vs time open.** For the last 7 days, which apps used the most battery next to how long you had them open, battery per hour open, and a "Mostly in background" tag for apps that drain it while you're not using them. Tap an app for its day-by-day chart. Android keeps exact per-app battery use private, so this is an estimate.
@@ -90,6 +91,8 @@
 | 🔑 | **Can read your codes** | Notification access, SMS permissions or default SMS app. Rated by install source; accessibility + overlay on top is the banking-trojan combination |
 | 🖥️ | **Remote access app** | AnyDesk, TeamViewer QuickSupport and similar installed in the last 72 h. High if installed during or just after a phone call |
 | 🎭 | **Look-alike app** | Not from a store but named like a system component, a bank or a popular app (case, accents and look-alike characters ignored) |
+| 🦠 | **Known stalkerware** | Package name or signing-certificate SHA-1 matches [Echap's stalkerware indicators](https://github.com/AssoEchap/stalkerware-indicators) (CC BY 4.0, bundled). High for a certificate match or a sideloaded app |
+| 🛡️ | **Flagged by Play Protect** | Listed by Google Play Protect as potentially harmful (`SafetyNetClient.listHarmfulApps`, answered by Play services on the phone). Medium for *uncommon*, *spam* and *data collection*, otherwise high |
 | 🔗📩 | **Installed after a scam text** | Needs SMS Toolbox connected: an app from outside a store installed within 2 h of a text SMS Toolbox flagged as a scam with a link. Always high; remote-access and risky installs in that window become high too |
 | 📥 | **Can install apps** | "Install unknown apps" allowed for a sideloaded app, a chat app or a browser |
 | 📊 | **Battery vs time open** (an estimate, not a finding) | Each battery drop between two 15-minute samples taken on battery (from the charge counter when the phone reports it) is shared between the apps open on screen and, at a lower weight, the apps running a foreground service at the time. The rest goes to "home screen & system" and "standby" |
@@ -110,7 +113,7 @@ flowchart LR
         direction LR
         S["⏱️ Every 15 min<br/>WorkManager sampler<br/><sub>battery · temp · memory</sub>"] --> DB[("🗄️ Room")]
         N["🔔 Notification listener<br/><sub>counts only</sub>"] --> DB
-        DB --> A["🧠 Behaviour analyser<br/><sub>17 app detectors + device checks</sub>"]
+        DB --> A["🧠 Behaviour analyser<br/><sub>app detectors + device checks</sub>"]
         U["📊 Usage events · network stats<br/>installed apps · storage"] --> A
         A --> R["🩺 Daily report<br/><sub>score · offenders · trend</sub>"]
         R --> X["🔔 One notification<br/>at your chosen time"]
@@ -144,6 +147,7 @@ flowchart LR
 - **No accounts, analytics or ads.**
 - **Counts, not content.** Notifications are counted per app. Their text is never read.
 - **SMS Toolbox shares metadata only, one way.** When you connect it, Perfsentient reads the time and kind of its scam warnings through a content provider that only apps signed by the same developer can open. Perfsentient never sends anything back and reads nothing from a copy signed by someone else.
+- **Known-malware checks stay local too.** The stalkerware list is built into the app. Play Protect verdicts are read from Google Play services on the phone; Perfsentient sends nothing to Google.
 - **Your data stays local.** Reports and samples are kept in a local Room database on the phone.
 
 ## 🏗️ Architecture
@@ -207,3 +211,8 @@ Requires **JDK 21** and the Android SDK (platform 37).
 - `PACKAGE_USAGE_STATS` and notification access are special permissions that the user turns on in system settings.
 - Listing texts, graphics, Data safety answers and declarations: [`store-listing/`](store-listing/README.md).
 - `QUERY_ALL_PACKAGES` needs the *Package visibility* declaration in Play Console. The core purpose is auditing installed apps, like antivirus and security apps do.
+
+## 🙏 Credits
+
+- Stalkerware indicators by [Echap](https://github.com/AssoEchap/stalkerware-indicators), licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to Kotlin by `scripts/update-stalkerware-indicators.py`, entries unchanged.

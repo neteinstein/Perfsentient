@@ -32,6 +32,7 @@ import org.neteinstein.perfsentient.core.data.source.AppInventoryDataSource
 import org.neteinstein.perfsentient.core.data.source.DeviceSecurityDataSource
 import org.neteinstein.perfsentient.core.data.source.DeviceVitalsDataSource
 import org.neteinstein.perfsentient.core.data.source.NetworkStatsDataSource
+import org.neteinstein.perfsentient.core.data.source.PlayProtectDataSource
 import org.neteinstein.perfsentient.core.data.source.SmsToolboxDataSource
 import org.neteinstein.perfsentient.core.data.source.SystemErrorLogDataSource
 import org.neteinstein.perfsentient.core.data.source.UsageStatsDataSource
@@ -79,6 +80,7 @@ val dataModule = module {
     single { SystemErrorLogDataSource(androidContext()) }
     singleOf(::DeviceVitalsDataSource)
     single { DeviceSecurityDataSource(androidContext()) }
+    single { PlayProtectDataSource(androidContext()) }
     single { SmsToolboxDataSource(androidContext()) }
 
     single<PermissionRepository> { PermissionRepositoryImpl(androidContext(), get()) }

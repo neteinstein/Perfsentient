@@ -10,10 +10,12 @@ import org.neteinstein.perfsentient.core.domain.analysis.detector.DataTheftRiskD
 import org.neteinstein.perfsentient.core.domain.analysis.detector.DeviceHeatDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.HiddenIconDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.ImpersonationDetector
+import org.neteinstein.perfsentient.core.domain.analysis.detector.KnownSpywareDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.NightActivityDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.NotificationSpamDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.OverlayAbuseDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.PersistentBackgroundDetector
+import org.neteinstein.perfsentient.core.domain.analysis.detector.PlayProtectDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.PopupAdsDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.RemoteAccessDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.RiskyInstallSourceDetector
@@ -21,6 +23,7 @@ import org.neteinstein.perfsentient.core.domain.analysis.detector.ScamChainDetec
 import org.neteinstein.perfsentient.core.domain.analysis.detector.StorageBloatDetector
 import org.neteinstein.perfsentient.core.domain.analysis.detector.UnusedStorageDetector
 import org.neteinstein.perfsentient.core.domain.scam.ScamSignalCatalog
+import org.neteinstein.perfsentient.core.domain.spyware.StalkerwareCatalog
 import org.neteinstein.perfsentient.core.model.Finding
 
 /** Runs every registered [BehaviorDetector] and de-duplicates the result. */
@@ -29,7 +32,8 @@ class BehaviorAnalyzer internal constructor(private val detectors: List<Behavior
     constructor(
         thresholds: DetectionThresholds,
         catalog: ScamSignalCatalog = ScamSignalCatalog(),
-    ) : this(defaultDetectors(thresholds, catalog))
+        stalkerware: StalkerwareCatalog = StalkerwareCatalog(),
+    ) : this(defaultDetectors(thresholds, catalog, stalkerware))
 
     fun analyze(input: AnalysisInput): List<Finding> = detectors
         .flatMap { it.detect(input) }
@@ -41,8 +45,11 @@ class BehaviorAnalyzer internal constructor(private val detectors: List<Behavior
         fun security(
             thresholds: DetectionThresholds,
             catalog: ScamSignalCatalog = ScamSignalCatalog(),
+            stalkerware: StalkerwareCatalog = StalkerwareCatalog(),
         ): BehaviorAnalyzer = BehaviorAnalyzer(
             listOf(
+                KnownSpywareDetector(stalkerware),
+                PlayProtectDetector(),
                 RiskyInstallSourceDetector(catalog, thresholds),
                 DataTheftRiskDetector(),
                 RemoteAccessDetector(thresholds, catalog),
@@ -57,7 +64,10 @@ class BehaviorAnalyzer internal constructor(private val detectors: List<Behavior
         fun defaultDetectors(
             thresholds: DetectionThresholds,
             catalog: ScamSignalCatalog = ScamSignalCatalog(),
+            stalkerware: StalkerwareCatalog = StalkerwareCatalog(),
         ): List<BehaviorDetector> = listOf(
+            KnownSpywareDetector(stalkerware),
+            PlayProtectDetector(),
             PopupAdsDetector(thresholds),
             AfterCallAdsDetector(thresholds),
             OverlayAbuseDetector(thresholds),

@@ -65,6 +65,8 @@ class ExpectedBehaviorCatalogTest {
             BehaviorType.REMOTE_ACCESS,
             BehaviorType.DEVICE_ADMIN,
             BehaviorType.CAN_INSTALL_APPS,
+            BehaviorType.KNOWN_SPYWARE,
+            BehaviorType.PLAY_PROTECT_HARMFUL,
         )
 
         ExpectedBehaviorCatalog.EXPECTED_BEHAVIORS.forEach { (role, types) ->

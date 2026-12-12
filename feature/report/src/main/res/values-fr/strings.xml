@@ -183,4 +183,18 @@
     <string name="report_ignored_message">%1$s n\'est plus signalé pour %2$s</string>
     <string name="report_history_subtitle">Le score quotidien de votre téléphone, sur 100</string>
     <string name="report_battery_open_short">ouverte %1$s</string>
+    <string name="report_value_known_spyware_cert">Signée comme %1$s</string>
+    <string name="report_value_known_spyware_package">Même nom de paquet que %1$s</string>
+    <string name="report_value_play_protect">Play Protect : %1$s</string>
+    <string name="report_harm_ransomware">rançongiciel</string>
+    <string name="report_harm_phishing">hameçonnage</string>
+    <string name="report_harm_trojan">cheval de Troie ou porte dérobée</string>
+    <string name="report_harm_fraud">fraude à la facturation ou aux appels</string>
+    <string name="report_harm_spyware">logiciel espion ou pistage</string>
+    <string name="report_harm_rooting">root le téléphone</string>
+    <string name="report_harm_downloader">télécharge des applis dangereuses</string>
+    <string name="report_harm_spam">spam</string>
+    <string name="report_harm_data_collection">collecte des données sans prévenir</string>
+    <string name="report_harm_uncommon">appli peu courante</string>
+    <string name="report_harm_other">appli dangereuse</string>
 </resources>

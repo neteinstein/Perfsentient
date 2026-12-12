@@ -11,6 +11,7 @@ import org.neteinstein.perfsentient.core.model.CapabilityHolders
 import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.DeviceContext
 import org.neteinstein.perfsentient.core.model.DeviceSecurityPosture
+import org.neteinstein.perfsentient.core.model.HarmfulAppVerdict
 import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.NetworkUsage
 import org.neteinstein.perfsentient.core.model.PackageChangeCursor
@@ -128,6 +129,9 @@ interface ScamMessageRepository {
 /** Screen lock, security patch and USB debugging state. */
 interface DeviceSecurityRepository {
     suspend fun posture(): DeviceSecurityPosture
+
+    /** Apps Google Play Protect lists as potentially harmful; empty without Play services or on any error. */
+    suspend fun harmfulApps(): List<HarmfulAppVerdict>
 }
 
 interface VitalsRepository {

@@ -6,6 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.neteinstein.perfsentient.core.domain.analysis.DetectionThresholds
 import org.neteinstein.perfsentient.core.domain.scam.ScamSignalCatalog
+import org.neteinstein.perfsentient.core.domain.spyware.StalkerwareCatalog
 import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.CapabilityHolders
 import org.neteinstein.perfsentient.core.model.PackageChangeCursor
@@ -18,6 +19,7 @@ import org.neteinstein.perfsentient.core.model.SmsPartnerStatus
 import org.neteinstein.perfsentient.core.model.TrustedApp
 import org.neteinstein.perfsentient.core.model.UserSettings
 import org.neteinstein.perfsentient.core.testing.FakeAppInventoryRepository
+import org.neteinstein.perfsentient.core.testing.FakeDeviceSecurityRepository
 import org.neteinstein.perfsentient.core.testing.FakeScamMessageRepository
 import org.neteinstein.perfsentient.core.testing.FakeSecurityWatchRepository
 import org.neteinstein.perfsentient.core.testing.FakeSettingsRepository
@@ -36,6 +38,7 @@ class CheckSecurityChangesUseCaseTest {
     private val trusted = FakeTrustedAppsRepository()
     private val settings = FakeSettingsRepository(UserSettings(monitoringEnabled = true))
     private val scamMessages = FakeScamMessageRepository()
+    private val security = FakeDeviceSecurityRepository()
 
     private val useCase = CheckSecurityChangesUseCase(
         inventoryRepository = inventory,
@@ -48,6 +51,8 @@ class CheckSecurityChangesUseCaseTest {
         dispatchers = TestDispatcherProvider(),
         thresholds = DetectionThresholds(),
         catalog = ScamSignalCatalog(),
+        deviceSecurityRepository = security,
+        stalkerware = StalkerwareCatalog(),
     )
 
     private val trojan = TestData.app(

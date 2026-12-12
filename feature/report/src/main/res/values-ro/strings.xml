@@ -183,4 +183,18 @@
     <string name="report_ignored_message">%1$s nu mai este semnalat pentru %2$s</string>
     <string name="report_history_subtitle">Scorul zilnic al telefonului, din 100</string>
     <string name="report_battery_open_short">deschisă %1$s</string>
+    <string name="report_value_known_spyware_cert">Semnată ca %1$s</string>
+    <string name="report_value_known_spyware_package">Același nume de pachet ca %1$s</string>
+    <string name="report_value_play_protect">Play Protect: %1$s</string>
+    <string name="report_harm_ransomware">ransomware</string>
+    <string name="report_harm_phishing">phishing</string>
+    <string name="report_harm_trojan">troian sau backdoor</string>
+    <string name="report_harm_fraud">fraudă cu facturare sau apeluri</string>
+    <string name="report_harm_spyware">spyware sau urmărire</string>
+    <string name="report_harm_rooting">face root telefonului</string>
+    <string name="report_harm_downloader">descarcă aplicații dăunătoare</string>
+    <string name="report_harm_spam">spam</string>
+    <string name="report_harm_data_collection">colectează date fără să spună</string>
+    <string name="report_harm_uncommon">aplicație neobișnuită</string>
+    <string name="report_harm_other">aplicație dăunătoare</string>
 </resources>

@@ -4,6 +4,7 @@ import java.time.ZoneOffset
 import org.neteinstein.perfsentient.core.model.AppIssueRecord
 import org.neteinstein.perfsentient.core.model.AppProfile
 import org.neteinstein.perfsentient.core.model.AppUsage
+import org.neteinstein.perfsentient.core.model.HarmfulAppVerdict
 import org.neteinstein.perfsentient.core.model.NetworkUsage
 import org.neteinstein.perfsentient.core.model.ResponsivenessSample
 import org.neteinstein.perfsentient.core.model.UsageEventRecord
@@ -20,6 +21,7 @@ internal fun input(
     appIssues: List<AppIssueRecord> = emptyList(),
     lastUsed: Map<String, Long> = emptyMap(),
     responsiveness: List<ResponsivenessSample> = emptyList(),
+    harmfulApps: List<HarmfulAppVerdict> = emptyList(),
     windowEndMs: Long = Long.MAX_VALUE,
 ) = AnalysisInput(
     windowStartMs = 0,
@@ -37,6 +39,7 @@ internal fun input(
     appIssues = appIssues,
     lastUsed = lastUsed,
     responsiveness = responsiveness,
+    harmfulApps = harmfulApps,
 )
 
 internal const val SEC = 1_000L

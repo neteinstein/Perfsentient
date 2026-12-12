@@ -14,6 +14,7 @@ import org.neteinstein.perfsentient.core.domain.expected.ExpectedBehaviorCatalog
 import org.neteinstein.perfsentient.core.domain.parental.ParentalAppCatalog
 import org.neteinstein.perfsentient.core.domain.parental.ParentalRiskAssessor
 import org.neteinstein.perfsentient.core.domain.scam.ScamSignalCatalog
+import org.neteinstein.perfsentient.core.domain.spyware.StalkerwareCatalog
 import org.neteinstein.perfsentient.core.domain.usecase.CheckSecurityChangesUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.GenerateDailyReportUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.GetSmsPartnerStatusUseCase
@@ -46,8 +47,9 @@ import org.neteinstein.perfsentient.core.domain.usecase.UpdateThemeModeUseCase
 val domainModule = module {
     single { DetectionThresholds() }
     single { ScamSignalCatalog() }
+    single { StalkerwareCatalog() }
     single { ExpectedBehaviorCatalog() }
-    single { BehaviorAnalyzer(thresholds = get(), catalog = get()) }
+    single { BehaviorAnalyzer(thresholds = get(), catalog = get(), stalkerware = get()) }
     singleOf(::DeviceHealthAnalyzer)
     singleOf(::DeviceSecurityAnalyzer)
     singleOf(::BatteryAttributor)

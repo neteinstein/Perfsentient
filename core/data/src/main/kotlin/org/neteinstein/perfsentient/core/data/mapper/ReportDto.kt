@@ -87,6 +87,8 @@ internal data class FindingDto(
     val value: Long,
     /** Added with evidence; older reports decode with none. */
     val evidence: List<EvidenceDto> = emptyList(),
+    /** Added with known-spyware detection; older reports decode with none. */
+    val detail: String? = null,
 )
 
 @Serializable
@@ -132,6 +134,7 @@ internal fun DailyReport.toDto() = ReportDto(
             finding.severity.name,
             finding.value,
             finding.evidence.map { EvidenceDto(it.atMs, it.relatedPackage, it.relatedLabel) },
+            finding.detail,
         )
     },
     appsAnalysed = appsAnalysed,
@@ -178,6 +181,7 @@ internal fun ReportDto.toDomain() = DailyReport(
             severity,
             dto.value,
             dto.evidence.take(Finding.MAX_EVIDENCE).map { Evidence(it.atMs, it.relatedPackage, it.relatedLabel) },
+            dto.detail,
         )
     },
     appsAnalysed = appsAnalysed,

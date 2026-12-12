@@ -16,6 +16,7 @@ import org.neteinstein.perfsentient.core.data.source.AppInventoryDataSource
 import org.neteinstein.perfsentient.core.data.source.DeviceSecurityDataSource
 import org.neteinstein.perfsentient.core.data.source.DeviceVitalsDataSource
 import org.neteinstein.perfsentient.core.data.source.NetworkStatsDataSource
+import org.neteinstein.perfsentient.core.data.source.PlayProtectDataSource
 import org.neteinstein.perfsentient.core.data.source.SmsToolboxDataSource
 import org.neteinstein.perfsentient.core.data.source.SystemErrorLogDataSource
 import org.neteinstein.perfsentient.core.data.source.UsageStatsDataSource
@@ -34,6 +35,7 @@ import org.neteinstein.perfsentient.core.model.CapabilityHolders
 import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.DeviceContext
 import org.neteinstein.perfsentient.core.model.DeviceSecurityPosture
+import org.neteinstein.perfsentient.core.model.HarmfulAppVerdict
 import org.neteinstein.perfsentient.core.model.NetworkUsage
 import org.neteinstein.perfsentient.core.model.PackageChangeCursor
 import org.neteinstein.perfsentient.core.model.PackageChanges
@@ -97,9 +99,12 @@ class ScamMessageRepositoryImpl(
 
 class DeviceSecurityRepositoryImpl(
     private val dataSource: DeviceSecurityDataSource,
+    private val playProtect: PlayProtectDataSource,
     private val dispatchers: DispatcherProvider,
 ) : DeviceSecurityRepository {
     override suspend fun posture(): DeviceSecurityPosture = withContext(dispatchers.io) { dataSource.posture() }
+
+    override suspend fun harmfulApps(): List<HarmfulAppVerdict> = withContext(dispatchers.io) { playProtect.harmfulApps() }
 }
 
 class VitalsRepositoryImpl(

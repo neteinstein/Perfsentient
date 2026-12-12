@@ -33,7 +33,12 @@ class ExpectedBehaviorCatalog(
 
     companion object {
         /** Signs that the app is not the real one: never suggest ignoring anything then. */
-        val BLOCKING: Set<BehaviorType> = setOf(BehaviorType.IMPERSONATION, BehaviorType.SCAM_LINK_INSTALL)
+        val BLOCKING: Set<BehaviorType> = setOf(
+            BehaviorType.IMPERSONATION,
+            BehaviorType.SCAM_LINK_INSTALL,
+            BehaviorType.KNOWN_SPYWARE,
+            BehaviorType.PLAY_PROTECT_HARMFUL,
+        )
 
         private val BACKGROUND_SYNC = setOf(
             BehaviorType.PERSISTENT_BACKGROUND,

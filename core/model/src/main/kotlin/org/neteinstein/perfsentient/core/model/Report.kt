@@ -78,6 +78,12 @@ enum class BehaviorType {
 
     /** Takes a lot of storage yet has not been opened for weeks. */
     UNUSED_STORAGE,
+
+    /** Matches a known stalkerware / spyware app by package name or signing certificate (bundled list). */
+    KNOWN_SPYWARE,
+
+    /** Google Play Protect lists the app as potentially harmful (malware, spyware, fraud, ...). */
+    PLAY_PROTECT_HARMFUL,
 }
 
 /** Where a sideloaded app came from, stored as [Finding.value] of [BehaviorType.RISKY_INSTALL_SOURCE]. */
@@ -113,6 +119,8 @@ data class Finding(
     val severity: Severity,
     val value: Long,
     val evidence: List<Evidence> = emptyList(),
+    /** A name that explains the finding, e.g. the spyware family it matched. Null for most behaviours. */
+    val detail: String? = null,
 ) {
     companion object {
         const val MAX_EVIDENCE = 10

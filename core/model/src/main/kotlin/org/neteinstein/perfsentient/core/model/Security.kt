@@ -89,3 +89,43 @@ data class SecurityWatchState(
     /** "package:BEHAVIOR" keys already alerted, oldest first, so an alert is never repeated. */
     val alerted: List<String>,
 )
+
+/**
+ * Google Play Protect's category for a potentially harmful app. [code] is the value Play services
+ * reports (SafetyNet VerifyAppsConstants.HARMFUL_CATEGORY_*); entries are only ever appended.
+ */
+enum class HarmfulAppCategory(val code: Int) {
+    RANSOMWARE(1),
+    PHISHING(2),
+    TROJAN(3),
+    UNCOMMON(4),
+    FRAUDWARE(5),
+    TOLL_FRAUD(6),
+    WAP_FRAUD(7),
+    CALL_FRAUD(8),
+    BACKDOOR(9),
+    SPYWARE(10),
+    GENERIC_MALWARE(11),
+    HARMFUL_SITE(12),
+    WINDOWS_MALWARE(13),
+    HOSTILE_DOWNLOADER(14),
+    NON_ANDROID_THREAT(15),
+    ROOTING(16),
+    PRIVILEGE_ESCALATION(17),
+    TRACKING(18),
+    SPAM(19),
+    DENIAL_OF_SERVICE(20),
+    DATA_COLLECTION(21),
+    OTHER(0),
+    ;
+
+    /** Unwanted rather than malicious: worth knowing, not an emergency. */
+    val isLowerRisk: Boolean get() = this == UNCOMMON || this == SPAM || this == DATA_COLLECTION
+
+    companion object {
+        fun fromCode(code: Int): HarmfulAppCategory = entries.firstOrNull { it.code == code } ?: OTHER
+    }
+}
+
+/** One app Google Play Protect lists as potentially harmful on this device. */
+data class HarmfulAppVerdict(val packageName: String, val category: HarmfulAppCategory)

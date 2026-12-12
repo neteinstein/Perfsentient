@@ -1,6 +1,6 @@
 # Privacy Policy for Perfsentient
 
-**Effective date:** November 18, 2026
+**Effective date:** December 12, 2026
 
 Perfsentient ("the App", "we", "us") is an Android app developed by [neteinstein](https://github.com/neteinstein).
 It monitors how your phone behaves and tells you which apps misbehave (pop-up ads, battery or data hogs,
@@ -29,6 +29,11 @@ To do its job the App reads the following **on the device only**. None of it lea
   installed (which app or store installed it, and whether it came from a downloaded file), which sensitive
   permissions you granted it (such as SMS or call log), whether it has notification access, is the default SMS
   app or may install other apps.
+- **Signing certificates of installed apps**: a SHA-1 fingerprint of each app's signing certificate, compared on the
+  phone with a built-in public list of known stalkerware (Echap's stalkerware indicators). Nothing is looked up online.
+- **Google Play Protect results**: the App asks Google Play services on the phone which installed apps Play Protect
+  has already classified as potentially harmful, and the category of each. The App sends nothing to Google; Play
+  Protect's own scanning is part of Google Play services and covered by Google's privacy policy.
 - **App usage statistics** (`PACKAGE_USAGE_STATS`, "Usage access", which you grant in Android settings):
   foreground time, service time, activity launch/close events, when each app was last used, the App Standby
   bucket Android puts each app in, and per-app network byte counts.
@@ -75,6 +80,8 @@ database. Clearing the App's storage or uninstalling it removes everything.
 ## 4. Sharing and third parties
 
 None. The App contains no third-party analytics, advertising or tracking SDKs and cannot make network requests.
+It includes Google's Play services client library only to ask the on-phone Google Play services for Play Protect
+results; the App gives it no data about you.
 
 ## 5. Children
 

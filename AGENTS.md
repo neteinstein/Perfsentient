@@ -25,7 +25,7 @@ hidden icons, background hogs, notification spam, …).
 app                    -> Application, MainActivity, root navigation, Koin graph assembly
 core/common            -> (JVM) dispatchers, time provider, constants
 core/model             -> (JVM) pure domain models – no Android imports
-core/domain            -> (JVM) repository interfaces, use cases, detection heuristics (analysis/), scam lists (scam/), expected behaviours (expected/)
+core/domain            -> (JVM) repository interfaces, use cases, detection heuristics (analysis/), scam lists (scam/), stalkerware list (spyware/), expected behaviours (expected/)
 core/data              -> (Android) repository implementations, Room, DataStore, system data sources
 core/designsystem      -> (Android) theme (light/dark/dynamic), animated components, behaviour copy
 core/testing           -> (JVM) fakes, builders and rules shared by all unit tests
@@ -58,6 +58,10 @@ Dependency rules (enforced by module boundaries):
   concerns); every addition needs a source in `docs/parental-help-research.md`. Copy/icons are in `feature/parental`'s `ParentalPresentation.kt`.
 - **Scam catalogue**: messaging/browser installers, remote-access apps and impersonated names live in
   `core/domain/scam/ScamSignalCatalog`; every addition needs a source in `docs/scam-signals-research.md`.
+- **Known malware**: `core/domain/spyware/StalkerwareIndicators.kt` is generated from Echap's stalkerware-indicators
+  (CC BY 4.0, keep the credit) by `scripts/update-stalkerware-indicators.py`; never edit it by hand. Play Protect verdicts
+  come from `PlayProtectDataSource` (SafetyNet Verify Apps, IPC to Play services) and must degrade to an empty list.
+  Rules and sources: `docs/known-malware-research.md`.
 - **Expected behaviours**: well-known apps whose job explains a finding (SMS apps reading texts, watch companions reading
   notifications, password managers using accessibility) live in `core/domain/expected/ExpectedBehaviorCatalog`; they are
   only *suggested* for ignoring, never hidden automatically. Every addition needs a source in `docs/expected-behaviors-research.md`.

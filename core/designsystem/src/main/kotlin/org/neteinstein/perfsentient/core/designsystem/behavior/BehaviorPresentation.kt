@@ -13,11 +13,13 @@ import androidx.compose.material.icons.rounded.CallEnd
 import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.GppBad
 import androidx.compose.material.icons.rounded.HourglassBottom
 import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Password
+import androidx.compose.material.icons.rounded.PersonSearch
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Sd
 import androidx.compose.material.icons.rounded.Sms
@@ -176,6 +178,18 @@ val BehaviorType.presentation: BehaviorPresentation
             Icons.Rounded.DeleteSweep,
             R.string.behavior_unused_storage_title,
             R.string.behavior_unused_storage_desc,
+        )
+
+        BehaviorType.KNOWN_SPYWARE -> BehaviorPresentation(
+            Icons.Rounded.PersonSearch,
+            R.string.behavior_known_spyware_title,
+            R.string.behavior_known_spyware_desc,
+        )
+
+        BehaviorType.PLAY_PROTECT_HARMFUL -> BehaviorPresentation(
+            Icons.Rounded.GppBad,
+            R.string.behavior_play_protect_harmful_title,
+            R.string.behavior_play_protect_harmful_desc,
         )
     }
 

@@ -85,4 +85,8 @@
     <string name="expected_role_password_manager">Normal pentru un manager de parole</string>
     <string name="expected_role_automation">Normal pentru o aplicație de automatizare</string>
     <string name="expected_role_check">Verificați că este aplicația reală înainte de a ignora.</string>
+    <string name="behavior_known_spyware_title">Stalkerware cunoscut</string>
+    <string name="behavior_known_spyware_desc">Se potrivește cu o aplicație dintr-o listă publică de stalkerware: aplicații vândute pentru a urmări pe cineva în secret (locație, mesaje, apeluri și fotografii). Dacă nu ai instalat-o tu, cineva ar putea supraveghea acest telefon. Gândește-te la siguranța ta înainte s-o elimini, pentru că persoana care a instalat-o ar putea observa; serviciile de sprijin pentru victimele violenței domestice te pot ajuta. Listă: stalkerware indicators de la Echap, CC BY 4.0.</string>
+    <string name="behavior_play_protect_harmful_title">Semnalată de Play Protect</string>
+    <string name="behavior_play_protect_harmful_desc">Google Play Protect a clasificat această aplicație ca potențial dăunătoare. Dacă nu știi exact de ce ai nevoie de ea, dezinstaleaz-o.</string>
 </resources>

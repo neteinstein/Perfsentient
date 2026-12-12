@@ -88,4 +88,8 @@
     <string name="expected_role_password_manager">Normal for a password manager</string>
     <string name="expected_role_automation">Normal for an automation app</string>
     <string name="expected_role_check">Check it\'s the real app before you ignore it.</string>
+    <string name="behavior_known_spyware_title">Known stalkerware</string>
+    <string name="behavior_known_spyware_desc">Matches an app on a public list of stalkerware: apps sold to secretly track someone’s location, messages, calls and photos. If you didn’t install it yourself, someone may be watching this phone. Think about your safety before removing it, as the person who installed it may notice; support services for domestic abuse can help. List: stalkerware indicators by Echap, CC BY 4.0.</string>
+    <string name="behavior_play_protect_harmful_title">Flagged by Play Protect</string>
+    <string name="behavior_play_protect_harmful_desc">Google Play Protect has classified this app as potentially harmful. Unless you know exactly why you need it, uninstall it.</string>
 </resources>
