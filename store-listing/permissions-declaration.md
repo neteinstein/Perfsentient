@@ -24,7 +24,9 @@ Suggested text for the "Describe your use" field:
 Notes for the reviewer: the permission is used by `AppInventoryDataSource` in `core:data`. Besides the
 package list it reads each app's install source (`getInstallSourceInfo`), granted permission flags, the
 enabled notification listeners, the default SMS app and the "install unknown apps" app op, all public APIs
-that need no further permission. The app name
+that need no further permission. It also reads each app's signing certificate (`GET_SIGNING_CERTIFICATES`) to
+match it on the device against a bundled public list of known stalkerware, and asks Google Play services for
+Play Protect's harmful-app verdicts (`SafetyNetClient.listHarmfulApps`). The app name
 and package are shown to the user in the report and in the Apps tab. When parental mode is on,
 `AppInventoryDataSource.installedAppLabels` looks up only the ~100 package names of the built-in parental
 catalogue (`ParentalAppCatalog`) to fill the Parental help tab; nothing about the result leaves the device.

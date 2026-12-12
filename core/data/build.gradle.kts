@@ -25,6 +25,8 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
+    // Play Protect verdicts (SafetyNet Verify Apps): an on-device IPC client, no network permission.
+    implementation(libs.play.services.safetynet)
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)

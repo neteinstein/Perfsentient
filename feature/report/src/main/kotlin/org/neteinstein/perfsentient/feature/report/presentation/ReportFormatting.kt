@@ -10,6 +10,7 @@ import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.DeviceIssue
 import org.neteinstein.perfsentient.core.model.DeviceIssueType
 import org.neteinstein.perfsentient.core.model.Finding
+import org.neteinstein.perfsentient.core.model.HarmfulAppCategory
 import org.neteinstein.perfsentient.core.model.InstallChannel
 import org.neteinstein.perfsentient.core.model.ReadableData
 import org.neteinstein.perfsentient.core.model.ScamMessageKind
@@ -81,7 +82,52 @@ internal fun Context.describeValue(finding: Finding): String = when (finding.typ
     BehaviorType.HEATS_DEVICE -> getString(R.string.report_value_hot_time, formatDuration(finding.value))
 
     BehaviorType.UNUSED_STORAGE -> getString(R.string.report_value_unused_storage, formatBytes(finding.value))
+
+    // value 1 = matched by signing certificate, 0 = by package name; detail = the stalkerware family.
+    BehaviorType.KNOWN_SPYWARE -> getString(
+        if (finding.value == 1L) R.string.report_value_known_spyware_cert else R.string.report_value_known_spyware_package,
+        finding.detail.orEmpty(),
+    )
+
+    BehaviorType.PLAY_PROTECT_HARMFUL ->
+        getString(R.string.report_value_play_protect, getString(HarmfulAppCategory.fromCode(finding.value.toInt()).label))
 }
+
+@get:StringRes
+internal val HarmfulAppCategory.label: Int
+    get() = when (this) {
+        HarmfulAppCategory.RANSOMWARE -> R.string.report_harm_ransomware
+
+        HarmfulAppCategory.PHISHING -> R.string.report_harm_phishing
+
+        HarmfulAppCategory.TROJAN, HarmfulAppCategory.BACKDOOR -> R.string.report_harm_trojan
+
+        HarmfulAppCategory.FRAUDWARE,
+        HarmfulAppCategory.TOLL_FRAUD,
+        HarmfulAppCategory.WAP_FRAUD,
+        HarmfulAppCategory.CALL_FRAUD,
+        -> R.string.report_harm_fraud
+
+        HarmfulAppCategory.SPYWARE, HarmfulAppCategory.TRACKING -> R.string.report_harm_spyware
+
+        HarmfulAppCategory.ROOTING, HarmfulAppCategory.PRIVILEGE_ESCALATION -> R.string.report_harm_rooting
+
+        HarmfulAppCategory.HOSTILE_DOWNLOADER -> R.string.report_harm_downloader
+
+        HarmfulAppCategory.SPAM -> R.string.report_harm_spam
+
+        HarmfulAppCategory.DATA_COLLECTION -> R.string.report_harm_data_collection
+
+        HarmfulAppCategory.UNCOMMON -> R.string.report_harm_uncommon
+
+        HarmfulAppCategory.GENERIC_MALWARE,
+        HarmfulAppCategory.HARMFUL_SITE,
+        HarmfulAppCategory.WINDOWS_MALWARE,
+        HarmfulAppCategory.NON_ANDROID_THREAT,
+        HarmfulAppCategory.DENIAL_OF_SERVICE,
+        HarmfulAppCategory.OTHER,
+        -> R.string.report_harm_other
+    }
 
 @get:StringRes
 internal val ScamMessageKind.label: Int

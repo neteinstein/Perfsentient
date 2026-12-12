@@ -58,6 +58,7 @@ object TestData {
         iconDisabled: Boolean = false,
         appBytes: Long = 0,
         dataBytes: Long = 0,
+        certs: Set<String> = emptySet(),
     ) = AppProfile(
         packageName = pkg,
         label = label,
@@ -78,6 +79,7 @@ object TestData {
         isDefaultSmsApp = defaultSms,
         canInstallApps = canInstallApps,
         launcherIconDisabled = iconDisabled,
+        signingCertSha1 = certs,
         appBytes = appBytes,
         dataBytes = dataBytes,
     )

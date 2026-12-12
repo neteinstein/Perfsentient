@@ -6,6 +6,7 @@ import org.neteinstein.perfsentient.core.model.AppProfile
 import org.neteinstein.perfsentient.core.model.AppUsage
 import org.neteinstein.perfsentient.core.model.DeviceContext
 import org.neteinstein.perfsentient.core.model.DeviceSecurityPosture
+import org.neteinstein.perfsentient.core.model.HarmfulAppVerdict
 import org.neteinstein.perfsentient.core.model.NetworkUsage
 import org.neteinstein.perfsentient.core.model.ResponsivenessSample
 import org.neteinstein.perfsentient.core.model.ScamMessageSignal
@@ -40,6 +41,8 @@ data class AnalysisInput(
     val lastUsed: Map<String, Long> = emptyMap(),
     /** How smoothly Perfsentient itself ran during the window. */
     val responsiveness: List<ResponsivenessSample> = emptyList(),
+    /** Apps Google Play Protect lists as potentially harmful; empty without Play services. */
+    val harmfulApps: List<HarmfulAppVerdict> = emptyList(),
 ) {
     /** Times each app was brought to the screen (an app switch, not a return from the notification shade). */
     private val launchCounts: Map<String, Int> by lazy {

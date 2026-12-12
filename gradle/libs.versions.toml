@@ -1,4 +1,5 @@
 [versions]
+playServicesSafetynet = "18.1.0"
 # SDK levels
 compileSdk = "37"
 targetSdk = "37"
@@ -39,6 +40,7 @@ robolectric = "4.18"
 androidxTestExt = "1.3.0"
 
 [libraries]
+play-services-safetynet = { module = "com.google.android.gms:play-services-safetynet", version.ref = "playServicesSafetynet" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidxLifecycle" }

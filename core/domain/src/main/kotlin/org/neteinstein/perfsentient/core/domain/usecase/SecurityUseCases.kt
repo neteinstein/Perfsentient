@@ -8,12 +8,14 @@ import org.neteinstein.perfsentient.core.domain.analysis.AnalysisInput
 import org.neteinstein.perfsentient.core.domain.analysis.BehaviorAnalyzer
 import org.neteinstein.perfsentient.core.domain.analysis.DetectionThresholds
 import org.neteinstein.perfsentient.core.domain.repository.AppInventoryRepository
+import org.neteinstein.perfsentient.core.domain.repository.DeviceSecurityRepository
 import org.neteinstein.perfsentient.core.domain.repository.ScamMessageRepository
 import org.neteinstein.perfsentient.core.domain.repository.SecurityWatchRepository
 import org.neteinstein.perfsentient.core.domain.repository.SettingsRepository
 import org.neteinstein.perfsentient.core.domain.repository.TrustedAppsRepository
 import org.neteinstein.perfsentient.core.domain.repository.UsageRepository
 import org.neteinstein.perfsentient.core.domain.scam.ScamSignalCatalog
+import org.neteinstein.perfsentient.core.domain.spyware.StalkerwareCatalog
 import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.Finding
 import org.neteinstein.perfsentient.core.model.SecurityWatchState
@@ -45,8 +47,10 @@ class CheckSecurityChangesUseCase(
     private val dispatchers: DispatcherProvider,
     private val thresholds: DetectionThresholds,
     catalog: ScamSignalCatalog,
+    private val deviceSecurityRepository: DeviceSecurityRepository,
+    stalkerware: StalkerwareCatalog,
 ) {
-    private val analyzer = BehaviorAnalyzer.security(thresholds, catalog)
+    private val analyzer = BehaviorAnalyzer.security(thresholds, catalog, stalkerware)
 
     suspend operator fun invoke(): List<Finding> = withContext(dispatchers.default) {
         val previous = watchRepository.state()
@@ -91,6 +95,7 @@ class CheckSecurityChangesUseCase(
             context = inventoryRepository.getDeviceContext(),
             scamMessages = scamMessageRepository.getSignals(end - thresholds.scamTextToInstallWindowMs, end),
             partner = scamMessageRepository.status(),
+            harmfulApps = deviceSecurityRepository.harmfulApps(),
         )
         return analyzer.analyze(input)
     }

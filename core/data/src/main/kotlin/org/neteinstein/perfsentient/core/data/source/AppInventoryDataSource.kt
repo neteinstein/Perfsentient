@@ -20,6 +20,7 @@ import android.provider.Telephony
 import android.telecom.TelecomManager
 import android.view.accessibility.AccessibilityManager
 import androidx.core.app.NotificationManagerCompat
+import java.security.MessageDigest
 import org.neteinstein.perfsentient.core.model.AppProfile
 import org.neteinstein.perfsentient.core.model.CapabilityHolders
 import org.neteinstein.perfsentient.core.model.DeviceContext
@@ -118,6 +119,7 @@ class AppInventoryDataSource(private val context: Context) {
             launcherIconDisabled = app.enabled && pkg !in launchers.enabled && pkg in launchers.declared,
             appBytes = sizes.appBytes,
             dataBytes = sizes.dataBytes,
+            signingCertSha1 = signingCertSha1(info),
         )
     }
 
@@ -151,7 +153,7 @@ class AppInventoryDataSource(private val context: Context) {
     }
 
     private fun installedPackages(): List<PackageInfo> {
-        val flags = PackageManager.GET_PERMISSIONS.toLong()
+        val flags = PACKAGE_FLAGS
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(flags))
         } else {
@@ -162,7 +164,7 @@ class AppInventoryDataSource(private val context: Context) {
 
     /** Throws [PackageManager.NameNotFoundException] when [pkg] is not installed. */
     private fun packageInfo(pkg: String): PackageInfo {
-        val flags = PackageManager.GET_PERMISSIONS.toLong()
+        val flags = PACKAGE_FLAGS
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             pm.getPackageInfo(pkg, PackageManager.PackageInfoFlags.of(flags))
         } else {
@@ -239,6 +241,9 @@ class AppInventoryDataSource(private val context: Context) {
     }
 
     private companion object {
+        /** Permissions for the capability checks, signing certificates for the known-spyware list. */
+        val PACKAGE_FLAGS = (PackageManager.GET_PERMISSIONS or PackageManager.GET_SIGNING_CERTIFICATES).toLong()
+
         /** AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES is hidden from the SDK; the op name is stable since Android 8. */
         const val OPSTR_REQUEST_INSTALL_PACKAGES = "android:request_install_packages"
 
@@ -260,3 +265,16 @@ class AppInventoryDataSource(private val context: Context) {
         )
     }
 }
+
+/**
+ * SHA-1 of every certificate that signs [info] (uppercase hex), including earlier ones of a rotated
+ * key, as the stalkerware indicators list them. Needs [PackageManager.GET_SIGNING_CERTIFICATES].
+ */
+internal fun signingCertSha1(info: PackageInfo): Set<String> {
+    val signing = info.signingInfo ?: return emptySet()
+    val signers = if (signing.hasMultipleSigners()) signing.apkContentsSigners else signing.signingCertificateHistory
+    return signers.orEmpty().mapTo(LinkedHashSet()) { sha1Hex(it.toByteArray()) }
+}
+
+internal fun sha1Hex(bytes: ByteArray): String =
+    MessageDigest.getInstance("SHA-1").digest(bytes).joinToString("") { "%02X".format(it) }

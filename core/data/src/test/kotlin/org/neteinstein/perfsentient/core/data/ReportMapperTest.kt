@@ -134,4 +134,12 @@ class ReportMapperTest {
     fun `corrupted payload maps to null`() {
         assertNull(ReportEntity("2026-11-16", 0, 0, "{not json").toDomain())
     }
+
+    @Test
+    fun `a finding's detail survives the round trip`() {
+        val finding = TestData.finding("spy", BehaviorType.KNOWN_SPYWARE, Severity.HIGH).copy(detail = "SpyCo")
+        val report = TestData.report(findings = listOf(finding))
+
+        assertEquals("SpyCo", report.toEntity().toDomain()!!.findings.single().detail)
+    }
 }

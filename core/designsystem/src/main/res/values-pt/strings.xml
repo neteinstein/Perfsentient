@@ -85,4 +85,8 @@
     <string name="expected_role_password_manager">Normal num gestor de palavras-passe</string>
     <string name="expected_role_automation">Normal numa app de automação</string>
     <string name="expected_role_check">Confirme que é a app verdadeira antes de ignorar.</string>
+    <string name="behavior_known_spyware_title">Stalkerware conhecido</string>
+    <string name="behavior_known_spyware_desc">Corresponde a uma app de uma lista pública de stalkerware: apps vendidas para seguir alguém às escondidas (localização, mensagens, chamadas e fotos). Se não foi você que a instalou, alguém pode estar a vigiar este telemóvel. Pense na sua segurança antes de a remover, pois quem a instalou pode reparar; os serviços de apoio à vítima de violência doméstica podem ajudar. Lista: stalkerware indicators da Echap, CC BY 4.0.</string>
+    <string name="behavior_play_protect_harmful_title">Assinalada pelo Play Protect</string>
+    <string name="behavior_play_protect_harmful_desc">O Google Play Protect classificou esta app como potencialmente prejudicial. A menos que saiba exatamente porque precisa dela, desinstale-a.</string>
 </resources>

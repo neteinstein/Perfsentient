@@ -62,6 +62,9 @@ val Finding.fixAction: FixAction
         BehaviorType.BACKGROUND_RESTARTS,
         BehaviorType.HEATS_DEVICE,
         BehaviorType.UNUSED_STORAGE,
+        // App info: uninstall.
+        BehaviorType.KNOWN_SPYWARE,
+        BehaviorType.PLAY_PROTECT_HARMFUL,
         -> FixAction.APP_INFO
     }
 

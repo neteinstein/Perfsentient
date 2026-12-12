@@ -28,6 +28,7 @@ import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.DeviceContext
 import org.neteinstein.perfsentient.core.model.DeviceSecurityPosture
 import org.neteinstein.perfsentient.core.model.GrantMode
+import org.neteinstein.perfsentient.core.model.HarmfulAppVerdict
 import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.NetworkUsage
 import org.neteinstein.perfsentient.core.model.PackageChangeCursor
@@ -265,8 +266,13 @@ class FakeVitalsRepository(var next: VitalSample = TestData.vital(0)) : VitalsRe
     }
 }
 
-class FakeDeviceSecurityRepository(var posture: DeviceSecurityPosture = DeviceSecurityPosture.UNKNOWN) : DeviceSecurityRepository {
+class FakeDeviceSecurityRepository(
+    var posture: DeviceSecurityPosture = DeviceSecurityPosture.UNKNOWN,
+    var harmfulApps: List<HarmfulAppVerdict> = emptyList(),
+) : DeviceSecurityRepository {
     override suspend fun posture(): DeviceSecurityPosture = posture
+
+    override suspend fun harmfulApps(): List<HarmfulAppVerdict> = harmfulApps
 }
 
 class FakeScamMessageRepository(

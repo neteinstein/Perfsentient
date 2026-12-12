@@ -39,6 +39,8 @@ data class AppProfile(
     val appBytes: Long = 0L,
     /** Size of the app's data, which includes [cacheBytes], from StorageStatsManager. */
     val dataBytes: Long = 0L,
+    /** SHA-1 digests (uppercase hex) of the certificates that sign the app, current and past. */
+    val signingCertSha1: Set<String> = emptySet(),
 ) {
     /** Everything the app takes on the device: the app plus its data (cache included). */
     val storageBytes: Long

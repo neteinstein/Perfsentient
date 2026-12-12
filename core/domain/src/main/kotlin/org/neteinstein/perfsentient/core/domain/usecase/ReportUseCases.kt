@@ -74,6 +74,7 @@ class GenerateDailyReportUseCase(
             val notifications = async { notificationStatsRepository.getCounts(start, end) }
             val vitals = async { vitalsRepository.getSamples(start, end) }
             val security = async { deviceSecurityRepository.posture() }
+            val harmfulApps = async { deviceSecurityRepository.harmfulApps() }
             val partner = async { scamMessageRepository.status() }
             // From a little earlier, so an install early in the window can be matched to the text before it.
             val scamTexts = async { scamMessageRepository.getSignals(start - thresholds.scamTextToInstallWindowMs, end) }
@@ -98,6 +99,7 @@ class GenerateDailyReportUseCase(
                 appIssues = appIssues.await(),
                 lastUsed = lastUsed.await(),
                 responsiveness = responsiveness.await(),
+                harmfulApps = harmfulApps.await(),
             )
         }
 
