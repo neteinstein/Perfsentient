@@ -73,4 +73,10 @@
     <string name="behavior_app_not_responding_desc">S-a blocat de mai multe ori azi și a afișat „Aplicația nu răspunde”. ANR-urile frecvente încetinesc telefonul.</string>
     <string name="behavior_app_crashes_title">Se închide des</string>
     <string name="behavior_app_crashes_desc">S-a închis neașteptat de mai multe ori azi. Actualizarea, golirea memoriei cache sau reinstalarea ajută de obicei.</string>
+    <string name="behavior_background_restarts_title">Se trezește mereu</string>
+    <string name="behavior_background_restarts_desc">A pornit activități în fundal iar și iar, deși abia ați deschis-o. Fiecare pornire trezește telefonul și consumă bateria.</string>
+    <string name="behavior_heats_device_title">Încălzește telefonul</string>
+    <string name="behavior_heats_device_desc">A rulat în timp ce bateria era fierbinte, mai ales când nu o foloseați. Căldura descarcă bateria mai repede și o uzează.</string>
+    <string name="behavior_unused_storage_title">Mare și nefolosită</string>
+    <string name="behavior_unused_storage_desc">Ocupă mult spațiu, dar nu ați deschis-o de peste o lună. Dezinstalarea ei eliberează spațiu, ceea ce menține telefonul rapid.</string>
 </resources>

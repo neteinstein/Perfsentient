@@ -11,16 +11,19 @@ import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.CallEnd
 import androidx.compose.material.icons.rounded.CloudSync
+import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.HourglassBottom
 import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Password
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Sd
 import androidx.compose.material.icons.rounded.Sms
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.TheaterComedy
+import androidx.compose.material.icons.rounded.Thermostat
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.ui.graphics.vector.ImageVector
 import org.neteinstein.perfsentient.core.designsystem.R
@@ -155,6 +158,24 @@ val BehaviorType.presentation: BehaviorPresentation
             Icons.Rounded.BugReport,
             R.string.behavior_app_crashes_title,
             R.string.behavior_app_crashes_desc,
+        )
+
+        BehaviorType.BACKGROUND_RESTARTS -> BehaviorPresentation(
+            Icons.Rounded.RestartAlt,
+            R.string.behavior_background_restarts_title,
+            R.string.behavior_background_restarts_desc,
+        )
+
+        BehaviorType.HEATS_DEVICE -> BehaviorPresentation(
+            Icons.Rounded.Thermostat,
+            R.string.behavior_heats_device_title,
+            R.string.behavior_heats_device_desc,
+        )
+
+        BehaviorType.UNUSED_STORAGE -> BehaviorPresentation(
+            Icons.Rounded.DeleteSweep,
+            R.string.behavior_unused_storage_title,
+            R.string.behavior_unused_storage_desc,
         )
     }
 

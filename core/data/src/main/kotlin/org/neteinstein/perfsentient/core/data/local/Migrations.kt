@@ -29,4 +29,14 @@ internal val MIGRATION_2_3 = object : Migration(2, 3) {
     }
 }
 
-internal val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
+/** v4 records how smoothly Perfsentient's own screens ran, as a signal of how the device copes. */
+internal val MIGRATION_3_4 = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `responsiveness_samples` (`timestamp` INTEGER NOT NULL, `frameCount` INTEGER NOT NULL, " +
+                "`jankyFrameCount` INTEGER NOT NULL, `startupMs` INTEGER, PRIMARY KEY(`timestamp`))",
+        )
+    }
+}
+
+internal val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)

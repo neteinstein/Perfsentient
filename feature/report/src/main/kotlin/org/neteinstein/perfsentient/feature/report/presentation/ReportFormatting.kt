@@ -75,6 +75,12 @@ internal fun Context.describeValue(finding: Finding): String = when (finding.typ
     BehaviorType.APP_NOT_RESPONDING -> quantity(R.plurals.report_value_anrs, finding.value.toInt())
 
     BehaviorType.APP_CRASHES -> quantity(R.plurals.report_value_crashes, finding.value.toInt())
+
+    BehaviorType.BACKGROUND_RESTARTS -> quantity(R.plurals.report_value_restarts, finding.value.toInt())
+
+    BehaviorType.HEATS_DEVICE -> getString(R.string.report_value_hot_time, formatDuration(finding.value))
+
+    BehaviorType.UNUSED_STORAGE -> getString(R.string.report_value_unused_storage, formatBytes(finding.value))
 }
 
 @get:StringRes
@@ -103,6 +109,8 @@ internal val DeviceIssueType.title: Int
         DeviceIssueType.NO_SCREEN_LOCK -> R.string.report_issue_no_screen_lock_title
         DeviceIssueType.OUTDATED_SECURITY_PATCH -> R.string.report_issue_security_patch_title
         DeviceIssueType.USB_DEBUGGING -> R.string.report_issue_usb_debugging_title
+        DeviceIssueType.JANKY_UI -> R.string.report_issue_janky_ui_title
+        DeviceIssueType.SLOW_APP_START -> R.string.report_issue_slow_start_title
     }
 
 internal fun Context.describe(issue: DeviceIssue): String = when (issue.type) {
@@ -113,8 +121,11 @@ internal fun Context.describe(issue: DeviceIssue): String = when (issue.type) {
     DeviceIssueType.NO_SCREEN_LOCK -> getString(R.string.report_issue_no_screen_lock)
     DeviceIssueType.OUTDATED_SECURITY_PATCH -> quantity(R.plurals.report_issue_security_patch, issue.value.toInt())
     DeviceIssueType.USB_DEBUGGING -> getString(R.string.report_issue_usb_debugging)
+    DeviceIssueType.JANKY_UI -> getString(R.string.report_issue_janky_ui, issue.value / TENTHS)
+    DeviceIssueType.SLOW_APP_START -> getString(R.string.report_issue_slow_start, issue.value / MILLIS_PER_SECOND)
 }
 
 private fun Context.quantity(id: Int, count: Int): String = resources.getQuantityString(id, count, count)
 
 private const val TENTHS = 10f
+private const val MILLIS_PER_SECOND = 1_000f

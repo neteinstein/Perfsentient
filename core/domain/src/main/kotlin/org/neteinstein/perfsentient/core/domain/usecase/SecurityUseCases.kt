@@ -59,9 +59,9 @@ class CheckSecurityChangesUseCase(
 
         val suspects = changes.packages + holders.newlyGrantedSince(previous.holders)
         val findings = if (suspects.isEmpty()) emptyList() else analyze(suspects)
-        val trusted = trustedAppsRepository.trustedApps.first().map { it.packageName }.toSet()
+        val allowlist = trustedAppsRepository.currentAllowlist()
         val alerts = findings
-            .filter { it.isAlertWorthy() && it.packageName !in trusted && it.key() !in previous.alerted }
+            .filter { it.isAlertWorthy() && !allowlist.hides(it) && it.key() !in previous.alerted }
             .distinctBy { it.key() }
         val enabled = settingsRepository.settings.first().securityAlertsEnabled
 

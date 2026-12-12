@@ -21,6 +21,7 @@ import org.neteinstein.perfsentient.core.domain.repository.AppInventoryRepositor
 import org.neteinstein.perfsentient.core.domain.repository.DeviceSecurityRepository
 import org.neteinstein.perfsentient.core.domain.repository.NotificationStatsRepository
 import org.neteinstein.perfsentient.core.domain.repository.ReportRepository
+import org.neteinstein.perfsentient.core.domain.repository.ResponsivenessRepository
 import org.neteinstein.perfsentient.core.domain.repository.ScamMessageRepository
 import org.neteinstein.perfsentient.core.domain.repository.TrustedAppsRepository
 import org.neteinstein.perfsentient.core.domain.repository.UsageRepository
@@ -36,7 +37,8 @@ import org.neteinstein.perfsentient.core.model.ScamMessageSummary
  * A rolling window (instead of "since midnight") means consecutive daily reports cover the whole
  * day with no gap: the evening after the report time is part of the next report.
  *
- * The stored report keeps every finding; the returned one leaves out trusted apps (see [TrustedAppsFilter]).
+ * The stored report keeps every finding; the returned one leaves out trusted apps and ignored
+ * behaviours (see [TrustedAppsFilter]).
  */
 class GenerateDailyReportUseCase(
     private val usageRepository: UsageRepository,
@@ -47,6 +49,7 @@ class GenerateDailyReportUseCase(
     private val scamMessageRepository: ScamMessageRepository,
     private val reportRepository: ReportRepository,
     private val trustedAppsRepository: TrustedAppsRepository,
+    private val responsivenessRepository: ResponsivenessRepository,
     private val behaviorAnalyzer: BehaviorAnalyzer,
     private val deviceHealthAnalyzer: DeviceHealthAnalyzer,
     private val batteryAttributor: BatteryAttributor,
@@ -75,6 +78,9 @@ class GenerateDailyReportUseCase(
             // From a little earlier, so an install early in the window can be matched to the text before it.
             val scamTexts = async { scamMessageRepository.getSignals(start - thresholds.scamTextToInstallWindowMs, end) }
             val appIssues = async { usageRepository.getAppIssues(start, end) }
+            // Over weeks, so an app not opened today is not mistaken for an unused one.
+            val lastUsed = async { usageRepository.getLastUsed(end - thresholds.unusedAppMs, end) }
+            val responsiveness = async { responsivenessRepository.getSamples(start, end) }
             AnalysisInput(
                 windowStartMs = start,
                 windowEndMs = end,
@@ -90,6 +96,8 @@ class GenerateDailyReportUseCase(
                 scamMessages = scamTexts.await(),
                 partner = partner.await(),
                 appIssues = appIssues.await(),
+                lastUsed = lastUsed.await(),
+                responsiveness = responsiveness.await(),
             )
         }
 
@@ -112,7 +120,7 @@ class GenerateDailyReportUseCase(
         )
         reportRepository.save(report)
         reportRepository.deleteOlderThan(today.minusDays(REPORT_RETENTION_DAYS))
-        trustedAppsFilter.apply(report, trustedAppsRepository.trustedPackages().first())
+        trustedAppsFilter.apply(report, trustedAppsRepository.currentAllowlist())
     }
 
     private companion object {
@@ -121,7 +129,7 @@ class GenerateDailyReportUseCase(
     }
 }
 
-/** The most recent report, without the findings of trusted apps. */
+/** The most recent report, without the findings of trusted apps and ignored behaviours. */
 class ObserveLatestReportUseCase(
     private val reportRepository: ReportRepository,
     private val trustedAppsRepository: TrustedAppsRepository,
@@ -129,11 +137,11 @@ class ObserveLatestReportUseCase(
 ) {
     operator fun invoke(): Flow<DailyReport?> = combine(
         reportRepository.observeLatest(),
-        trustedAppsRepository.trustedPackages(),
-    ) { report, trusted -> report?.let { trustedAppsFilter.apply(it, trusted) } }
+        trustedAppsRepository.allowlist(),
+    ) { report, allowlist -> report?.let { trustedAppsFilter.apply(it, allowlist) } }
 }
 
-/** The last [days] reports, newest first, re-scored without trusted apps. */
+/** The last [days] reports, newest first, re-scored without trusted apps and ignored behaviours. */
 class ObserveReportHistoryUseCase(
     private val reportRepository: ReportRepository,
     private val trustedAppsRepository: TrustedAppsRepository,
@@ -141,6 +149,6 @@ class ObserveReportHistoryUseCase(
 ) {
     operator fun invoke(days: Int = 7): Flow<List<DailyReport>> = combine(
         reportRepository.observeHistory(days),
-        trustedAppsRepository.trustedPackages(),
-    ) { reports, trusted -> reports.map { trustedAppsFilter.apply(it, trusted) } }
+        trustedAppsRepository.allowlist(),
+    ) { reports, allowlist -> reports.map { trustedAppsFilter.apply(it, allowlist) } }
 }

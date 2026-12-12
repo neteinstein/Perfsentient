@@ -8,6 +8,7 @@ import org.neteinstein.perfsentient.core.common.DispatcherProvider
 import org.neteinstein.perfsentient.core.common.MILLIS_IN_HOUR
 import org.neteinstein.perfsentient.core.data.local.dao.NotificationCountDao
 import org.neteinstein.perfsentient.core.data.local.dao.ReportDao
+import org.neteinstein.perfsentient.core.data.local.dao.ResponsivenessSampleDao
 import org.neteinstein.perfsentient.core.data.local.dao.VitalSampleDao
 import org.neteinstein.perfsentient.core.data.mapper.toDomain
 import org.neteinstein.perfsentient.core.data.mapper.toEntity
@@ -22,6 +23,7 @@ import org.neteinstein.perfsentient.core.domain.repository.AppInventoryRepositor
 import org.neteinstein.perfsentient.core.domain.repository.DeviceSecurityRepository
 import org.neteinstein.perfsentient.core.domain.repository.NotificationStatsRepository
 import org.neteinstein.perfsentient.core.domain.repository.ReportRepository
+import org.neteinstein.perfsentient.core.domain.repository.ResponsivenessRepository
 import org.neteinstein.perfsentient.core.domain.repository.ScamMessageRepository
 import org.neteinstein.perfsentient.core.domain.repository.UsageRepository
 import org.neteinstein.perfsentient.core.domain.repository.VitalsRepository
@@ -35,6 +37,7 @@ import org.neteinstein.perfsentient.core.model.DeviceSecurityPosture
 import org.neteinstein.perfsentient.core.model.NetworkUsage
 import org.neteinstein.perfsentient.core.model.PackageChangeCursor
 import org.neteinstein.perfsentient.core.model.PackageChanges
+import org.neteinstein.perfsentient.core.model.ResponsivenessSample
 import org.neteinstein.perfsentient.core.model.ScamMessageSignal
 import org.neteinstein.perfsentient.core.model.SmsPartnerStatus
 import org.neteinstein.perfsentient.core.model.UsageEventRecord
@@ -57,6 +60,9 @@ class UsageRepositoryImpl(
 
     override suspend fun getAppIssues(startMs: Long, endMs: Long): List<AppIssueRecord> =
         withContext(dispatchers.io) { errorLog.issues(startMs, endMs) }
+
+    override suspend fun getLastUsed(startMs: Long, endMs: Long): Map<String, Long> =
+        withContext(dispatchers.io) { usageStats.lastUsed(startMs, endMs) }
 }
 
 class AppInventoryRepositoryImpl(
@@ -106,6 +112,15 @@ class VitalsRepositoryImpl(
     override suspend fun save(sample: VitalSample) = dao.insert(sample.toEntity())
 
     override suspend fun getSamples(startMs: Long, endMs: Long): List<VitalSample> = dao.between(startMs, endMs).map { it.toDomain() }
+
+    override suspend fun deleteOlderThan(timestampMs: Long) = dao.deleteOlderThan(timestampMs)
+}
+
+class ResponsivenessRepositoryImpl(private val dao: ResponsivenessSampleDao) : ResponsivenessRepository {
+    override suspend fun save(sample: ResponsivenessSample) = dao.insert(sample.toEntity())
+
+    override suspend fun getSamples(startMs: Long, endMs: Long): List<ResponsivenessSample> =
+        dao.between(startMs, endMs).map { it.toDomain() }
 
     override suspend fun deleteOlderThan(timestampMs: Long) = dao.deleteOlderThan(timestampMs)
 }

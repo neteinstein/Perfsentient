@@ -7,9 +7,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import org.neteinstein.perfsentient.core.domain.usecase.IgnoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.ObserveFlaggedAppsUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.TrustAppUseCase
+import org.neteinstein.perfsentient.core.domain.usecase.UnignoreBehaviorUseCase
 import org.neteinstein.perfsentient.core.domain.usecase.UntrustAppUseCase
+import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.FlaggedApp
 
 data class AppsUiState(
@@ -21,6 +24,8 @@ class AppsViewModel(
     observeFlaggedApps: ObserveFlaggedAppsUseCase,
     private val trustApp: TrustAppUseCase,
     private val untrustApp: UntrustAppUseCase,
+    private val ignoreBehavior: IgnoreBehaviorUseCase,
+    private val unignoreBehavior: UnignoreBehaviorUseCase,
 ) : ViewModel() {
 
     val uiState: StateFlow<AppsUiState> = observeFlaggedApps()
@@ -35,6 +40,16 @@ class AppsViewModel(
     /** Removes the app from the allowlist: its findings show up in reports again. */
     fun onUntrustApp(packageName: String) {
         viewModelScope.launch { untrustApp(packageName) }
+    }
+
+    /** Stops reporting one behaviour of the app; everything else it does is still reported. */
+    fun onIgnoreBehavior(packageName: String, label: String, type: BehaviorType) {
+        viewModelScope.launch { ignoreBehavior(packageName, label, type) }
+    }
+
+    /** Reports the behaviour again for the app. */
+    fun onUnignoreBehavior(packageName: String, type: BehaviorType) {
+        viewModelScope.launch { unignoreBehavior(packageName, type) }
     }
 
     private companion object {

@@ -21,6 +21,7 @@ import org.neteinstein.perfsentient.core.data.repository.NotificationStatsReposi
 import org.neteinstein.perfsentient.core.data.repository.ParentalReviewRepositoryImpl
 import org.neteinstein.perfsentient.core.data.repository.PermissionRepositoryImpl
 import org.neteinstein.perfsentient.core.data.repository.ReportRepositoryImpl
+import org.neteinstein.perfsentient.core.data.repository.ResponsivenessRepositoryImpl
 import org.neteinstein.perfsentient.core.data.repository.ScamMessageRepositoryImpl
 import org.neteinstein.perfsentient.core.data.repository.SecurityWatchRepositoryImpl
 import org.neteinstein.perfsentient.core.data.repository.SettingsRepositoryImpl
@@ -40,6 +41,7 @@ import org.neteinstein.perfsentient.core.domain.repository.NotificationStatsRepo
 import org.neteinstein.perfsentient.core.domain.repository.ParentalReviewRepository
 import org.neteinstein.perfsentient.core.domain.repository.PermissionRepository
 import org.neteinstein.perfsentient.core.domain.repository.ReportRepository
+import org.neteinstein.perfsentient.core.domain.repository.ResponsivenessRepository
 import org.neteinstein.perfsentient.core.domain.repository.ScamMessageRepository
 import org.neteinstein.perfsentient.core.domain.repository.SecurityWatchRepository
 import org.neteinstein.perfsentient.core.domain.repository.SettingsRepository
@@ -63,6 +65,7 @@ val dataModule = module {
     single { get<PerfsentienceDatabase>().vitalSampleDao() }
     single { get<PerfsentienceDatabase>().notificationCountDao() }
     single { get<PerfsentienceDatabase>().reportDao() }
+    single { get<PerfsentienceDatabase>().responsivenessSampleDao() }
     single { androidContext().settingsDataStore }
 
     single { UsageStatsDataSource(androidContext().getSystemService(UsageStatsManager::class.java)) }
@@ -89,5 +92,6 @@ val dataModule = module {
     singleOf(::ScamMessageRepositoryImpl) { bind<ScamMessageRepository>() }
     singleOf(::NotificationStatsRepositoryImpl) { bind<NotificationStatsRepository>() }
     singleOf(::ReportRepositoryImpl) { bind<ReportRepository>() }
+    singleOf(::ResponsivenessRepositoryImpl) { bind<ResponsivenessRepository>() }
     singleOf(::SecurityWatchRepositoryImpl) { bind<SecurityWatchRepository>() }
 }

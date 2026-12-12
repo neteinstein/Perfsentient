@@ -73,4 +73,10 @@
     <string name="behavior_app_not_responding_desc">Bloqueou várias vezes hoje e mostrou \"A app não está a responder\". ANR frequentes tornam o telemóvel lento.</string>
     <string name="behavior_app_crashes_title">Falha constantemente</string>
     <string name="behavior_app_crashes_desc">Falhou várias vezes hoje. Atualizar, limpar a cache ou reinstalar costuma resolver.</string>
+    <string name="behavior_background_restarts_title">Acorda constantemente</string>
+    <string name="behavior_background_restarts_desc">Iniciou trabalho em segundo plano vezes sem conta, embora quase não a tenha aberto. Cada início acorda o telemóvel e gasta bateria.</string>
+    <string name="behavior_heats_device_title">Aquece o telemóvel</string>
+    <string name="behavior_heats_device_desc">Esteve a funcionar enquanto a bateria estava quente, sobretudo quando não a estava a usar. O calor gasta a bateria mais depressa e desgasta-a.</string>
+    <string name="behavior_unused_storage_title">Grande e sem uso</string>
+    <string name="behavior_unused_storage_desc">Ocupa muito espaço, mas não a abre há mais de um mês. Desinstalá-la liberta armazenamento, o que mantém o telemóvel rápido.</string>
 </resources>

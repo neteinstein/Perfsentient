@@ -36,3 +36,13 @@ data class ReportEntity(
     /** Full report serialised with kotlinx.serialization (see ReportDto). */
     val payload: String,
 )
+
+/** Added in v4: how smoothly Perfsentient's own screens ran during one visit. */
+@Entity(tableName = "responsiveness_samples")
+data class ResponsivenessSampleEntity(
+    @PrimaryKey val timestamp: Long,
+    val frameCount: Int,
+    val jankyFrameCount: Int,
+    /** Cold-start time; null when the visit did not start the app from scratch. */
+    val startupMs: Long?,
+)

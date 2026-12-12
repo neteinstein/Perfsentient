@@ -72,4 +72,10 @@
     <string name="behavior_app_not_responding_desc">Ist heute mehrmals eingefroren und hat „App reagiert nicht“ angezeigt. Häufige ANRs machen das Handy langsam.</string>
     <string name="behavior_app_crashes_title">Stürzt oft ab</string>
     <string name="behavior_app_crashes_desc">Ist heute mehrmals abgestürzt. Aktualisieren, den Cache leeren oder neu installieren hilft meistens.</string>
+    <string name="behavior_background_restarts_title">Wacht ständig auf</string>
+    <string name="behavior_background_restarts_desc">Hat immer wieder Hintergrundarbeit gestartet, obwohl Sie sie kaum geöffnet haben. Jeder Start weckt das Handy und kostet Akku.</string>
+    <string name="behavior_heats_device_title">Heizt das Handy auf</string>
+    <string name="behavior_heats_device_desc">Lief, während der Akku heiß war, meist ohne dass Sie sie benutzt haben. Hitze leert den Akku schneller und lässt ihn altern.</string>
+    <string name="behavior_unused_storage_title">Groß, aber ungenutzt</string>
+    <string name="behavior_unused_storage_desc">Belegt viel Speicher, aber Sie haben sie seit über einem Monat nicht geöffnet. Deinstallieren schafft Platz, und das hält das Handy schnell.</string>
 </resources>

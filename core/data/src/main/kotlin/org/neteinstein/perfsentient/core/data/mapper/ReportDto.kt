@@ -4,6 +4,7 @@ import java.time.LocalDate
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.neteinstein.perfsentient.core.data.local.entity.ReportEntity
+import org.neteinstein.perfsentient.core.data.local.entity.ResponsivenessSampleEntity
 import org.neteinstein.perfsentient.core.data.local.entity.VitalSampleEntity
 import org.neteinstein.perfsentient.core.model.AppBatteryUsage
 import org.neteinstein.perfsentient.core.model.BatteryBreakdown
@@ -14,6 +15,7 @@ import org.neteinstein.perfsentient.core.model.DeviceIssueType
 import org.neteinstein.perfsentient.core.model.DeviceMetrics
 import org.neteinstein.perfsentient.core.model.Evidence
 import org.neteinstein.perfsentient.core.model.Finding
+import org.neteinstein.perfsentient.core.model.ResponsivenessSample
 import org.neteinstein.perfsentient.core.model.ScamMessageKind
 import org.neteinstein.perfsentient.core.model.ScamMessageSummary
 import org.neteinstein.perfsentient.core.model.Severity
@@ -69,6 +71,8 @@ internal data class MetricsDto(
     val lowMemorySamples: Int,
     val totalBackgroundBytes: Long,
     val totalForegroundTimeMs: Long,
+    val jankyFramePercent: Float = 0f,
+    val typicalStartupMs: Long = 0L,
 )
 
 @Serializable
@@ -116,6 +120,7 @@ internal fun DailyReport.toDto() = ReportDto(
         MetricsDto(
             sampleCount, drainPerHour, screenOffDrainPerHour, maxTemperatureC, worstThermalStatus,
             averageMemoryUsedPercent, lowMemorySamples, totalBackgroundBytes, totalForegroundTimeMs,
+            jankyFramePercent, typicalStartupMs,
         )
     },
     deviceIssues = deviceIssues.map { DeviceIssueDto(it.type.name, it.severity.name, it.value) },
@@ -155,6 +160,7 @@ internal fun ReportDto.toDomain() = DailyReport(
         DeviceMetrics(
             sampleCount, drainPerHour, screenOffDrainPerHour, maxTemperatureC, worstThermalStatus,
             averageMemoryUsedPercent, lowMemorySamples, totalBackgroundBytes, totalForegroundTimeMs,
+            jankyFramePercent, typicalStartupMs,
         )
     },
     deviceIssues = deviceIssues.mapNotNull { dto ->
@@ -204,3 +210,7 @@ internal fun VitalSampleEntity.toDomain() = VitalSample(
     timestamp, batteryPercent, isCharging, batteryTemperatureC, isScreenOn, thermalStatus,
     availableMemoryBytes, totalMemoryBytes, isLowMemory, chargeCounterUah,
 )
+
+internal fun ResponsivenessSample.toEntity() = ResponsivenessSampleEntity(timestamp, frameCount, jankyFrameCount, startupMs)
+
+internal fun ResponsivenessSampleEntity.toDomain() = ResponsivenessSample(timestamp, frameCount, jankyFrameCount, startupMs)

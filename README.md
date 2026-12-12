@@ -59,7 +59,8 @@
 - 🔋 **Finds battery and data hogs.** Apps that run all day in the background, wake up at night, or use a lot of mobile data you never asked for.
 - 📊 **Battery vs time open.** For the last 7 days, which apps used the most battery next to how long you had them open, battery per hour open, and a "Mostly in background" tag for apps that drain it while you're not using them. Tap an app for its day-by-day chart. Android keeps exact per-app battery use private, so this is an estimate.
 - ✅ **Trusted apps (whitelist).** If a flagged app is one you rely on (a VPN, a busy chat app), tap **Trust this app** in the report. It's left out of your reports and score from then on.
-- 📱 **Apps tab.** Every app flagged now or in the last 30 days in one list. Trusted apps are tinted teal. Tap any app to trust it or stop trusting it.
+- 🙈 **Ignore one behaviour.** Trusting a whole app can be too much: a music player legitimately runs in the background, but you would still want to know if it started showing pop-ups. Tap **Ignore for this app** under any finding (in the report or the Apps tab) to stop reporting just that behaviour for that app; everything else it does is still watched. **Report again** undoes it.
+- 📱 **Apps tab.** Every app flagged now or in the last 30 days in one list. Trusted apps are tinted teal and ignored behaviours are greyed out. Tap any app to trust it, ignore some of its behaviours, or undo either.
 - 👪 **Parental mode.** Turn it on in Settings, enter your child's age, and a **Parental help** tab appears. It flags installed apps that child-safety groups, regulators and investigations warn about for that age (grooming on Roblox and Discord, sextortion on Snapchat, Instagram and Wizz, random video chat, dating, AI companions, secret vaults…), explains why, and says what you can do. The list and its sources are in [docs/parental-help-research.md](docs/parental-help-research.md).
 - 🤝 **Works with SMS Toolbox.** Install [SMS Toolbox](https://github.com/neteinstein/SMS-Redirect), the same developer's messaging app, and tap **Connect** in Settings. It shares only the time and type of the scam texts it flags (never the text or sender), so Perfsentient can catch the full chain: a scam text with a link, then an app installed minutes later. You get a live alert, and the report shows the text's time with a button that opens it.
 - 🔒 **Stays on your phone.** The app has no `INTERNET` permission, so it can't send anything anywhere. The release build checks this.
@@ -81,6 +82,9 @@
 | ♿ | **Accessibility / device admin** | Has an accessibility service or device-admin rights turned on. Rated more serious for apps not installed from a store |
 | 🔓 | **Unrestricted battery** | Exempt from battery optimisation **and** doing heavy background work |
 | 💾 | **Storage hog** | A very large cache (`StorageStatsManager`) |
+| 🧹 | **Unused but large** | App + data take ≥ 1 GB (`StorageStatsManager`) and the app hasn't been opened for 30 days (`UsageStatsManager` last-used time) |
+| 🔁 | **Keeps waking up** | ≥ 24 foreground-service starts a day while opened at most twice and for < 15 min. High from 72, or as soon as Android has put the app in the *rare* or *restricted* App Standby bucket (`STANDBY_BUCKET_CHANGED` events) |
+| 🔥 | **Heats up your phone** | Battery ≥ 40 °C between two 15-minute samples (not charging), matched with the apps running at the time. ≥ 30 min off screen is medium, ≥ 2 h high; ≥ 45 min on screen (a game, navigation) is only low |
 | 🔗 | **Risky install source** | Not from a store and installed from a chat or email app, or downloaded with access to messages, notifications or the screen (`InstallSourceInfo`) |
 | 🔑 | **Can read your codes** | Notification access, SMS permissions or default SMS app. Rated by install source; accessibility + overlay on top is the banking-trojan combination |
 | 🖥️ | **Remote access app** | AnyDesk, TeamViewer QuickSupport and similar installed in the last 72 h. High if installed during or just after a phone call |
@@ -90,6 +94,7 @@
 | 📊 | **Battery vs time open** (an estimate, not a finding) | Each battery drop between two 15-minute samples taken on battery (from the charge counter when the phone reports it) is shared between the apps open on screen and, at a lower weight, the apps running a foreground service at the time. The rest goes to "home screen & system" and "standby" |
 | ⏳ | **Not responding / keeps crashing** | Repeated ANRs or crashes in a day, read from the system error log (`DropBoxManager`). Optional: needs `READ_LOGS` (Android 14 and older) or `READ_DROPBOX_DATA` (Android 15+), granted once with `adb shell pm grant <package> <permission>` |
 | 🌡️ | **Device issues** | Battery drain with the screen off, temperature, thermal throttling and memory pressure, sampled every 15 minutes |
+| 🐢 | **Sluggish phone** | Perfsentient times its own screens as a rough signal of how the device copes: frames that miss their deadline (`FrameMetrics`) and how long a cold start takes to draw its first frame. ≥ 15 % late frames or a typical cold start ≥ 2.5 s is flagged |
 | 🔐 | **Device security** | No screen lock, a security patch older than 90 days, USB debugging on |
 
 Each finding has a severity, and the severities feed the day's health score. The thresholds are in
@@ -122,7 +127,7 @@ flowchart LR
 
    | Permission | Why |
    |---|---|
-   | **Usage access** | Reads app usage events, foreground-service time, background data and cache sizes. It never sees what you do inside apps. |
+   | **Usage access** | Reads app usage events, launches, App Standby buckets, last-used times, foreground-service time, background data and app/data/cache sizes. It never sees what you do inside apps. |
    | **Notifications** | Lets the app post its one daily report notification. |
    | **Notification access** | Counts notifications per app to spot spam. Titles and messages are never read or stored. |
    | **Installed apps list** | Granted at install. Needed to find hidden icons, overlays, accessibility services and device admins. |

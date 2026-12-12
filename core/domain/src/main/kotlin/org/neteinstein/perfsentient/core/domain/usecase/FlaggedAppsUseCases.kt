@@ -6,13 +6,17 @@ import org.neteinstein.perfsentient.core.domain.repository.ReportRepository
 import org.neteinstein.perfsentient.core.domain.repository.TrustedAppsRepository
 import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.FlaggedApp
+import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.Severity
 import org.neteinstein.perfsentient.core.model.TrustedApp
 
 /**
- * Every app flagged in the retained report history, plus every trusted app, so the user can
- * trust or un-trust any of them. Reads the stored (unfiltered) reports, so trusted apps keep
- * their findings. Untrusted apps come first, worst severity first; trusted apps follow by name.
+ * Every app flagged in the retained report history, plus every trusted app and every app with an
+ * ignored behaviour, so the user can trust, ignore or undo either for any of them. Reads the
+ * stored (unfiltered) reports, so trusted apps and ignored behaviours keep their findings.
+ *
+ * Untrusted apps with findings that still count come first, worst severity first; then untrusted
+ * apps whose every behaviour is ignored, then trusted apps, each by name.
  */
 class ObserveFlaggedAppsUseCase(
     private val reportRepository: ReportRepository,
@@ -21,10 +25,12 @@ class ObserveFlaggedAppsUseCase(
     operator fun invoke(days: Int = HISTORY_DAYS): Flow<List<FlaggedApp>> = combine(
         reportRepository.observeHistory(days),
         trustedAppsRepository.trustedApps,
-    ) { reports, trusted -> merge(reports, trusted) }
+        trustedAppsRepository.ignoredBehaviors,
+    ) { reports, trusted, ignored -> merge(reports, trusted, ignored) }
 
-    private fun merge(reports: List<DailyReport>, trusted: List<TrustedApp>): List<FlaggedApp> {
+    private fun merge(reports: List<DailyReport>, trusted: List<TrustedApp>, ignored: List<IgnoredBehavior>): List<FlaggedApp> {
         val trustedByPackage = trusted.associateBy { it.packageName }
+        val ignoredByPackage = ignored.groupBy({ it.packageName }, { it.type })
         val newestFirst = reports.sortedByDescending { it.date }
         val flagged = newestFirst
             .flatMap { report -> report.findings.map { report.date to it } }
@@ -38,13 +44,27 @@ class ObserveFlaggedAppsUseCase(
                     lastFlagged = entries.first().first,
                     daysFlagged = entries.map { it.first }.distinct().size,
                     isTrusted = pkg in trustedByPackage,
+                    ignoredBehaviors = ignoredByPackage[pkg].orEmpty().toSet(),
                 )
             }
-        val flaggedPackages = flagged.mapTo(HashSet()) { it.packageName }
-        val trustedOnly = trusted.filterNot { it.packageName in flaggedPackages }
-            .map { FlaggedApp(it.packageName, it.label, emptyList(), null, 0, isTrusted = true) }
-        return (flagged + trustedOnly).sortedWith(
+        val known = flagged.mapTo(HashSet()) { it.packageName }
+        val labels = ignored.associate { it.packageName to it.label } + trusted.associate { it.packageName to it.label }
+        val notFlagged = (trustedByPackage.keys + ignoredByPackage.keys)
+            .filterNot { it in known }
+            .map { pkg ->
+                FlaggedApp(
+                    packageName = pkg,
+                    appLabel = labels[pkg] ?: pkg,
+                    findings = emptyList(),
+                    lastFlagged = null,
+                    daysFlagged = 0,
+                    isTrusted = pkg in trustedByPackage,
+                    ignoredBehaviors = ignoredByPackage[pkg].orEmpty().toSet(),
+                )
+            }
+        return (flagged + notFlagged).sortedWith(
             compareBy<FlaggedApp> { it.isTrusted }
+                .thenBy { it.worstSeverity == null }
                 .thenByDescending { it.worstSeverity ?: Severity.LOW }
                 .thenBy { it.appLabel.lowercase() }
                 .thenBy { it.packageName },

@@ -10,6 +10,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.neteinstein.perfsentient.core.model.BehaviorType
+import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.Severity
 import org.neteinstein.perfsentient.core.model.TrustedApp
 import org.neteinstein.perfsentient.core.testing.FakeReportRepository
@@ -116,5 +117,45 @@ class ObserveFlaggedAppsUseCaseTest {
             trusted.untrust("chat")
             assertFalse(awaitItem().single().isTrusted)
         }
+    }
+
+    @Test
+    fun `ignored behaviours are kept with the app but no longer set its severity`() = runTest {
+        reports.save(
+            TestData.report(
+                today,
+                findings = listOf(
+                    TestData.finding("music", BehaviorType.PERSISTENT_BACKGROUND, Severity.HIGH),
+                    TestData.finding("music", BehaviorType.NOTIFICATION_SPAM, Severity.LOW),
+                    TestData.finding("quiet", BehaviorType.BACKGROUND_DATA, Severity.HIGH),
+                    TestData.finding("other", BehaviorType.STORAGE_BLOAT, Severity.LOW),
+                ),
+            ),
+        )
+        trusted.ignore(IgnoredBehavior("music", "Music", BehaviorType.PERSISTENT_BACKGROUND))
+        trusted.ignore(IgnoredBehavior("quiet", "Quiet", BehaviorType.BACKGROUND_DATA))
+
+        val apps = observe().first()
+
+        assertEquals("all-ignored apps go after apps that still count", listOf("music", "other", "quiet"), apps.map { it.packageName })
+        val music = apps.first()
+        assertEquals(2, music.findings.size)
+        assertEquals(setOf(BehaviorType.PERSISTENT_BACKGROUND), music.ignoredBehaviors)
+        assertTrue(music.isIgnored(BehaviorType.PERSISTENT_BACKGROUND))
+        assertEquals(listOf(BehaviorType.NOTIFICATION_SPAM), music.activeFindings.map { it.type })
+        assertEquals(Severity.LOW, music.worstSeverity)
+        assertNull(apps.last().worstSeverity)
+    }
+
+    @Test
+    fun `app with an ignored behaviour but no retained findings is still listed so it can be undone`() = runTest {
+        trusted.ignore(IgnoredBehavior("gone.app", "Gone", BehaviorType.HEATS_DEVICE))
+
+        val app = observe().first().single()
+
+        assertEquals("Gone", app.appLabel)
+        assertFalse(app.isTrusted)
+        assertEquals(setOf(BehaviorType.HEATS_DEVICE), app.ignoredBehaviors)
+        assertTrue(app.findings.isEmpty())
     }
 }

@@ -58,6 +58,10 @@ val Finding.fixAction: FixAction
         BehaviorType.SCAM_LINK_INSTALL,
         BehaviorType.APP_NOT_RESPONDING,
         BehaviorType.APP_CRASHES,
+        // App info: restrict background use / force stop, or uninstall.
+        BehaviorType.BACKGROUND_RESTARTS,
+        BehaviorType.HEATS_DEVICE,
+        BehaviorType.UNUSED_STORAGE,
         -> FixAction.APP_INFO
     }
 
@@ -65,12 +69,21 @@ val Finding.fixAction: FixAction
 val Finding.partnerThreadId: Long?
     get() = value.takeIf { type == BehaviorType.SCAM_LINK_INSTALL && it > 0 }
 
-/** Where to fix this device issue, or null when there is no setting to change (heat, memory). */
+/** Where to fix this device issue, or null when there is no setting to change (heat, memory, sluggishness). */
 val DeviceIssueType.fixAction: FixAction?
     get() = when (this) {
         DeviceIssueType.SCREEN_OFF_DRAIN -> FixAction.BATTERY_USAGE
+
         DeviceIssueType.NO_SCREEN_LOCK -> FixAction.SCREEN_LOCK
+
         DeviceIssueType.OUTDATED_SECURITY_PATCH -> FixAction.SYSTEM_UPDATE
+
         DeviceIssueType.USB_DEBUGGING -> FixAction.DEVELOPER_OPTIONS
-        DeviceIssueType.HIGH_TEMPERATURE, DeviceIssueType.THERMAL_THROTTLING, DeviceIssueType.MEMORY_PRESSURE -> null
+
+        DeviceIssueType.HIGH_TEMPERATURE,
+        DeviceIssueType.THERMAL_THROTTLING,
+        DeviceIssueType.MEMORY_PRESSURE,
+        DeviceIssueType.JANKY_UI,
+        DeviceIssueType.SLOW_APP_START,
+        -> null
     }

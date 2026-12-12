@@ -6,16 +6,19 @@ import kotlinx.coroutines.flow.StateFlow
 import org.neteinstein.perfsentient.core.model.AppIssueRecord
 import org.neteinstein.perfsentient.core.model.AppProfile
 import org.neteinstein.perfsentient.core.model.AppUsage
+import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.CapabilityHolders
 import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.DeviceContext
 import org.neteinstein.perfsentient.core.model.DeviceSecurityPosture
+import org.neteinstein.perfsentient.core.model.IgnoredBehavior
 import org.neteinstein.perfsentient.core.model.NetworkUsage
 import org.neteinstein.perfsentient.core.model.PackageChangeCursor
 import org.neteinstein.perfsentient.core.model.PackageChanges
 import org.neteinstein.perfsentient.core.model.ParentalSettings
 import org.neteinstein.perfsentient.core.model.PermissionState
 import org.neteinstein.perfsentient.core.model.ReportTime
+import org.neteinstein.perfsentient.core.model.ResponsivenessSample
 import org.neteinstein.perfsentient.core.model.ScamMessageSignal
 import org.neteinstein.perfsentient.core.model.SecurityWatchState
 import org.neteinstein.perfsentient.core.model.SmsPartnerStatus
@@ -55,14 +58,21 @@ interface ParentalReviewRepository {
     suspend fun setReviewed(packageName: String, reviewed: Boolean)
 }
 
-/** The user's allowlist: apps that are never flagged in reports. */
+/** The user's allowlist: apps that are never flagged in reports, and single behaviours ignored per app. */
 interface TrustedAppsRepository {
     val trustedApps: Flow<List<TrustedApp>>
+
+    val ignoredBehaviors: Flow<List<IgnoredBehavior>>
 
     /** Adds [app] to the allowlist, replacing the stored label if it was already there. */
     suspend fun trust(app: TrustedApp)
 
     suspend fun untrust(packageName: String)
+
+    /** Stops reporting one behaviour of one app, replacing the stored label if it was already ignored. */
+    suspend fun ignore(behavior: IgnoredBehavior)
+
+    suspend fun unignore(packageName: String, type: BehaviorType)
 }
 
 interface UsageRepository {
@@ -74,6 +84,12 @@ interface UsageRepository {
 
     /** ANRs and crashes of apps in the window; empty unless the optional system-log access was granted. */
     suspend fun getAppIssues(startMs: Long, endMs: Long): List<AppIssueRecord>
+
+    /**
+     * When each app was last used in [startMs]..[endMs] (epoch ms), for apps used in that range.
+     * Empty without Usage access, so callers must not read "missing" as "never used" then.
+     */
+    suspend fun getLastUsed(startMs: Long, endMs: Long): Map<String, Long>
 }
 
 interface AppInventoryRepository {
@@ -121,6 +137,15 @@ interface VitalsRepository {
     suspend fun save(sample: VitalSample)
 
     suspend fun getSamples(startMs: Long, endMs: Long): List<VitalSample>
+
+    suspend fun deleteOlderThan(timestampMs: Long)
+}
+
+/** How smoothly Perfsentient's own screens ran, recorded at the end of each visit. */
+interface ResponsivenessRepository {
+    suspend fun save(sample: ResponsivenessSample)
+
+    suspend fun getSamples(startMs: Long, endMs: Long): List<ResponsivenessSample>
 
     suspend fun deleteOlderThan(timestampMs: Long)
 }

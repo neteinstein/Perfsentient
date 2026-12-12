@@ -54,6 +54,40 @@ class ReportMapperTest {
     }
 
     @Test
+    fun `responsiveness metrics and the new findings and issues survive a round trip`() {
+        val report = TestData.report(
+            findings = listOf(
+                TestData.finding("miner", BehaviorType.HEATS_DEVICE, Severity.HIGH),
+                TestData.finding("sync", BehaviorType.BACKGROUND_RESTARTS),
+                TestData.finding("game", BehaviorType.UNUSED_STORAGE, Severity.LOW),
+            ),
+        ).copy(
+            metrics = DeviceMetrics(10, 2.5f, 1.2f, 41.5f, 2, 70, 1, 1234L, 5678L, jankyFramePercent = 18.5f, typicalStartupMs = 2_600),
+            deviceIssues = listOf(
+                DeviceIssue(DeviceIssueType.JANKY_UI, Severity.MEDIUM, 185),
+                DeviceIssue(DeviceIssueType.SLOW_APP_START, Severity.MEDIUM, 2_600),
+            ),
+        )
+
+        assertEquals(report, report.toEntity().toDomain())
+    }
+
+    @Test
+    fun `reports saved before responsiveness was measured decode with zeros`() {
+        val report = TestData.report().copy(metrics = DeviceMetrics(10, 2.5f, 1.2f, 41.5f, 2, 70, 1, 1234L, 5678L, 18.5f, 2_600))
+        val legacy = report.toEntity().payload
+            .replace(Regex(",\"jankyFramePercent\":[0-9.]+"), "")
+            .replace(Regex(",\"typicalStartupMs\":[0-9]+"), "")
+        assertFalse(legacy.contains("jankyFramePercent"))
+
+        val decoded = ReportEntity("2026-11-16", 0, 90, legacy).toDomain()!!
+
+        assertEquals(0f, decoded.metrics.jankyFramePercent)
+        assertEquals(0L, decoded.metrics.typicalStartupMs)
+        assertEquals(10, decoded.metrics.sampleCount)
+    }
+
+    @Test
     fun `reports saved before the battery estimate decode with an empty breakdown`() {
         val json = TestData.report().toEntity().payload
         assertFalse("an empty breakdown is not stored", json.contains("\"battery\":{"))

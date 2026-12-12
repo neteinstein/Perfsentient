@@ -73,4 +73,10 @@
     <string name="behavior_app_not_responding_desc">Se bloqueó varias veces hoy y mostró \"La aplicación no responde\". Los ANR frecuentes hacen que el teléfono vaya lento.</string>
     <string name="behavior_app_crashes_title">Se cierra a menudo</string>
     <string name="behavior_app_crashes_desc">Se cerró inesperadamente varias veces hoy. Actualizarla, borrar su caché o reinstalarla suele ayudar.</string>
+    <string name="behavior_background_restarts_title">Se despierta sin parar</string>
+    <string name="behavior_background_restarts_desc">Inició tareas en segundo plano una y otra vez aunque apenas la abriste. Cada inicio despierta el teléfono y gasta batería.</string>
+    <string name="behavior_heats_device_title">Calienta el teléfono</string>
+    <string name="behavior_heats_device_desc">Estuvo en marcha mientras la batería estaba caliente, sobre todo cuando no la usabas. El calor gasta la batería más rápido y la desgasta.</string>
+    <string name="behavior_unused_storage_title">Grande y sin usar</string>
+    <string name="behavior_unused_storage_desc">Ocupa mucho espacio, pero no la abres desde hace más de un mes. Desinstalarla libera almacenamiento, lo que mantiene el teléfono rápido.</string>
 </resources>

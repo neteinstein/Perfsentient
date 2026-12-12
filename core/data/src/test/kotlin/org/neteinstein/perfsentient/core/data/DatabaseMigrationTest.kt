@@ -21,6 +21,7 @@ import org.junit.runner.RunWith
 import org.neteinstein.perfsentient.core.data.local.ALL_MIGRATIONS
 import org.neteinstein.perfsentient.core.data.local.PerfsentienceDatabase
 import org.neteinstein.perfsentient.core.data.local.entity.NotificationCountEntity
+import org.neteinstein.perfsentient.core.data.local.entity.ResponsivenessSampleEntity
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -78,6 +79,32 @@ class DatabaseMigrationTest {
 
             dao.insert(migrated.copy(timestamp = 1_500, chargeCounterUah = 3_000_000))
             assertEquals(3_000_000L, dao.between(1_500, 1_500).single().chargeCounterUah)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun `migration 3 to 4 keeps vital samples and adds the responsiveness table`() = runTest {
+        createDatabase(version = 3) { db ->
+            db.execSQL(
+                "INSERT INTO vital_samples(timestamp, batteryPercent, isCharging, batteryTemperatureC, isScreenOn, thermalStatus, " +
+                    "availableMemoryBytes, totalMemoryBytes, isLowMemory, chargeCounterUah) " +
+                    "VALUES(1000, 80, 0, 30.5, 1, 0, 2000, 8000, 0, 3000000)",
+            )
+        }
+
+        val database = openWithMigrations()
+        try {
+            assertEquals(3_000_000L, database.vitalSampleDao().between(0, 2_000).single().chargeCounterUah)
+
+            val dao = database.responsivenessSampleDao()
+            dao.insert(ResponsivenessSampleEntity(timestamp = 1_000, frameCount = 400, jankyFrameCount = 12, startupMs = 900))
+            dao.insert(ResponsivenessSampleEntity(timestamp = 2_000, frameCount = 50, jankyFrameCount = 0, startupMs = null))
+            assertEquals(listOf(900L, null), dao.between(0, 3_000).map { it.startupMs })
+
+            dao.deleteOlderThan(1_500)
+            assertEquals(listOf(2_000L), dao.between(0, 3_000).map { it.timestamp })
         } finally {
             database.close()
         }

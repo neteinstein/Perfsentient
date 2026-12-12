@@ -25,17 +25,20 @@ To do its job the App reads the following **on the device only**. None of it lea
 
 - **The list of installed apps** (`QUERY_ALL_PACKAGES`): names, package names, whether an app has a launcher
   icon, whether it can draw over other apps, holds an accessibility service or device-admin role, is exempt
-  from battery optimisation, and the size of its cache. To spot scam apps it also reads how each app was
+  from battery optimisation, and how much storage it takes (app, data and cache). To spot scam apps it also reads how each app was
   installed (which app or store installed it, and whether it came from a downloaded file), which sensitive
   permissions you granted it (such as SMS or call log), whether it has notification access, is the default SMS
   app or may install other apps.
 - **App usage statistics** (`PACKAGE_USAGE_STATS`, "Usage access", which you grant in Android settings):
-  foreground time, service time, activity launch/close events, and per-app network byte counts.
+  foreground time, service time, activity launch/close events, when each app was last used, the App Standby
+  bucket Android puts each app in, and per-app network byte counts.
 - **Notification counts** ("Notification access", which you grant in Android settings): **only a counter per
   app per day.** The App never reads, stores or forwards the title, text or content of a notification.
 - **Phone vitals** sampled about every 15 minutes: battery level and charge counter, charging state,
   temperature, thermal status, screen on/off and memory pressure. They are also used to estimate each app's
   battery use, by sharing measured battery drops between the apps that were open or running at the time.
+- **How smoothly the App itself runs**: while you have the App open it counts how many of its own frames were
+  drawn late and how long it took to start, as a rough sign of how well the phone copes. Nothing about other apps.
 - **Security settings**: whether a screen lock is set, the Android security patch date and whether USB debugging
   is on. No permission is needed for these.
 - **Scam warnings from SMS Toolbox** (only if you install SMS Toolbox, the same developer's messaging app, and

@@ -84,9 +84,15 @@ fun PerfsentienceAppUi(
                 label = "tabs",
             ) { tab ->
                 when (tab) {
-                    AppTab.REPORT -> ReportRoute(onOpenSettings = { onTabSelected(AppTab.SETTINGS) })
+                    AppTab.REPORT -> ReportRoute(
+                        onOpenSettings = { onTabSelected(AppTab.SETTINGS) },
+                        onOpenApps = { onTabSelected(AppTab.APPS) },
+                    )
+
                     AppTab.APPS -> AppsRoute()
+
                     AppTab.PARENTAL -> ParentalRoute(onOpenSettings = { onTabSelected(AppTab.SETTINGS) })
+
                     AppTab.SETTINGS -> SettingsRoute()
                 }
             }
