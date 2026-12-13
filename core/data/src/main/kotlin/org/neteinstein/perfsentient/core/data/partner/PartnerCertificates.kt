@@ -7,14 +7,14 @@ package org.neteinstein.perfsentient.core.data.partner
  */
 internal object PartnerCertificates {
     /**
-     * SMS Toolbox's Play app-signing certificate, its upload certificate and the key that signs its
-     * GitHub release APKs (Play Console → App integrity, or `apksigner verify -print-certs`).
-     * The upload key also signs the GitHub release APKs (read from SMS-Toolbox_v2.0.31.apk/.aab).
-     * TODO: add the Play app-signing certificate (Play Console → App integrity → App signing) so that
-     * copies installed from Google Play are recognised too.
+     * SMS Toolbox's two Google Play certificates (Play Console → App integrity → App signing) and the
+     * key that signs its GitHub release APKs (read with `apksigner verify --print-certs`).
      */
     val RELEASE: Set<String> = setOf(
-        // Upload key, which also signs the GitHub release APKs.
+        // Google Play certificates (app signing and upload) from Play Console.
+        "708e786cd14428c01ce361c3bc0713d5bb2b3e99691c1cd0ec04e7655cd18bed",
+        "63e8ace827b8edb2e680b270f1d581c33b8fd0547b7fcdc678919fa8892d20bf",
+        // GitHub release APKs (SMS-Toolbox_v2.0.31.apk / .aab).
         "e9763ab43ea329a44d4d2ad14c91fb991abb815ce7735f6b0d216893ac1f0c21",
     )
 
