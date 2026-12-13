@@ -29,6 +29,8 @@ fun fixIntent(action: FixAction, packageName: String?): Intent {
         FixAction.DEVELOPER_OPTIONS -> Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
         FixAction.SYSTEM_UPDATE -> Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)
         FixAction.BATTERY_USAGE -> Intent(Intent.ACTION_POWER_USAGE_SUMMARY)
+        FixAction.DATA_USAGE -> Intent(Settings.ACTION_DATA_USAGE_SETTINGS)
+        FixAction.ALL_APPS -> Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)
     }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }
 

@@ -23,6 +23,8 @@ enum class FixAction(@StringRes val label: Int) {
     DEVELOPER_OPTIONS(R.string.fix_developer_options),
     SYSTEM_UPDATE(R.string.fix_system_update),
     BATTERY_USAGE(R.string.fix_battery_usage),
+    DATA_USAGE(R.string.fix_data_usage),
+    ALL_APPS(R.string.fix_all_apps),
 }
 
 /** Where to fix this finding; App info when nothing more specific helps. */

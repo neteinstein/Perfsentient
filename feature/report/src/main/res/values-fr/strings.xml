@@ -197,4 +197,22 @@
     <string name="report_harm_data_collection">collecte des données sans prévenir</string>
     <string name="report_harm_uncommon">appli peu courante</string>
     <string name="report_harm_other">appli dangereuse</string>
+    <string name="report_vital_screen_off_drain_details">La batterie perdue par heure écran éteint. Un téléphone au repos perd en général moins de 1 %/h ; au-delà, des applis travaillent en arrière-plan. L\'utilisation de la batterie dans les Paramètres indique lesquelles.</string>
+    <string name="report_vital_drain_details">Batterie perdue en moyenne par heure sur batterie, écran allumé ou éteint. Cela dépend surtout de l\'usage du téléphone.</string>
+    <string name="report_vital_temperature_details">La température maximale atteinte par la batterie. Au-delà d\'environ 40 °C, la batterie s\'use plus vite et le téléphone peut ralentir pour refroidir.</string>
+    <string name="report_vital_memory_details">La part moyenne de mémoire (RAM) utilisée. Android garde volontairement la mémoire pleine ; cela ne compte que lorsqu\'elle vient à manquer.</string>
+    <string name="report_vital_background_data_details">Les données utilisées par les applis quand vous ne les utilisiez pas. De gros volumes peuvent signaler de la synchronisation, de la publicité ou du pistage. La consommation des données dans les Paramètres donne le détail par appli.</string>
+    <string name="report_vital_screen_time_details">Durée totale d\'affichage des applis à l\'écran, selon Android.</string>
+    <string name="report_vital_no_data">Pas encore assez de mesures. Laissez la surveillance active et revenez plus tard.</string>
+    <string name="report_vital_throttled">Android a signalé que le téléphone chauffait au point de ralentir.</string>
+    <plurals name="report_vital_samples">
+        <item quantity="one">Sur la base de %d mesure (une toutes les 15 minutes)</item>
+        <item quantity="many">Sur la base de %d de mesures (une toutes les 15 minutes)</item>
+        <item quantity="other">Sur la base de %d mesures (une toutes les 15 minutes)</item>
+    </plurals>
+    <plurals name="report_vital_low_memory">
+        <item quantity="one">Mémoire insuffisante %d fois</item>
+        <item quantity="many">Mémoire insuffisante %d de fois</item>
+        <item quantity="other">Mémoire insuffisante %d fois</item>
+    </plurals>
 </resources>

@@ -44,7 +44,7 @@ fun SurfaceCard(
     }
 }
 
-/** Compact KPI tile: tinted icon bubble, value and caption. */
+/** Compact KPI tile: tinted icon bubble, value and caption; tappable when [onClick] is set. */
 @Composable
 fun MetricTile(
     icon: ImageVector,
@@ -52,8 +52,9 @@ fun MetricTile(
     label: String,
     accent: Color,
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
 ) {
-    SurfaceCard(modifier = modifier, contentPadding = 16) {
+    SurfaceCard(modifier = modifier, onClick = onClick, contentPadding = 16) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Box(
                 modifier = Modifier
