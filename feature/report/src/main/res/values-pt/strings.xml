@@ -197,4 +197,22 @@
     <string name="report_harm_data_collection">recolhe dados sem avisar</string>
     <string name="report_harm_uncommon">app pouco comum</string>
     <string name="report_harm_other">app prejudicial</string>
+    <string name="report_vital_screen_off_drain_details">Quanta bateria o telemóvel perdeu por hora com o ecrã desligado. Um telemóvel em repouso costuma perder menos de 1%/h; mais do que isso significa que há apps a trabalhar em segundo plano. A utilização da bateria nas Definições mostra quais.</string>
+    <string name="report_vital_drain_details">Bateria média perdida por hora fora do carregador, com o ecrã ligado ou desligado. Depende sobretudo de quanto o telemóvel foi usado.</string>
+    <string name="report_vital_temperature_details">A temperatura máxima que a bateria atingiu. Acima de cerca de 40 °C a bateria desgasta-se mais depressa e o telemóvel pode abrandar para arrefecer.</string>
+    <string name="report_vital_memory_details">Quanta memória (RAM) do telemóvel esteve em uso, em média. O Android mantém a memória cheia de propósito; só importa quando fica escassa.</string>
+    <string name="report_vital_background_data_details">Dados usados por apps enquanto não as estava a usar. Grandes quantidades podem indicar sincronização, anúncios ou rastreio. A utilização de dados nas Definições mostra os valores por app.</string>
+    <string name="report_vital_screen_time_details">Tempo total em que as apps estiveram no ecrã, segundo o Android.</string>
+    <string name="report_vital_no_data">Ainda não há leituras suficientes. Mantenha a monitorização ativa e volte mais tarde.</string>
+    <string name="report_vital_throttled">O Android indicou que o telemóvel aqueceu o suficiente para abrandar.</string>
+    <plurals name="report_vital_samples">
+        <item quantity="one">Com base em %d leitura (uma a cada 15 minutos)</item>
+        <item quantity="many">Com base em %d de leituras (uma a cada 15 minutos)</item>
+        <item quantity="other">Com base em %d leituras (uma a cada 15 minutos)</item>
+    </plurals>
+    <plurals name="report_vital_low_memory">
+        <item quantity="one">A memória ficou escassa %d vez</item>
+        <item quantity="many">A memória ficou escassa %d de vezes</item>
+        <item quantity="other">A memória ficou escassa %d vezes</item>
+    </plurals>
 </resources>

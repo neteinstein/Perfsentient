@@ -54,6 +54,8 @@
     <string name="fix_developer_options">Entwickleroptionen öffnen</string>
     <string name="fix_system_update">Nach Systemupdates suchen</string>
     <string name="fix_battery_usage">Akkunutzung ansehen</string>
+    <string name="fix_data_usage">Datennutzung ansehen</string>
+    <string name="fix_all_apps">Alle Apps ansehen</string>
     <string name="evidence_last">Zuletzt: %1$s</string>
     <string name="evidence_over">über %1$s</string>
     <string name="evidence_over_count">über %1$s ×%2$d</string>

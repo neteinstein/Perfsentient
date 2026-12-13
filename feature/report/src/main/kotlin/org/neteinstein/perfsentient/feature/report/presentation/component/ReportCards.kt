@@ -20,16 +20,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.BatteryChargingFull
-import androidx.compose.material.icons.rounded.BatteryStd
-import androidx.compose.material.icons.rounded.CloudSync
-import androidx.compose.material.icons.rounded.DeviceThermostat
-import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Sms
 import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -46,10 +40,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -79,6 +78,7 @@ import org.neteinstein.perfsentient.core.model.AppAssessment
 import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.DailyReport
 import org.neteinstein.perfsentient.core.model.DeviceIssue
+import org.neteinstein.perfsentient.core.model.DeviceMetrics
 import org.neteinstein.perfsentient.core.model.ExpectedRole
 import org.neteinstein.perfsentient.core.model.Finding
 import org.neteinstein.perfsentient.core.model.ReportTime
@@ -385,52 +385,54 @@ internal fun IgnoredBehaviorsHiddenNote(count: Int, onManage: () -> Unit, modifi
 
 @Composable
 internal fun VitalsGrid(report: DailyReport, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
     val metrics = report.metrics
-    val scheme = MaterialTheme.colorScheme
-    val status = PerfsentienceTheme.status
-    val noData = stringResource(R.string.report_metric_not_enough_data)
-    val tiles = listOf(
-        Triple(
-            Icons.Rounded.BatteryStd,
-            if (metrics.screenOffDrainPerHour >
-                0f
-            ) {
-                stringResource(R.string.report_metric_per_hour, metrics.screenOffDrainPerHour)
-            } else {
-                noData
-            },
-            R.string.report_metric_screen_off_drain,
-        ) to scheme.secondary,
-        Triple(
-            Icons.Rounded.BatteryChargingFull,
-            if (metrics.drainPerHour > 0f) stringResource(R.string.report_metric_per_hour, metrics.drainPerHour) else noData,
-            R.string.report_metric_drain,
-        ) to scheme.primary,
-        Triple(
-            Icons.Rounded.DeviceThermostat,
-            if (metrics.maxTemperatureC > 0f) stringResource(R.string.report_metric_celsius, metrics.maxTemperatureC) else noData,
-            R.string.report_metric_temperature,
-        ) to status.fair,
-        Triple(
-            Icons.Rounded.Memory,
-            if (metrics.sampleCount > 0) stringResource(R.string.report_metric_percent, metrics.averageMemoryUsedPercent) else noData,
-            R.string.report_metric_memory,
-        ) to scheme.tertiary,
-        Triple(Icons.Rounded.CloudSync, context.formatBytes(metrics.totalBackgroundBytes), R.string.report_metric_background_data) to
-            scheme.primary,
-        Triple(Icons.Rounded.Verified, context.formatDuration(metrics.totalForegroundTimeMs), R.string.report_metric_screen_time) to
-            status.good,
-    )
+    val tiles = Vital.entries.map { vital -> Triple(vital, vitalValue(vital, metrics), vitalAccent(vital)) }
+    var selected by rememberSaveable { mutableStateOf<Vital?>(null) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         tiles.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { (data, accent) ->
-                    val (icon, value, label) = data
-                    MetricTile(icon = icon, value = value, label = stringResource(label), accent = accent, modifier = Modifier.weight(1f))
+                row.forEach { (vital, value, accent) ->
+                    MetricTile(
+                        icon = vital.icon,
+                        value = value,
+                        label = stringResource(vital.label),
+                        accent = accent,
+                        modifier = Modifier.weight(1f),
+                        onClick = { selected = vital },
+                    )
                 }
             }
         }
+    }
+    tiles.firstOrNull { it.first == selected }?.let { (vital, value, accent) ->
+        VitalDetailsSheet(vital, value, accent, metrics, onDismiss = { selected = null })
+    }
+}
+
+@Composable
+private fun vitalValue(vital: Vital, metrics: DeviceMetrics): String {
+    val context = LocalContext.current
+    if (!vital.hasData(metrics)) return stringResource(R.string.report_metric_not_enough_data)
+    return when (vital) {
+        Vital.SCREEN_OFF_DRAIN -> stringResource(R.string.report_metric_per_hour, metrics.screenOffDrainPerHour)
+        Vital.DRAIN -> stringResource(R.string.report_metric_per_hour, metrics.drainPerHour)
+        Vital.TEMPERATURE -> stringResource(R.string.report_metric_celsius, metrics.maxTemperatureC)
+        Vital.MEMORY -> stringResource(R.string.report_metric_percent, metrics.averageMemoryUsedPercent)
+        Vital.BACKGROUND_DATA -> context.formatBytes(metrics.totalBackgroundBytes)
+        Vital.SCREEN_TIME -> context.formatDuration(metrics.totalForegroundTimeMs)
+    }
+}
+
+@Composable
+private fun vitalAccent(vital: Vital): Color {
+    val scheme = MaterialTheme.colorScheme
+    val status = PerfsentienceTheme.status
+    return when (vital) {
+        Vital.SCREEN_OFF_DRAIN -> scheme.secondary
+        Vital.DRAIN, Vital.BACKGROUND_DATA -> scheme.primary
+        Vital.TEMPERATURE -> status.fair
+        Vital.MEMORY -> scheme.tertiary
+        Vital.SCREEN_TIME -> status.good
     }
 }
 

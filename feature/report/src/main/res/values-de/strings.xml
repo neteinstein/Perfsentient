@@ -180,4 +180,20 @@
     <string name="report_harm_data_collection">sammelt heimlich Daten</string>
     <string name="report_harm_uncommon">ungewöhnliche App</string>
     <string name="report_harm_other">schädliche App</string>
+    <string name="report_vital_screen_off_drain_details">Wie viel Akku das Smartphone pro Stunde bei ausgeschaltetem Bildschirm verloren hat. Ein ruhendes Smartphone verliert meist weniger als 1 %/h; mehr bedeutet, dass Apps im Hintergrund arbeiten. Die Akkunutzung in den Einstellungen zeigt, welche.</string>
+    <string name="report_vital_drain_details">Durchschnittlicher Akkuverlust pro Stunde ohne Ladegerät, mit ein- oder ausgeschaltetem Bildschirm. Hängt vor allem davon ab, wie viel das Smartphone genutzt wurde.</string>
+    <string name="report_vital_temperature_details">Die höchste Temperatur, die der Akku erreicht hat. Ab etwa 40 °C altert der Akku schneller und das Smartphone kann sich zum Abkühlen drosseln.</string>
+    <string name="report_vital_memory_details">Wie viel Arbeitsspeicher (RAM) im Durchschnitt belegt war. Android hält den Speicher absichtlich voll; wichtig ist nur, wenn er knapp wird.</string>
+    <string name="report_vital_background_data_details">Daten, die Apps verbraucht haben, während Sie sie nicht genutzt haben. Große Mengen können auf Synchronisierung, Werbung oder Tracking hindeuten. Die Datennutzung in den Einstellungen zeigt die Aufteilung pro App.</string>
+    <string name="report_vital_screen_time_details">Gesamtzeit, die Apps laut Android auf dem Bildschirm waren.</string>
+    <string name="report_vital_no_data">Noch nicht genug Messwerte. Lassen Sie die Überwachung aktiv und schauen Sie später wieder vorbei.</string>
+    <string name="report_vital_throttled">Android hat gemeldet, dass das Smartphone so heiß wurde, dass es sich drosselt.</string>
+    <plurals name="report_vital_samples">
+        <item quantity="one">Basierend auf %d Messung (eine alle 15 Minuten)</item>
+        <item quantity="other">Basierend auf %d Messungen (eine alle 15 Minuten)</item>
+    </plurals>
+    <plurals name="report_vital_low_memory">
+        <item quantity="one">Arbeitsspeicher %d Mal knapp</item>
+        <item quantity="other">Arbeitsspeicher %d Mal knapp</item>
+    </plurals>
 </resources>

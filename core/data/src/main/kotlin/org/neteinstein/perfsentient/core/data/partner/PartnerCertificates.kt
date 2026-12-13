@@ -9,10 +9,13 @@ internal object PartnerCertificates {
     /**
      * SMS Toolbox's Play app-signing certificate, its upload certificate and the key that signs its
      * GitHub release APKs (Play Console → App integrity, or `apksigner verify -print-certs`).
-     * TODO before release: replace the placeholder, which matches no certificate.
+     * The upload key also signs the GitHub release APKs (read from SMS-Toolbox_v2.0.31.apk/.aab).
+     * TODO: add the Play app-signing certificate (Play Console → App integrity → App signing) so that
+     * copies installed from Google Play are recognised too.
      */
     val RELEASE: Set<String> = setOf(
-        "0000000000000000000000000000000000000000000000000000000000000000",
+        // Upload key, which also signs the GitHub release APKs.
+        "e9763ab43ea329a44d4d2ad14c91fb991abb815ce7735f6b0d216893ac1f0c21",
     )
 
     /** The local Android SDK debug key that signs both apps' debug builds. Only used when Perfsentient itself is debuggable. */

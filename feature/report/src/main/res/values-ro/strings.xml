@@ -197,4 +197,22 @@
     <string name="report_harm_data_collection">colectează date fără să spună</string>
     <string name="report_harm_uncommon">aplicație neobișnuită</string>
     <string name="report_harm_other">aplicație dăunătoare</string>
+    <string name="report_vital_screen_off_drain_details">Câtă baterie a pierdut telefonul pe oră cu ecranul stins. Un telefon în repaus pierde de obicei sub 1%/h; mai mult înseamnă că unele aplicații lucrează în fundal. Utilizarea bateriei din Setări arată care.</string>
+    <string name="report_vital_drain_details">Bateria medie pierdută pe oră când nu era la încărcat, cu ecranul aprins sau stins. Depinde mai ales de cât a fost folosit telefonul.</string>
+    <string name="report_vital_temperature_details">Cea mai mare temperatură atinsă de baterie. Peste aproximativ 40 °C bateria se uzează mai repede, iar telefonul poate încetini ca să se răcească.</string>
+    <string name="report_vital_memory_details">Câtă memorie (RAM) a telefonului a fost folosită în medie. Android păstrează intenționat memoria plină; contează doar când devine insuficientă.</string>
+    <string name="report_vital_background_data_details">Datele folosite de aplicații în timp ce nu le foloseați. Cantitățile mari pot indica sincronizare, reclame sau urmărire. Utilizarea datelor din Setări arată detaliile pe aplicație.</string>
+    <string name="report_vital_screen_time_details">Timpul total în care aplicațiile au fost pe ecran, conform Android.</string>
+    <string name="report_vital_no_data">Nu există încă suficiente citiri. Lăsați monitorizarea activă și reveniți mai târziu.</string>
+    <string name="report_vital_throttled">Android a raportat că telefonul s-a încălzit suficient cât să încetinească.</string>
+    <plurals name="report_vital_samples">
+        <item quantity="one">Pe baza a %d citire (una la 15 minute)</item>
+        <item quantity="few">Pe baza a %d citiri (una la 15 minute)</item>
+        <item quantity="other">Pe baza a %d de citiri (una la 15 minute)</item>
+    </plurals>
+    <plurals name="report_vital_low_memory">
+        <item quantity="one">Memoria a fost insuficientă de %d dată</item>
+        <item quantity="few">Memoria a fost insuficientă de %d ori</item>
+        <item quantity="other">Memoria a fost insuficientă de %d de ori</item>
+    </plurals>
 </resources>

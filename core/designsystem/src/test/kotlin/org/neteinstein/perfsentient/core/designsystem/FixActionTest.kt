@@ -63,6 +63,8 @@ class FixActionTest {
         assertEquals("com.bad", fixIntent(FixAction.APP_NOTIFICATIONS, "com.bad").getStringExtra(Settings.EXTRA_APP_PACKAGE))
         assertEquals(DevicePolicyManager.ACTION_SET_NEW_PASSWORD, fixIntent(FixAction.SCREEN_LOCK, null).action)
         assertEquals(Intent.ACTION_POWER_USAGE_SUMMARY, fixIntent(FixAction.BATTERY_USAGE, null).action)
+        assertEquals(Settings.ACTION_DATA_USAGE_SETTINGS, fixIntent(FixAction.DATA_USAGE, null).action)
+        assertEquals(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS, fixIntent(FixAction.ALL_APPS, null).action)
         FixAction.entries.forEach {
             assertEquals(Intent.FLAG_ACTIVITY_NEW_TASK, fixIntent(it, "p").flags and Intent.FLAG_ACTIVITY_NEW_TASK)
         }

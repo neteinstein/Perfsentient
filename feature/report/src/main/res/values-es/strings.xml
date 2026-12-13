@@ -197,4 +197,22 @@
     <string name="report_harm_data_collection">recopila datos sin avisar</string>
     <string name="report_harm_uncommon">app poco común</string>
     <string name="report_harm_other">app dañina</string>
+    <string name="report_vital_screen_off_drain_details">Cuánta batería perdió el teléfono por hora con la pantalla apagada. Un teléfono en reposo suele perder menos del 1 %/h; más indica que hay aplicaciones trabajando en segundo plano. El uso de batería en Ajustes muestra cuáles.</string>
+    <string name="report_vital_drain_details">Batería media perdida por hora sin cargar, con la pantalla encendida o apagada. Depende sobre todo de cuánto se usó el teléfono.</string>
+    <string name="report_vital_temperature_details">La temperatura máxima que alcanzó la batería. Por encima de unos 40 °C la batería se desgasta más rápido y el teléfono puede ralentizarse para enfriarse.</string>
+    <string name="report_vital_memory_details">Cuánta memoria (RAM) del teléfono estuvo en uso de media. Android mantiene la memoria llena a propósito; solo importa cuando escasea.</string>
+    <string name="report_vital_background_data_details">Datos que usaron las aplicaciones mientras no las usabas. Cantidades grandes pueden indicar sincronización, anuncios o rastreo. El uso de datos en Ajustes muestra el detalle por aplicación.</string>
+    <string name="report_vital_screen_time_details">Tiempo total que las aplicaciones estuvieron en pantalla, según Android.</string>
+    <string name="report_vital_no_data">Aún no hay suficientes lecturas. Mantén la supervisión activa y vuelve más tarde.</string>
+    <string name="report_vital_throttled">Android indicó que el teléfono se calentó lo suficiente como para ralentizarse.</string>
+    <plurals name="report_vital_samples">
+        <item quantity="one">Basado en %d lectura (una cada 15 minutos)</item>
+        <item quantity="many">Basado en %d de lecturas (una cada 15 minutos)</item>
+        <item quantity="other">Basado en %d lecturas (una cada 15 minutos)</item>
+    </plurals>
+    <plurals name="report_vital_low_memory">
+        <item quantity="one">La memoria escaseó %d vez</item>
+        <item quantity="many">La memoria escaseó %d de veces</item>
+        <item quantity="other">La memoria escaseó %d veces</item>
+    </plurals>
 </resources>
