@@ -193,7 +193,7 @@
     <string name="report_vital_screen_off_drain_details">How much battery the phone lost per hour while the screen was off. An idle phone usually loses less than 1%/h; more means apps keep working in the background. Battery usage in Settings shows which ones.</string>
     <string name="report_vital_drain_details">Average battery lost per hour while unplugged, screen on or off. It mostly depends on how much the phone was used.</string>
     <string name="report_vital_temperature_details">The hottest the battery got. Above about 40 °C the battery wears faster and the phone may slow down to cool off.</string>
-    <string name="report_vital_memory_details">How much of the phone's memory (RAM) was in use on average. Android keeps memory full on purpose; it only matters when it runs low.</string>
+    <string name="report_vital_memory_details">How much of the phone\'s memory (RAM) was in use on average. Android keeps memory full on purpose; it only matters when it runs low.</string>
     <string name="report_vital_background_data_details">Data apps used while you were not using them. Large amounts can mean syncing, ads or tracking. Data usage in Settings shows the breakdown per app.</string>
     <string name="report_vital_screen_time_details">Total time apps were on screen, as counted by Android.</string>
     <string name="report_vital_no_data">Not enough readings yet. Keep monitoring on and check again later.</string>
