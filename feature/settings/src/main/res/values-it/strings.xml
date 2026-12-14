@@ -90,4 +90,13 @@
     <string name="settings_adb_dialog_body">Attiva il debug USB, collega il telefono a un computer ed esegui:</string>
     <string name="settings_adb_copy">Copia comando</string>
     <string name="settings_adb_close">Chiudi</string>
+    <string name="settings_section_about">Informazioni</string>
+    <string name="settings_about_created_by">Creato da Pedro Vicente</string>
+    <string name="settings_more_apps">Altre mie app</string>
+    <string name="settings_more_apps_desc">Altre app utili dello stesso sviluppatore.</string>
+    <string name="settings_app_view_store">Vedi su Google Play</string>
+    <string name="settings_permissions_granted_toggle">Autorizzazioni concesse</string>
+    <string name="settings_together_badge">Funziona con Perfsentient</string>
+    <string name="settings_together_title">Meglio insieme</string>
+    <string name="settings_together_body">SMS Toolbox segnala i messaggi truffa sul telefono. Una volta collegato nelle Impostazioni di Perfsentient, condivide solo l\'ora e il tipo di ogni avviso (mai messaggi o contatti). Perfsentient ti avvisa quando un\'app viene installata subito dopo un messaggio truffa e li riporta nel resoconto. Tutto resta sul telefono.</string>
 </resources>

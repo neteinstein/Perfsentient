@@ -22,14 +22,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.GppMaybe
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Sms
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -67,6 +72,7 @@ import org.neteinstein.perfsentient.core.designsystem.component.AppIcon
 import org.neteinstein.perfsentient.core.designsystem.component.AuroraBackground
 import org.neteinstein.perfsentient.core.designsystem.component.GrantButton
 import org.neteinstein.perfsentient.core.designsystem.component.PulsingDot
+import org.neteinstein.perfsentient.core.designsystem.component.SectionHeader
 import org.neteinstein.perfsentient.core.designsystem.component.StatusChip
 import org.neteinstein.perfsentient.core.designsystem.component.SurfaceCard
 import org.neteinstein.perfsentient.core.designsystem.theme.PerfsentienceTheme
@@ -198,6 +204,110 @@ internal fun PermissionCard(permission: PermissionState, onGrant: () -> Unit, mo
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+    }
+}
+
+/** A [SectionHeader] that expands/collapses the content below it when tapped. */
+@Composable
+internal fun CollapsibleSectionHeader(
+    title: String,
+    subtitle: String,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val chevron by animateFloatAsState(if (expanded) 180f else 0f, label = "sectionChevron")
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClickLabel = title, onClick = onToggle),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        SectionHeader(title = title, subtitle = subtitle, modifier = Modifier.weight(1f))
+        Icon(Icons.Rounded.ExpandMore, contentDescription = null, modifier = Modifier.rotate(chevron).size(48.dp).padding(12.dp))
+    }
+}
+
+/** A compact tappable row with a chevron, used to reveal secondary items. */
+@Composable
+internal fun CollapsibleRow(title: String, expanded: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    val chevron by animateFloatAsState(if (expanded) 180f else 0f, label = "rowChevron")
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onToggle)
+            .padding(horizontal = 4.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            title,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f),
+        )
+        Icon(
+            Icons.Rounded.ExpandMore,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.rotate(chevron),
+        )
+    }
+}
+
+@Composable
+internal fun AboutAuthorCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    SurfaceCard(modifier = modifier.fillMaxWidth(), onClick = onClick, contentPadding = 16) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.Person, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_about_created_by), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.settings_about_website),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+internal fun OtherAppCard(name: String, onClick: () -> Unit, modifier: Modifier = Modifier, worksWithPerfsentient: Boolean = false) {
+    var showInfo by rememberSaveable { mutableStateOf(false) }
+    if (showInfo) {
+        AlertDialog(
+            onDismissRequest = { showInfo = false },
+            title = { Text(stringResource(R.string.settings_together_title)) },
+            text = { Text(stringResource(R.string.settings_together_body)) },
+            confirmButton = { TextButton(onClick = { showInfo = false }) { Text(stringResource(R.string.settings_ok)) } },
+        )
+    }
+    SurfaceCard(modifier = modifier.fillMaxWidth(), onClick = onClick, contentPadding = 16) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.Apps, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(name, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.settings_app_view_store),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (worksWithPerfsentient) {
+                    Spacer(Modifier.height(6.dp))
+                    AssistChip(
+                        onClick = { showInfo = true },
+                        label = { Text(stringResource(R.string.settings_together_badge)) },
+                        leadingIcon = { Icon(Icons.Rounded.Link, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                    )
+                }
+            }
+            Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

@@ -87,4 +87,13 @@
     <string name="settings_adb_dialog_body">Aktiviere USB-Debugging, verbinde das Handy mit einem Computer und führe aus:</string>
     <string name="settings_adb_copy">Befehl kopieren</string>
     <string name="settings_adb_close">Schließen</string>
+    <string name="settings_section_about">Info</string>
+    <string name="settings_about_created_by">Erstellt von Pedro Vicente</string>
+    <string name="settings_more_apps">Weitere Apps von mir</string>
+    <string name="settings_more_apps_desc">Weitere nützliche Apps desselben Entwicklers.</string>
+    <string name="settings_app_view_store">Auf Google Play ansehen</string>
+    <string name="settings_permissions_granted_toggle">Erteilte Berechtigungen</string>
+    <string name="settings_together_badge">Funktioniert mit Perfsentient</string>
+    <string name="settings_together_title">Gemeinsam besser</string>
+    <string name="settings_together_body">SMS Toolbox erkennt Betrugs-SMS auf deinem Telefon. Nach der Verbindung in den Perfsentient-Einstellungen teilt es nur Uhrzeit und Art jeder Warnung (nie Nachrichten oder Kontakte). Perfsentient warnt dich dann, wenn direkt nach einer Betrugs-SMS eine App installiert wird, und zeigt sie im Bericht. Alles bleibt auf deinem Telefon.</string>
 </resources>
