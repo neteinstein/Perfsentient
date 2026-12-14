@@ -80,6 +80,8 @@ database. Clearing the App's storage or uninstalling it removes everything.
 ## 4. Sharing and third parties
 
 None. The App contains no third-party analytics, advertising or tracking SDKs and cannot make network requests.
+SMS Toolbox is not a third party: it is the same developer's app, the link with it is one-way (it only
+shares with Perfsentient, never the other way round), and its scam warnings stay on your phone.
 It includes Google's Play services client library only to ask the on-phone Google Play services for Play Protect
 results; the App gives it no data about you.
 
@@ -92,6 +94,8 @@ helps parents check a child's phone, stores only the age the parent enters, on t
 
 You can revoke any permission in Android settings at any time (the App then stops that part of the analysis),
 trust or un-trust any app in the Apps tab, and delete all data by clearing storage or uninstalling.
+To stop receiving scam warnings from SMS Toolbox, turn off sharing in SMS Toolbox; the App then reads nothing
+further from it, and the warnings already in your reports are deleted after 30 days or when you clear storage.
 
 ## 7. Changes
 
