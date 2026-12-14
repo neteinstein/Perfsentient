@@ -96,4 +96,14 @@
     <string name="settings_adb_copy">Copy command</string>
     <string name="settings_adb_close">Close</string>
     <string name="settings_adb_command" translatable="false">adb shell pm grant %1$s android.permission.READ_LOGS\nadb shell pm grant %1$s android.permission.READ_DROPBOX_DATA</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_about_created_by">Created by Pedro Vicente</string>
+    <string name="settings_more_apps">More apps from me</string>
+    <string name="settings_more_apps_desc">Other useful apps by the same developer.</string>
+    <string name="settings_app_view_store">View on Google Play</string>
+    <string name="settings_permissions_granted_toggle">Granted permissions</string>
+    <string name="settings_about_website" translatable="false">pedrovicente.pt</string>
+    <string name="settings_together_badge">Works together with Perfsentient</string>
+    <string name="settings_together_title">Better together</string>
+    <string name="settings_together_body">SMS Toolbox flags scam texts on your phone. Once you connect it in Perfsentient\'s Settings, it shares only the time and type of each scam warning (never your messages or contacts). Perfsentient then warns you when an app is installed right after a scam text, and lists those texts in your report. Everything stays on your phone.</string>
 </resources>

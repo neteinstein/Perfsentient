@@ -90,4 +90,13 @@
     <string name="settings_adb_dialog_body">Activează depanarea USB, conectează telefonul la un computer și rulează:</string>
     <string name="settings_adb_copy">Copiază comanda</string>
     <string name="settings_adb_close">Închide</string>
+    <string name="settings_section_about">Despre</string>
+    <string name="settings_about_created_by">Creată de Pedro Vicente</string>
+    <string name="settings_more_apps">Alte aplicații de la mine</string>
+    <string name="settings_more_apps_desc">Alte aplicații utile de la același dezvoltator.</string>
+    <string name="settings_app_view_store">Vezi în Google Play</string>
+    <string name="settings_permissions_granted_toggle">Permisiuni acordate</string>
+    <string name="settings_together_badge">Funcționează împreună cu Perfsentient</string>
+    <string name="settings_together_title">Mai bine împreună</string>
+    <string name="settings_together_body">SMS Toolbox semnalează mesajele de tip fraudă de pe telefon. După ce îl conectezi din Setările Perfsentient, partajează doar ora și tipul fiecărei alerte (niciodată mesajele sau contactele). Perfsentient te avertizează când o aplicație este instalată imediat după un mesaj fraudulos și le include în raport. Totul rămâne pe telefon.</string>
 </resources>

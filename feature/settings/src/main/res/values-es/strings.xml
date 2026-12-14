@@ -90,4 +90,13 @@
     <string name="settings_adb_dialog_body">Activa la depuración USB, conecta el teléfono a un ordenador y ejecuta:</string>
     <string name="settings_adb_copy">Copiar comando</string>
     <string name="settings_adb_close">Cerrar</string>
+    <string name="settings_section_about">Acerca de</string>
+    <string name="settings_about_created_by">Creado por Pedro Vicente</string>
+    <string name="settings_more_apps">Más apps mías</string>
+    <string name="settings_more_apps_desc">Otras apps útiles del mismo desarrollador.</string>
+    <string name="settings_app_view_store">Ver en Google Play</string>
+    <string name="settings_permissions_granted_toggle">Permisos concedidos</string>
+    <string name="settings_together_badge">Funciona con Perfsentient</string>
+    <string name="settings_together_title">Mejor juntos</string>
+    <string name="settings_together_body">SMS Toolbox detecta mensajes fraudulentos en tu teléfono. Al conectarlo en los Ajustes de Perfsentient, solo comparte la hora y el tipo de cada aviso (nunca tus mensajes ni contactos). Perfsentient te avisa cuando se instala una app justo después de un mensaje fraudulento y los incluye en el informe. Todo se queda en tu teléfono.</string>
 </resources>

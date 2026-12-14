@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -33,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
@@ -45,10 +47,14 @@ import org.neteinstein.perfsentient.core.designsystem.component.staggeredEntranc
 import org.neteinstein.perfsentient.core.model.BehaviorType
 import org.neteinstein.perfsentient.core.model.PermissionType
 import org.neteinstein.perfsentient.feature.settings.R
+import org.neteinstein.perfsentient.feature.settings.presentation.component.AboutAuthorCard
 import org.neteinstein.perfsentient.feature.settings.presentation.component.AdbGrantDialog
 import org.neteinstein.perfsentient.feature.settings.presentation.component.AppearanceCard
 import org.neteinstein.perfsentient.feature.settings.presentation.component.BehaviorInfoCard
+import org.neteinstein.perfsentient.feature.settings.presentation.component.CollapsibleRow
+import org.neteinstein.perfsentient.feature.settings.presentation.component.CollapsibleSectionHeader
 import org.neteinstein.perfsentient.feature.settings.presentation.component.MonitoringStatusCard
+import org.neteinstein.perfsentient.feature.settings.presentation.component.OtherAppCard
 import org.neteinstein.perfsentient.feature.settings.presentation.component.ParentalModeCard
 import org.neteinstein.perfsentient.feature.settings.presentation.component.PermissionCard
 import org.neteinstein.perfsentient.feature.settings.presentation.component.ReportTimeCard
@@ -130,6 +136,11 @@ internal fun SettingsScreen(
         }
     }
 
+    val pendingPermissions = state.permissions.filterNot { it.isGranted }
+    val grantedPermissions = state.permissions.filter { it.isGranted }
+    var grantedExpanded by rememberSaveable { mutableStateOf(false) }
+    var detectionExpanded by rememberSaveable { mutableStateOf(false) }
+
     val layoutDirection = LocalLayoutDirection.current
     val insets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal).asPaddingValues()
     LazyColumn(
@@ -157,12 +168,27 @@ internal fun SettingsScreen(
                 subtitle = stringResource(R.string.settings_section_permissions_desc),
             )
         }
-        itemsIndexed(state.permissions, key = { _, it -> it.type.name }) { index, permission ->
+        itemsIndexed(pendingPermissions, key = { _, it -> it.type.name }) { index, permission ->
             PermissionCard(
                 permission = permission,
                 onGrant = { onGrant(permission.type) },
                 modifier = Modifier.animateItem().staggeredEntrance(index + 1),
             )
+        }
+        if (grantedPermissions.isNotEmpty()) {
+            item(key = "permissions_granted_toggle") {
+                CollapsibleRow(
+                    title = stringResource(R.string.settings_permissions_granted_toggle),
+                    expanded = grantedExpanded,
+                    onToggle = { grantedExpanded = !grantedExpanded },
+                    modifier = Modifier.animateItem(),
+                )
+            }
+            if (grantedExpanded) {
+                items(grantedPermissions, key = { it.type.name }) { permission ->
+                    PermissionCard(permission = permission, onGrant = { onGrant(permission.type) }, modifier = Modifier.animateItem())
+                }
+            }
         }
         item(key = "report_header") { SectionHeader(stringResource(R.string.settings_section_report)) }
         item(key = "report_time") {
@@ -210,13 +236,34 @@ internal fun SettingsScreen(
             )
         }
         item(key = "detection_header") {
-            SectionHeader(
+            CollapsibleSectionHeader(
                 title = stringResource(R.string.settings_section_detection),
                 subtitle = stringResource(R.string.settings_section_detection_desc),
+                expanded = detectionExpanded,
+                onToggle = { detectionExpanded = !detectionExpanded },
             )
         }
-        itemsIndexed(BehaviorType.entries, key = { _, it -> "behavior_${it.name}" }) { _, behavior ->
-            BehaviorInfoCard(behavior)
+        if (detectionExpanded) {
+            itemsIndexed(BehaviorType.entries, key = { _, it -> "behavior_${it.name}" }) { _, behavior ->
+                BehaviorInfoCard(behavior, Modifier.animateItem())
+            }
+        }
+        item(key = "about_header") { SectionHeader(stringResource(R.string.settings_section_about)) }
+        item(key = "about_author") {
+            AboutAuthorCard(onClick = { context.openUrl(AboutLinks.WEBSITE) })
+        }
+        item(key = "more_apps_header") {
+            SectionHeader(
+                title = stringResource(R.string.settings_more_apps),
+                subtitle = stringResource(R.string.settings_more_apps_desc),
+            )
+        }
+        items(AboutLinks.apps, key = { "app_${it.name}" }) { app ->
+            OtherAppCard(
+                name = app.name,
+                onClick = { context.openStoreSearch(app.name) },
+                worksWithPerfsentient = app.worksWithPerfsentient,
+            )
         }
         item(key = "footer") {
             Text(
@@ -236,4 +283,26 @@ private fun Context.launch(intent: Intent, fallback: Intent? = null) {
     } catch (_: SecurityException) {
         fallback?.let { runCatching { startActivity(it) } }
     }
+}
+
+private fun Context.openUrl(url: String) {
+    runCatching { startActivity(Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+/** Opens a Play Store search for [name]; the web results page when no store app handles it. Needs no INTERNET permission. */
+private fun Context.openStoreSearch(name: String) {
+    val query = Uri.encode(name)
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, "market://search?q=$query&c=apps".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (_: ActivityNotFoundException) {
+        openUrl("https://play.google.com/store/search?q=$query&c=apps")
+    }
+}
+
+private object AboutLinks {
+    const val WEBSITE = "https://pedrovicente.pt"
+
+    class OtherApp(val name: String, val worksWithPerfsentient: Boolean = false)
+
+    val apps = listOf(OtherApp("Signum Wi-Fi"), OtherApp("Private DNS Changer"), OtherApp("SMS Toolbox", worksWithPerfsentient = true))
 }

@@ -90,4 +90,13 @@
     <string name="settings_adb_dialog_body">Activez le débogage USB, connectez le téléphone à un ordinateur et exécutez :</string>
     <string name="settings_adb_copy">Copier la commande</string>
     <string name="settings_adb_close">Fermer</string>
+    <string name="settings_section_about">À propos</string>
+    <string name="settings_about_created_by">Créé par Pedro Vicente</string>
+    <string name="settings_more_apps">Mes autres applications</string>
+    <string name="settings_more_apps_desc">D\'autres applications utiles du même développeur.</string>
+    <string name="settings_app_view_store">Voir sur Google Play</string>
+    <string name="settings_permissions_granted_toggle">Autorisations accordées</string>
+    <string name="settings_together_badge">Fonctionne avec Perfsentient</string>
+    <string name="settings_together_title">Mieux ensemble</string>
+    <string name="settings_together_body">SMS Toolbox signale les SMS frauduleux sur votre téléphone. Une fois connecté dans les Réglages de Perfsentient, il ne partage que l\'heure et le type de chaque alerte (jamais vos messages ni vos contacts). Perfsentient vous prévient alors lorsqu\'une appli est installée juste après un SMS frauduleux et les ajoute au rapport. Tout reste sur votre téléphone.</string>
 </resources>
